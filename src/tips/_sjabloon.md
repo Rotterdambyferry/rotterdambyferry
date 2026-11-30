@@ -3,10 +3,21 @@
 # src/tips/naam-van-de-plek.md (alleen kleine letters, cijfers en streepjes:
 # dat wordt het webadres /posts/naam-van-de-plek.html) en vul de velden in.
 # Regels die met # beginnen zijn uitleg en mogen blijven staan.
+# Vul de waarden in zonder aanhalingstekens eromheen.
 # Alleen plekken waar je zelf bent geweest.
 
+# De naam van de plek. Staat als kop op de pagina, op de homepage en op de kaart.
 titel: Naam van de plek
-# Eén zin voor Google. Leeg laten mag: dan nemen we de eerste zinnen van je tekst.
+# Titel voor Google: in het tabblad en als blauwe regel in de zoekresultaten.
+# De naam plus waar het over gaat, maximaal 60 tekens, zonder
+# "| Rotterdam by Ferry" erachter. Bijvoorbeeld:
+#   Panzerò Rotterdam: Italiaanse streetfood uit Puglia
+# Op de pagina zelf blijft de titel hierboven staan. Leeg laten kan, maar dan
+# ziet Google alleen de naam.
+seotitel:
+# Eén of twee zinnen voor Google (de tekst onder de titel in de
+# zoekresultaten), ongeveer 120 tot 155 tekens. Vul hem in: leeg laten kan,
+# maar dan nemen we de eerste zinnen van je tekst en die zijn vaak te kort.
 omschrijving:
 # centrum, noord, oost, zuid, west of maasvlakte
 gebied: centrum

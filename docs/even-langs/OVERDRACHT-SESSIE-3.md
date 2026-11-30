@@ -18,16 +18,17 @@ Ferry ging op vakantie en had weinig gebruikslimiet over, dus sessie 3 is verkle
 ## 2b. Nog te doen, na de vakantie van Ferry (de volgende sessie)
 
 1. **Het blok "Even verderop":** 2 of 3 tips in hetzelfde gebied of dezelfde categorie, onder elk verhaal en elke tip; geen tips, dan geen blok. "Misschien vind je dit ook leuk" en de verdeling onder de verhalen (`verdeelVerwantePosts`) blijven ongewijzigd. Nu is er maar één tip, dus het blok krijgt pas zin als er meer tips zijn.
-2. **Het hulpje** om in ongeveer 5 minuten een tip te maken: `npm run nieuwe-tip` plus de fotostap. Geen npm-pakketten.
+2. **Het hulpje** om in ongeveer 5 minuten een tip te maken: `npm run nieuwe-tip` plus de fotostap. Geen npm-pakketten. Het hulpje moet ook om `seotitel` en `omschrijving` vragen, net als het sjabloon (sinds 30 november 2026, zie CLAUDE.md, kopje "Korte tips"). Tot het er is, is `src/tips/_sjabloon.md` het hulpje.
 3. **Een klein fotootje voor de tipkaart** (bijvoorbeeld 176x176) in plaats van de `-kaart`-variant van 800x500 (review van het plan van sessie 2, bevinding 13.2).
 4. **Kleine punten uit de review van sessie 3** (bewust blijven liggen):
    1. `assets/img/de-kleine-kapitein-spellenhoek-kaart.jpg` wordt nergens gebruikt (alleen foto 1 heeft een `-kaart`-variant nodig); weghalen of laten staan.
    2. In `docs/even-langs/eerste-tip/` staat nog een kopie van de tip en de foto's; opruimen, of er "archief" bij zetten, zodat de .md niet uit de pas loopt met `src/tips/`.
    3. Op de tippagina laadt foto 2 meteen (`loading="eager"`), ook op de telefoon waar die onder de tekst staat (ongeveer 195 KB); op `lazy` zetten (ontwerpbesluit uit sessie 2).
-   4. Ferry koos bewust geen eigen `omschrijving` en geen vaste `publicatiedatum` voor De Kleine Kapitein: de meta description is de eerste zin van de tekst. Na ongeveer 4 weken in Search Console kijken (zie paragraaf 5). De tip sorteert op de datum van de commit die hem toevoegde (18 november 2026), dus alleen met een gewone merge-commit mergen, nooit squash of rebase.
+   4. Ferry koos eerst bewust geen eigen `omschrijving` en geen vaste `publicatiedatum` voor De Kleine Kapitein: de meta description was de eerste zin van de tekst (78 tekens). Sinds 30 november 2026 heeft De Kleine Kapitein een eigen `seotitel` en `omschrijving`, en Panzerò een eigen `seotitel` (zie paragraaf 5). De tip sorteert op de datum van de commit die hem toevoegde (18 november 2026), dus alleen met een gewone merge-commit mergen, nooit squash of rebase.
 
 5. **Homepage: te veel filters boven de verhalen.** Op de computer staan nu drie filterrijen (Soort, Categorie, Gebied) onder de hero, waardoor je pas na een scroll een verhaal ziet. Slimmer ontwerpen, zowel op mobiel als op de computer: bijvoorbeeld de filters achter een uitvouwknop ("Filters") met alleen de gekozen filters zichtbaar, zodat de eerste verhaalkaarten direct in beeld staan. Eerst een voorstel (schets) aan Ferry, dan pas bouwen; de bestaande besluiten (rij Soort, filters uit het adres, mobiele filterrij) moeten blijven werken.
 6. **Kaart op mobiel (opgelost op 18 november 2026, ter info):** een open popup verdween op een telefoon als je tikte voordat de kaarttegels binnen waren, doordat het load-event de kaart opnieuw inpaste. Opgelost met de vlag `bezoekerBezig` in `src/kaart.html` (zie CLAUDE.md, kopje `kaart.html`). Controleer bij elke wijziging aan het kaartscript met aanraking op 390px en trage tegels (de proef van die dag: tik op een pin terwijl `document.readyState` nog `interactive` is).
+7. **Broodkruimelpad bij verhalen (los punt, 30 november 2026):** bij een verhaal toont het broodkruimelpad (zichtbaar en in het BreadcrumbList-schema) de titel uit de `<title>`, dus bij Little Italy de lange SEO-titel. Bij een tip is dat sinds de `seotitel` altijd de korte naam. Overwegen of verhalen ook een korte naam in de kruimel moeten krijgen (bijvoorbeeld de H1 of de naam uit `places.json`). Bewust niet meegenomen in de PR van de seotitel.
 
 ## 3. Open punten uit de reviews van sessie 2
 
@@ -43,7 +44,7 @@ Ongewijzigd: eerst een plan, dan een review door een aparte reviewer (Opus 5.5 o
 
 ## 5. Herinnering
 
-Ongeveer 4 weken nadat de eerste tip live staat (eenmalige herinnering ingepland voor woensdag 16 december 2026): in Search Console kijken of de tips geïndexeerd worden. Zo niet, dan kan per tip `noindex: ja`.
+Ongeveer 4 weken nadat de eerste tip live staat (eenmalige herinnering ingepland voor woensdag 16 december 2026): in Search Console kijken of de tips geïndexeerd worden. Zo niet, dan kan per tip `noindex: ja`. Let op: sinds 30 november 2026 hebben De Kleine Kapitein en Panzerò een nieuwe titel in Google (`seotitel`) en De Kleine Kapitein ook een nieuwe omschrijving. Op 16 december staan die pas ruim twee weken live; kijk dus ook of Google de nieuwe titel en omschrijving al toont, en meet een eventueel effect op vertoningen en klikken vanaf 30 november.
 
 ### 6b. Tweede kaartfix op 18 november 2026 (popup sluit na een tik op een pin)
 

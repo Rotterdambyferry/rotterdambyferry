@@ -1,5 +1,6 @@
 ---
 titel: Panzerò
+seotitel: Panzerò Rotterdam: Italiaanse streetfood uit Puglia
 gebied: centrum
 categorie: lunchplek
 bezocht: 2026-11

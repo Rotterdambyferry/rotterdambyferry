@@ -1,5 +1,7 @@
 ---
 titel: De Kleine Kapitein
+seotitel: De Kleine Kapitein: kinderboekwinkel in Rotterdam-Centrum
+omschrijving: Kinderboekwinkel op de Botersloot met boeken voor alle leeftijden, originele cadeautjes en achterin een spellenhoek met houten treinbaan.
 gebied: centrum
 categorie: kidsproof
 bezocht: 2026-11
