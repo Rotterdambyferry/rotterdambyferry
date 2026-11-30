@@ -41,6 +41,7 @@ Sinds juli 2026 staan header en footer één keer in `partials/` in plaats van g
 - Bewerk de root-HTML nooit direct: de volgende build overschrijft die wijzigingen. Wijzigingen aan header of footer doe je in `partials/`.
 - Node.js (v24 LTS) is in juli 2026 op deze machine geïnstalleerd voor deze buildstap; het script gebruikt alleen de ingebouwde `fs`/`path`-modules, er zijn geen npm-packages.
 - Controle na een refactor aan de build zelf: na `npm run build` moet `git status` geen onverwachte wijzigingen aan de root-HTML tonen.
+- Vaste regel in `build.js` (sinds 30 november 2026): plak je met `replace()` tekst in een pagina die (deels) uit een post, tip, `places.json` of Instagram komt, geef de nieuwe tekst dan altijd mee via een functie (`() => tekst`, of `(regel) => regel + tekst` in plaats van `"$1" + tekst`), nooit als gewone tekst. In gewone vervangtekst hebben `$1`, `$&`, `` $` `` en `$'` een speciale betekenis: een titel als "Lunch voor $1" plakte vóór die datum stukken van de pagina in de og-tags en de JSON-LD. Een `"$1"` als bewuste terugverwijzing in de eigen code (zoals bij de links in een tip) blijft gewoon.
 
 ## Voorbereide posts publiceren op datum
 
