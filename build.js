@@ -893,16 +893,26 @@ function leesTips() {
     // staat juist zonder achtervoegsel in Google.
     let seoTitel = velden.seotitel || null;
     const achtervoegselEraf = /\s*\|\s*Rotterdam by Ferry\s*$/i;
+    // Eén melding per situatie: stond er alleen het achtervoegsel, dan niet
+    // daarna ook nog "geen seotitel ingevuld" (er stond wel iets).
     if (seoTitel && achtervoegselEraf.test(seoTitel)) {
       seoTitel = seoTitel.replace(achtervoegselEraf, "").trim() || null;
-      console.warn(`⚠ ${bron}: seotitel eindigt op "| Rotterdam by Ferry"; dat stuk is weggehaald, want een seotitel staat zonder achtervoegsel in Google.`);
+      console.warn(
+        seoTitel
+          ? `⚠ ${bron}: seotitel eindigt op "| Rotterdam by Ferry"; dat stuk is weggehaald, want een seotitel staat zonder achtervoegsel in Google.`
+          : `⚠ ${bron}: seotitel bevat alleen "| Rotterdam by Ferry"; dat is weggehaald, dus er is nu geen seotitel. Zet er de naam plus waar het over gaat neer (zie het sjabloon).`
+      );
+    } else if (!seoTitel) {
+      console.warn(`⚠ ${bron}: geen seotitel ingevuld; in Google staat dan alleen "${titel}${ACHTERVOEGSEL}". Zet bij seotitel de naam plus waar het over gaat (zie het sjabloon).`);
     }
     const paginaTitel = seoTitel || `${titel}${ACHTERVOEGSEL}`;
-    if (!seoTitel) {
-      console.warn(`⚠ ${bron}: geen seotitel ingevuld; in Google staat dan alleen "${paginaTitel}". Zet bij seotitel de naam plus waar het over gaat (zie het sjabloon).`);
-    }
     if (paginaTitel.length > TIP_MAX_TITEL) {
-      console.warn(`⚠ ${bron}: de titel voor Google is ${paginaTitel.length} tekens ("${paginaTitel}"); Google toont er ongeveer ${TIP_MAX_TITEL}. Maak de seotitel korter.`);
+      // Zonder seotitel is de titel "naam | Rotterdam by Ferry": dan helpt
+      // een seotitel (die staat zonder achtervoegsel in Google).
+      const advies = seoTitel
+        ? "Maak de seotitel korter."
+        : `Vul een seotitel in van maximaal ${TIP_MAX_TITEL} tekens; die staat zonder "| Rotterdam by Ferry" in Google.`;
+      console.warn(`⚠ ${bron}: de titel voor Google is ${paginaTitel.length} tekens ("${paginaTitel}"); Google toont er ongeveer ${TIP_MAX_TITEL}. ${advies}`);
     }
     for (const [veld, waarde] of [["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""]]) {
       if (TUSSEN_AANHALINGSTEKENS.test(waarde)) {

@@ -163,7 +163,11 @@ je zelf bent geweest. Een tip is één tekstbestand; de site maakt de rest
      zinnen, ongeveer 120 tot 155 tekens. Vul hem in; leeg laten kan, maar
      de eerste zinnen van je tekst zijn vaak te kort.
 
-   Vergeet je iets, dan zegt de build het met een ⚠-melding.
+   Vergeet je de seotitel, of laat je de omschrijving leeg en zijn de
+   eerste zinnen van je tekst samen korter dan 100 tekens, dan zegt de
+   build het met een ⚠-melding. Is de omschrijving die de site zelf maakt
+   lang genoeg, dan komt er geen melding: kijk dus zelf even of je hem
+   goed vindt.
 3. Foto's: zet ze in `assets\img` met dezelfde namen als in foto1 en foto2,
    met voor allebei een `-mobiel.jpg` en voor foto1 ook een `-kaart.jpg`
    (16:10). Wil je een mooie foto bij het delen op WhatsApp, maak dan een
