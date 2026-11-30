@@ -592,6 +592,15 @@ ${groepen}    </div>
 // "Misschien vind je dit ook leuk" en de pin in places.json (met
 // formaat "tip"). Er hoeft dus niets met de hand in src/places.json.
 //
+// Titel voor Google: het optionele veld "seotitel" (sinds november 2026).
+// Ingevuld wordt dat de <title>, zonder het achtervoegsel " | Rotterdam by
+// Ferry" (net als bij Little Italy: anders kapt Google de titel af), en
+// daarmee ook og:title, twitter:title, de JSON-LD headline en de
+// WhatsApp-deeltekst. De H1, de tipkaart op de homepage, de pin en popup op
+// de kaart, de plekkenlijst, places.json en het broodkruimelpad (zichtbaar
+// en in het BreadcrumbList-schema) houden de korte "titel". Leeg: de
+// <title> blijft "titel | Rotterdam by Ferry", zoals altijd.
+//
 // Bestaat er ook een verhaal met dezelfde naam (src/posts/<naam>.html) dat
 // al live is, dan wint het verhaal en wordt de tip overgeslagen, met een
 // waarschuwing. Heeft dat verhaal nog een publicatiedatum in de toekomst,
@@ -603,16 +612,30 @@ ${groepen}    </div>
 // lat/lon, foto's of alt-teksten, een foto die niet in assets/img staat, een
 // ongeldige publicatiedatum, een bezoekmaand in de toekomst. Waarschuwingen
 // (de build gaat door): meer dan TIP_MAX_WOORDEN woorden, een
-// gedachtestreepje, geen straat.
+// gedachtestreepje, geen straat, geen seotitel, een <title> langer dan
+// TIP_MAX_TITEL tekens, een seotitel die zelf op " | Rotterdam by Ferry"
+// eindigt (dat stuk haalt de build weg), een seotitel of omschrijving tussen
+// aanhalingstekens, en een automatische omschrijving korter dan
+// TIP_MIN_OMSCHRIJVING tekens.
 const tipsmap = path.join(bronmap, "tips");
 const TIP_MAX_WOORDEN = 150;
+// Ongeveer zoveel tekens toont Google van een titel; daarna wordt hij
+// afgekapt.
+const TIP_MAX_TITEL = 60;
+// Korter dan dit is een automatische omschrijving te mager voor Google (zo
+// had De Kleine Kapitein eerst maar één korte zin).
+const TIP_MIN_OMSCHRIJVING = 100;
+const ACHTERVOEGSEL = " | Rotterdam by Ferry";
+// Een waarde die met een aanhalingsteken begint én eindigt ('...' of "..."),
+// ook de typografische van een telefoon.
+const TUSSEN_AANHALINGSTEKENS = /^["'“”‘’„‚].*["'“”‘’]$/;
 const MAANDEN = [
   "januari", "februari", "maart", "april", "mei", "juni",
   "juli", "augustus", "september", "oktober", "november", "december",
 ];
 const GEDACHTESTREEPJE = /[\u2013\u2014]|&[mn]dash;/;
 const TIP_VELDEN = [
-  "titel", "omschrijving", "gebied", "categorie", "bezocht", "straat", "postcode", "lat", "lon",
+  "titel", "seotitel", "omschrijving", "gebied", "categorie", "bezocht", "straat", "postcode", "lat", "lon",
   "foto1", "alt1", "foto2", "alt2", "deelfoto", "publicatiedatum", "website", "instagram_url", "noindex",
 ];
 // Een link in de tekst: [linktekst](https://...). Het adres mag zelf één
@@ -864,7 +887,34 @@ function leesTips() {
     if (woorden > TIP_MAX_WOORDEN) {
       console.warn(`⚠ ${bron}: ${woorden} woorden, een tip is maximaal ${TIP_MAX_WOORDEN}. Misschien wordt dit een verhaal?`);
     }
-    for (const [veld, waarde] of [["titel", titel], ["omschrijving", velden.omschrijving || ""], ["tekst", tekst], ["alt1", alt1], ["alt2", alt2]]) {
+
+    // Titel voor Google (zie het commentaar bovenaan dit blok). Typt Ferry er
+    // zelf " | Rotterdam by Ferry" achter, dan gaat dat eraf: een seotitel
+    // staat juist zonder achtervoegsel in Google.
+    let seoTitel = velden.seotitel || null;
+    const achtervoegselEraf = /\s*\|\s*Rotterdam by Ferry\s*$/i;
+    if (seoTitel && achtervoegselEraf.test(seoTitel)) {
+      seoTitel = seoTitel.replace(achtervoegselEraf, "").trim() || null;
+      console.warn(`⚠ ${bron}: seotitel eindigt op "| Rotterdam by Ferry"; dat stuk is weggehaald, want een seotitel staat zonder achtervoegsel in Google.`);
+    }
+    const paginaTitel = seoTitel || `${titel}${ACHTERVOEGSEL}`;
+    if (!seoTitel) {
+      console.warn(`⚠ ${bron}: geen seotitel ingevuld; in Google staat dan alleen "${paginaTitel}". Zet bij seotitel de naam plus waar het over gaat (zie het sjabloon).`);
+    }
+    if (paginaTitel.length > TIP_MAX_TITEL) {
+      console.warn(`⚠ ${bron}: de titel voor Google is ${paginaTitel.length} tekens ("${paginaTitel}"); Google toont er ongeveer ${TIP_MAX_TITEL}. Maak de seotitel korter.`);
+    }
+    for (const [veld, waarde] of [["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""]]) {
+      if (TUSSEN_AANHALINGSTEKENS.test(waarde)) {
+        console.warn(`⚠ ${bron}: ${veld} staat tussen aanhalingstekens; die komen dan letterlijk in Google. Haal ze weg.`);
+      }
+    }
+    const omschrijving = velden.omschrijving || tipSamenvatting(platteTekst, 2, 155);
+    if (!velden.omschrijving && omschrijving.length < TIP_MIN_OMSCHRIJVING) {
+      console.warn(`⚠ ${bron}: de automatische omschrijving voor Google is maar ${omschrijving.length} tekens ("${omschrijving}"). Vul het veld omschrijving in, ongeveer 120 tot 155 tekens.`);
+    }
+
+    for (const [veld, waarde] of [["titel", titel], ["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""], ["tekst", tekst], ["alt1", alt1], ["alt2", alt2]]) {
       if (GEDACHTESTREEPJE.test(waarde)) console.warn(`⚠ ${bron}: gedachtestreepje in ${veld}. Gebruik een komma, dubbele punt of nieuwe zin.`);
     }
     if (!velden.straat) console.warn(`⚠ ${bron}: geen straat ingevuld; het adres ontbreekt dan op de pagina en in Google.`);
@@ -889,7 +939,9 @@ function leesTips() {
       bron,
       post: `posts/${naam}.html`,
       titel,
-      omschrijving: velden.omschrijving || tipSamenvatting(platteTekst, 2, 155),
+      // De <title>: de seotitel, of anders "titel | Rotterdam by Ferry".
+      paginaTitel,
+      omschrijving,
       gebied,
       categorie,
       bezochtTekst: `${MAANDEN[Number(maand) - 1]} ${jaar}`,
@@ -1015,7 +1067,7 @@ function tipHtml(tip) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${htmlTekst(tip.titel)} | Rotterdam by Ferry</title>
+  <title>${htmlTekst(tip.paginaTitel)}</title>
   <meta name="description" content="${htmlTekst(tip.omschrijving)}">${tip.instagramUrl ? `\n  <meta name="instagram_url" content="${htmlTekst(tip.instagramUrl)}">` : ""}
   <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
@@ -1293,8 +1345,11 @@ function jsonLdScript(schema) {
 // publicatie-/wijzigingsdatum uit git-geschiedenis. Heeft de post een eigen
 // plek in places.json, dan wordt die zowel als contentLocation (de
 // schema.org-manier om een artikel aan een locatie te koppelen) als als
-// tussenliggende kruimel in het BreadcrumbList meegenomen.
-function jsonLdBlok({ bronbestand, naam, relatiefUrl, paginaUrl, ogTitel, beschrijving, ogAfbeelding }) {
+// tussenliggende kruimel in het BreadcrumbList meegenomen. De laatste
+// kruimel heet kruimelTitel: bij een verhaal gelijk aan ogTitel, bij een tip
+// de korte naam (ook als de tip een eigen seotitel heeft), net als in het
+// zichtbare broodkruimelpad.
+function jsonLdBlok({ bronbestand, naam, relatiefUrl, paginaUrl, ogTitel, kruimelTitel, beschrijving, ogAfbeelding }) {
   const plek = plekVoorPagina(relatiefUrl);
 
   const schema = {
@@ -1338,7 +1393,7 @@ function jsonLdBlok({ bronbestand, naam, relatiefUrl, paginaUrl, ogTitel, beschr
       item: `${SITE}?gebied=${plek.gebied}`,
     });
   }
-  kruimels.push({ "@type": "ListItem", position: kruimels.length + 1, name: ogTitel, item: paginaUrl });
+  kruimels.push({ "@type": "ListItem", position: kruimels.length + 1, name: kruimelTitel, item: paginaUrl });
   const broodkruimelSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: kruimels };
 
   return jsonLdScript(schema) + "\n" + jsonLdScript(broodkruimelSchema);
@@ -1346,16 +1401,16 @@ function jsonLdBlok({ bronbestand, naam, relatiefUrl, paginaUrl, ogTitel, beschr
 
 // Bouwt het zichtbare broodkruimelpad boven een artikel: Home, eventueel het
 // gebied (als de post een eigen plek in places.json heeft — anders gewoon
-// overgeslagen), en de huidige paginatitel. Het gebied linkt naar de
-// homepage, alvast gefilterd via ?gebied=... (zie het filterscript in
-// src/index.html).
-function broodkruimelHtml(relatiefUrl, ogTitel) {
+// overgeslagen), en de huidige paginatitel (kruimelTitel: bij een tip de
+// korte naam, zie jsonLdBlok). Het gebied linkt naar de homepage, alvast
+// gefilterd via ?gebied=... (zie het filterscript in src/index.html).
+function broodkruimelHtml(relatiefUrl, kruimelTitel) {
   const plek = plekVoorPagina(relatiefUrl);
   const kruimels = ['<a href="/">Home</a>'];
   if (plek) {
     kruimels.push(`<a href="/?gebied=${plek.gebied}">${gebiedLabel(plek.gebied)}</a>`);
   }
-  kruimels.push(`<span aria-current="page">${attribuutTekst(ogTitel)}</span>`);
+  kruimels.push(`<span aria-current="page">${attribuutTekst(kruimelTitel)}</span>`);
   return `  <nav class="broodkruimel" aria-label="Kruimelpad">
     ${kruimels.join(' <span aria-hidden="true">&rsaquo;</span> ')}
   </nav>\n`;
@@ -1674,12 +1729,17 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   // Op elke post: BlogPosting-schema (JSON-LD) vlak voor </head>.
   if (delen[0] === "posts") {
     const postNaam = delen[1].slice(0, -".html".length);
+    // Laatste kruimel: bij een verhaal de titel zoals in de <title>, bij een
+    // tip altijd de korte naam, ook als de <title> een seotitel is. (Zonder
+    // seotitel is dat precies dezelfde tekst als ogTitel.)
+    const kruimelTitel = tip ? tip.titel : ogTitel;
     const jsonLd = jsonLdBlok({
       bronbestand,
       naam: postNaam,
       relatiefUrl,
       paginaUrl,
       ogTitel,
+      kruimelTitel,
       beschrijving,
       ogAfbeelding,
     });
@@ -1688,7 +1748,7 @@ for (const { bronbestand, relatief, tip } of bronnen) {
     // Broodkruimelpad vlak na de openende <main class="artikel">, boven de
     // labels. (De losse "← Alle verhalen"-link die hier vroeger stond, is in
     // september 2026 weggehaald: het broodkruimelpad en de footer doen hetzelfde.)
-    const broodkruimel = broodkruimelHtml(relatiefUrl, ogTitel);
+    const broodkruimel = broodkruimelHtml(relatiefUrl, kruimelTitel);
     resultaat = resultaat.replace('<main class="artikel">\n', `<main class="artikel">\n${broodkruimel}`);
 
     // Labels boven het artikel klikbaar maken (zie klikbareLabels hierboven).

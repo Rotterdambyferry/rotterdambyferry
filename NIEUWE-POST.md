@@ -146,11 +146,24 @@ je zelf bent geweest. Een tip is één tekstbestand; de site maakt de rest
 1. Ga naar `src\tips`, kopieer `_sjabloon.md` en geef de kopie de naam van
    de plek, alleen kleine letters en streepjes: `de-kleine-kapitein.md`.
    Dat wordt ook het webadres: `/posts/de-kleine-kapitein.html`.
-2. Vul de velden bovenaan in (titel, gebied, categorie, bezocht, straat,
-   postcode, lat/lon, foto1/alt1, foto2/alt2, website) en zet je tekst onder
-   de tweede regel `---`. De website van de zaak zet je er altijd bij, ook
+2. Vul de velden bovenaan in (titel, seotitel, omschrijving, gebied,
+   categorie, bezocht, straat, postcode, lat/lon, foto1/alt1, foto2/alt2,
+   website), zonder aanhalingstekens eromheen, en zet je tekst onder de
+   tweede regel `---`. De website van de zaak zet je er altijd bij, ook
    bij een kleine tip: zo steunen we de lokale ondernemer. Het wordt een
    link "Website" onder de tekst. Uitleg staat in het sjabloon zelf.
+   Voor Google:
+   - `titel` is de korte naam (De Kleine Kapitein). Die staat als kop op de
+     pagina, op de homepage en op de kaart.
+   - `seotitel` is de titel in Google en in het tabblad: de naam plus waar
+     het over gaat, maximaal 60 tekens, zonder "| Rotterdam by Ferry"
+     erachter. Bijvoorbeeld `Panzerò Rotterdam: Italiaanse streetfood uit
+     Puglia`. Leeg laten kan, maar dan ziet Google alleen de naam.
+   - `omschrijving` is de tekst onder die titel in Google: één of twee
+     zinnen, ongeveer 120 tot 155 tekens. Vul hem in; leeg laten kan, maar
+     de eerste zinnen van je tekst zijn vaak te kort.
+
+   Vergeet je iets, dan zegt de build het met een ⚠-melding.
 3. Foto's: zet ze in `assets\img` met dezelfde namen als in foto1 en foto2,
    met voor allebei een `-mobiel.jpg` en voor foto1 ook een `-kaart.jpg`
    (16:10). Wil je een mooie foto bij het delen op WhatsApp, maak dan een
