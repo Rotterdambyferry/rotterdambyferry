@@ -893,16 +893,26 @@ function leesTips() {
     // staat juist zonder achtervoegsel in Google.
     let seoTitel = velden.seotitel || null;
     const achtervoegselEraf = /\s*\|\s*Rotterdam by Ferry\s*$/i;
+    // Eén melding per situatie: stond er alleen het achtervoegsel, dan niet
+    // daarna ook nog "geen seotitel ingevuld" (er stond wel iets).
     if (seoTitel && achtervoegselEraf.test(seoTitel)) {
       seoTitel = seoTitel.replace(achtervoegselEraf, "").trim() || null;
-      console.warn(`⚠ ${bron}: seotitel eindigt op "| Rotterdam by Ferry"; dat stuk is weggehaald, want een seotitel staat zonder achtervoegsel in Google.`);
+      console.warn(
+        seoTitel
+          ? `⚠ ${bron}: seotitel eindigt op "| Rotterdam by Ferry"; dat stuk is weggehaald, want een seotitel staat zonder achtervoegsel in Google.`
+          : `⚠ ${bron}: seotitel bevat alleen "| Rotterdam by Ferry"; dat is weggehaald, dus er is nu geen seotitel. Zet er de naam plus waar het over gaat neer (zie het sjabloon).`
+      );
+    } else if (!seoTitel) {
+      console.warn(`⚠ ${bron}: geen seotitel ingevuld; in Google staat dan alleen "${titel}${ACHTERVOEGSEL}". Zet bij seotitel de naam plus waar het over gaat (zie het sjabloon).`);
     }
     const paginaTitel = seoTitel || `${titel}${ACHTERVOEGSEL}`;
-    if (!seoTitel) {
-      console.warn(`⚠ ${bron}: geen seotitel ingevuld; in Google staat dan alleen "${paginaTitel}". Zet bij seotitel de naam plus waar het over gaat (zie het sjabloon).`);
-    }
     if (paginaTitel.length > TIP_MAX_TITEL) {
-      console.warn(`⚠ ${bron}: de titel voor Google is ${paginaTitel.length} tekens ("${paginaTitel}"); Google toont er ongeveer ${TIP_MAX_TITEL}. Maak de seotitel korter.`);
+      // Zonder seotitel is de titel "naam | Rotterdam by Ferry": dan helpt
+      // een seotitel (die staat zonder achtervoegsel in Google).
+      const advies = seoTitel
+        ? "Maak de seotitel korter."
+        : `Vul een seotitel in van maximaal ${TIP_MAX_TITEL} tekens; die staat zonder "| Rotterdam by Ferry" in Google.`;
+      console.warn(`⚠ ${bron}: de titel voor Google is ${paginaTitel.length} tekens ("${paginaTitel}"); Google toont er ongeveer ${TIP_MAX_TITEL}. ${advies}`);
     }
     for (const [veld, waarde] of [["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""]]) {
       if (TUSSEN_AANHALINGSTEKENS.test(waarde)) {
@@ -1677,9 +1687,17 @@ for (const { bronbestand, relatief, tip } of bronnen) {
           : standaardOgAfbeelding
       : undefined,
   });
+  //
+  // Let op bij alle vervangingen hieronder: tekst die (deels) uit een post,
+  // tip of places.json komt, gaat altijd via een functie als tweede argument
+  // van replace(), nooit als gewone tekst. In gewone vervangtekst hebben $1,
+  // $&, $` en $' een speciale betekenis: een titel als "Lunch voor $1" plakte
+  // dan een stuk van de pagina in de og-tags en de JSON-LD (gevonden in de
+  // review van 30 november 2026). Met een functie komt de tekst er letterlijk
+  // in te staan.
   let resultaat = bestaandMetaBlok.test(inhoud)
-    ? inhoud.replace(bestaandMetaBlok, nieuwMetaBlok)
-    : inhoud.replace(/(<meta name="description" content="[^"]*">\n)/, `$1${nieuwMetaBlok}\n`);
+    ? inhoud.replace(bestaandMetaBlok, () => nieuwMetaBlok)
+    : inhoud.replace(/(<meta name="description" content="[^"]*">\n)/, (regel) => `${regel}${nieuwMetaBlok}\n`);
 
   // Preload-hints (fonts + eventueel de hero-/hoofdfoto) meteen na de
   // viewport-meta plakken — dus vóór de andere og/twitter-meta's en vóór de
@@ -1689,7 +1707,7 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   // op 26 augustus 2026 de LCP juist trager gemaakt i.p.v. sneller).
   resultaat = resultaat.replace(
     /(<meta name="viewport" content="[^"]*">\r?\n)/,
-    `$1${preloadHtml(root, relatief, inhoud)}\n`
+    (regel) => `${regel}${preloadHtml(root, relatief, inhoud)}\n`
   );
 
   // Instagram-knop in de knoppenrij van het deelblok: alleen aanwezig als
@@ -1710,16 +1728,16 @@ for (const { bronbestand, relatief, tip } of bronnen) {
       throw new Error(`Onbekende partial "${naam}" in ${relatief} — bestaat partials/${naam}.html wel?`);
     }
     return partials[naam]
-      .replace(/\{\{root\}\}/g, root)
-      .replace(/\{\{deel-url\}\}/g, encodeURIComponent(paginaUrl))
+      .replace(/\{\{root\}\}/g, () => root)
+      .replace(/\{\{deel-url\}\}/g, () => encodeURIComponent(paginaUrl))
       // Zelfde bericht als assets/deel.js maakt (titel, nieuwe regel, URL),
       // zodat de WhatsApp-knop ook zonder JavaScript de titel meestuurt.
-      .replace(/\{\{deel-tekst\}\}/g, encodeURIComponent(ogTitel + "\n" + paginaUrl))
-      .replace(/\{\{instagram-knop\}\}/g, instagramKnop);
+      .replace(/\{\{deel-tekst\}\}/g, () => encodeURIComponent(ogTitel + "\n" + paginaUrl))
+      .replace(/\{\{instagram-knop\}\}/g, () => instagramKnop);
   });
 
   // Vervang de stylesheet-link door de volledige stijl, inline in de pagina.
-  resultaat = resultaat.replace(stijlLink, "<style>\n" + stijl + "\n  </style>");
+  resultaat = resultaat.replace(stijlLink, () => "<style>\n" + stijl + "\n  </style>");
 
   // Post-foto's die smaller uitvallen dan de leeskolom een "smal"-klasse
   // geven (zie markeerSmallePostFotos hierboven) — geen effect op pagina's
@@ -1743,13 +1761,13 @@ for (const { bronbestand, relatief, tip } of bronnen) {
       beschrijving,
       ogAfbeelding,
     });
-    resultaat = resultaat.replace("</head>", jsonLd + "\n</head>");
+    resultaat = resultaat.replace("</head>", () => jsonLd + "\n</head>");
 
     // Broodkruimelpad vlak na de openende <main class="artikel">, boven de
     // labels. (De losse "← Alle verhalen"-link die hier vroeger stond, is in
     // september 2026 weggehaald: het broodkruimelpad en de footer doen hetzelfde.)
     const broodkruimel = broodkruimelHtml(relatiefUrl, kruimelTitel);
-    resultaat = resultaat.replace('<main class="artikel">\n', `<main class="artikel">\n${broodkruimel}`);
+    resultaat = resultaat.replace('<main class="artikel">\n', () => `<main class="artikel">\n${broodkruimel}`);
 
     // Labels boven het artikel klikbaar maken (zie klikbareLabels hierboven).
     resultaat = klikbareLabels(resultaat, relatief);
@@ -1806,14 +1824,14 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   if (delen[0] === "posts") {
     const verwant = verwanteHtml(relatiefUrl, root);
     if (verwant) {
-      resultaat = resultaat.replace(/<\/main>/, verwant + "</main>");
+      resultaat = resultaat.replace(/<\/main>/, () => verwant + "</main>");
     }
   }
 
   // Op over.html (of elke andere pagina met de marker): "Leestips" met de
   // 3 meest recente posts op de aangegeven plek plakken.
   if (resultaat.includes("<!-- LEESTIPS -->")) {
-    resultaat = resultaat.replace(/[ \t]*<!-- LEESTIPS -->\n\n?/, leestipsHtml(root));
+    resultaat = resultaat.replace(/[ \t]*<!-- LEESTIPS -->\n\n?/, () => leestipsHtml(root));
   }
 
   // Op kaart.html: "Alle plekken op een rij" onder de kaart. Vervangen via
