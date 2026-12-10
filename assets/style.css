@@ -1479,14 +1479,17 @@ a.tag.formaat-tip:focus-visible {
   white-space: nowrap;
 }
 .site-footer .footer-privacy:hover { color: var(--papier); }
-/* Mobiel: tikvlak van minimaal 44px hoog, zonder dat de regel hoger wordt
-   (zelfde trucje als bij de broodkruimellinks: padding vergroot het
-   tikvlak, de even grote negatieve marge houdt de opmaak gelijk). */
+/* Mobiel: tikvlak van minimaal 44px hoog, zonder dat de regel hoger wordt.
+   Een onzichtbaar vlak (::before) om de link heen, zoals bij de knop Wis
+   filters; zo blijft de focusring netjes om het woord zelf en valt hij niet
+   over de regel erboven (wat bij padding met negatieve marge wel gebeurde).
+   Werkt omdat de link nooit afbreekt (white-space: nowrap hierboven). */
 @media (max-width: 640px) {
-  .site-footer .footer-privacy {
-    display: inline-block;
-    padding: 0.8rem 0.4rem;
-    margin: -0.8rem -0.4rem;
+  .site-footer .footer-privacy { position: relative; }
+  .site-footer .footer-privacy::before {
+    content: "";
+    position: absolute;
+    inset: -15px -8px;
   }
 }
 
