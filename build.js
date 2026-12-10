@@ -1856,6 +1856,16 @@ for (const { bronbestand, relatief, tip } of bronnen) {
     resultaat = resultaat.replace("</head>", '  <meta name="robots" content="noindex">\n</head>');
   }
 
+  // privacy.html (de privacyverklaring, sinds december 2026) hoort bewust
+  // niet in Google: zelfde noindex-regel als hierboven, en verderop ook geen
+  // regel in de sitemap. De pagina is er voor bezoekers (link in de footer)
+  // en als vaste privacylink voor Google (de datamotor), niet om gevonden te
+  // worden.
+  const isPrivacy = relatief === "privacy.html";
+  if (isPrivacy) {
+    resultaat = resultaat.replace("</head>", '  <meta name="robots" content="noindex">\n</head>');
+  }
+
   // 404.html hoort niet in Google: noindex, en verderop ook geen regel in
   // de sitemap.
   if (is404) {
@@ -1871,7 +1881,7 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   console.log(`✓ ${relatief}${tip ? "  (tip)" : ""}`);
   aantal++;
 
-  if (!is404 && (!isSnapshotsPagina || snapshotsEcht) && !(tip && tip.noindex)) {
+  if (!is404 && !isPrivacy && (!isSnapshotsPagina || snapshotsEcht) && !(tip && tip.noindex)) {
     sitemapPaginas.push({ url: paginaUrl, bronbestand });
   }
 }
