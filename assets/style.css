@@ -1466,6 +1466,29 @@ a.tag.formaat-tip:focus-visible {
   font-size: 0.9rem;
 }
 .site-footer a { color: var(--papier); }
+/* Link "Privacy" achter de regel onderin de footer (sinds december 2026):
+   klein en wat gedempt, maar onderstreept zodat hij als link herkenbaar
+   blijft. De middenpunt ervoor is alleen opmaak (aria-hidden). */
+.footer-scheiding {
+  margin: 0 0.45rem;
+  opacity: 0.6;
+}
+.site-footer .footer-privacy {
+  font-size: 0.85rem;
+  color: rgba(250, 249, 245, 0.75);
+  white-space: nowrap;
+}
+.site-footer .footer-privacy:hover { color: var(--papier); }
+/* Mobiel: tikvlak van minimaal 44px hoog, zonder dat de regel hoger wordt
+   (zelfde trucje als bij de broodkruimellinks: padding vergroot het
+   tikvlak, de even grote negatieve marge houdt de opmaak gelijk). */
+@media (max-width: 640px) {
+  .site-footer .footer-privacy {
+    display: inline-block;
+    padding: 0.8rem 0.4rem;
+    margin: -0.8rem -0.4rem;
+  }
+}
 
 /* Deelknoppen + terug-link bovenin de footer */
 .footer-delen {
