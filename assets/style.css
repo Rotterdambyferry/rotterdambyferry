@@ -1445,6 +1445,8 @@ a.tag.formaat-tip:focus-visible {
 /* 404.html: geen deelblok ("Iemand die dit moet weten?") onder een pagina
    die niet bestaat. */
 .pagina-404 .footer-delen { display: none; }
+/* privacy.html: ook geen deelblok, een privacyverklaring deel je niet. */
+.pagina-privacy .footer-delen { display: none; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1464,6 +1466,32 @@ a.tag.formaat-tip:focus-visible {
   font-size: 0.9rem;
 }
 .site-footer a { color: var(--papier); }
+/* Link "Privacy" achter de regel onderin de footer (sinds december 2026):
+   klein en wat gedempt, maar onderstreept zodat hij als link herkenbaar
+   blijft. De middenpunt ervoor is alleen opmaak (aria-hidden). */
+.footer-scheiding {
+  margin: 0 0.45rem;
+  opacity: 0.6;
+}
+.site-footer .footer-privacy {
+  font-size: 0.85rem;
+  color: rgba(250, 249, 245, 0.75);
+  white-space: nowrap;
+}
+.site-footer .footer-privacy:hover { color: var(--papier); }
+/* Mobiel: tikvlak van minimaal 44px hoog, zonder dat de regel hoger wordt.
+   Een onzichtbaar vlak (::before) om de link heen, zoals bij de knop Wis
+   filters; zo blijft de focusring netjes om het woord zelf en valt hij niet
+   over de regel erboven (wat bij padding met negatieve marge wel gebeurde).
+   Werkt omdat de link nooit afbreekt (white-space: nowrap hierboven). */
+@media (max-width: 640px) {
+  .site-footer .footer-privacy { position: relative; }
+  .site-footer .footer-privacy::before {
+    content: "";
+    position: absolute;
+    inset: -15px -8px;
+  }
+}
 
 /* Deelknoppen + terug-link bovenin de footer */
 .footer-delen {
