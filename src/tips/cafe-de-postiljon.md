@@ -23,4 +23,4 @@ Het gebied is constant in ontwikkeling. Loop je het ene hoekje om, dan gaat het 
 
 Een echte bruine kroeg, mooi van buiten en van binnen. Inrichting, kleur, tafels, barpersoneel, allemaal top. En dat ook nog op een mooie plek.
 
-Op zaterdag staat de Rotterdamse Oogst op het Noordplein. Dus ga eerst lekker over de markt en daarna borrelen bij de Postiljon, op het terras of lekker binnen.
+Op zaterdag staat de Rotterdamse Oogst op het Noordplein. Dus ga eerst over de markt en daarna lekker borrelen bij de Postiljon, op het terras of binnen.
