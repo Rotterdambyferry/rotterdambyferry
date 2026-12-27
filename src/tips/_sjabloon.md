@@ -44,6 +44,11 @@ publicatiedatum:
 # steunen we de lokale ondernemer en linken zij straks misschien terug.
 # Het wordt een link "Website" onder de tekst. Begin met https://
 website:
+# Optioneel: de gewone openingstijden, op één regel. Neem ze alleen over van de
+# website van de zaak zelf, en zet er geen gedachtestreepjes in. Bijvoorbeeld:
+#   dinsdag tot en met zaterdag 10.00 tot 18.00 uur, zondag en maandag gesloten
+# Staan ze niet op hun eigen site, laat het veld dan leeg.
+openingstijden:
 # Optioneel
 instagram_url:
 # Op "ja" zetten om de tip uit Google te houden (dan ook niet in de sitemap)

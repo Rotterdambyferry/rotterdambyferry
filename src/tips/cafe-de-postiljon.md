@@ -16,6 +16,7 @@ alt2: Mensen op het overdekte terras van de Postiljon op het Noordplein, onder e
 deelfoto: cafe-de-postiljon-deel.jpg
 publicatiedatum: 2027-01-08
 website: https://www.cafepostiljon.nl/
+openingstijden: dinsdag tot en met donderdag en zondag 12.00 tot 00.00 uur, vrijdag en zaterdag 12.00 tot 01.00 uur, maandag gesloten
 ---
 Ik ben gek op bruine kroegen, ze geven onze stad karakter. Café de Postiljon op het Noordplein is mijn favoriet in Rotterdam-Noord.
 

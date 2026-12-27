@@ -636,7 +636,7 @@ const MAANDEN = [
 const GEDACHTESTREEPJE = /[\u2013\u2014]|&[mn]dash;/;
 const TIP_VELDEN = [
   "titel", "seotitel", "omschrijving", "gebied", "categorie", "bezocht", "straat", "postcode", "lat", "lon",
-  "foto1", "alt1", "foto2", "alt2", "deelfoto", "publicatiedatum", "website", "instagram_url", "noindex",
+  "foto1", "alt1", "foto2", "alt2", "deelfoto", "publicatiedatum", "website", "openingstijden", "instagram_url", "noindex",
 ];
 // Een link in de tekst: [linktekst](https://...). Het adres mag zelf één
 // paar haakjes bevatten (bv. Wikipedia-links).
@@ -924,7 +924,7 @@ function leesTips() {
       console.warn(`⚠ ${bron}: de automatische omschrijving voor Google is maar ${omschrijving.length} tekens ("${omschrijving}"). Vul het veld omschrijving in, ongeveer 120 tot 155 tekens.`);
     }
 
-    for (const [veld, waarde] of [["titel", titel], ["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""], ["tekst", tekst], ["alt1", alt1], ["alt2", alt2]]) {
+    for (const [veld, waarde] of [["titel", titel], ["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""], ["tekst", tekst], ["openingstijden", velden.openingstijden || ""], ["alt1", alt1], ["alt2", alt2]]) {
       if (GEDACHTESTREEPJE.test(waarde)) console.warn(`⚠ ${bron}: gedachtestreepje in ${veld}. Gebruik een komma, dubbele punt of nieuwe zin.`);
     }
     if (!velden.straat) console.warn(`⚠ ${bron}: geen straat ingevuld; het adres ontbreekt dan op de pagina en in Google.`);
@@ -965,6 +965,7 @@ function leesTips() {
       alt2,
       deelfoto,
       website: velden.website || null,
+      openingstijden: velden.openingstijden || null,
       instagramUrl: velden.instagram_url || null,
       noindex: /^(ja|true|1)$/i.test(velden.noindex || ""),
       alineas: tipAlineas(tekst),
@@ -1072,6 +1073,10 @@ function tipHtml(tip) {
   ]
     .filter(Boolean)
     .join(" &middot; ");
+  // Optioneel, op een eigen regel boven het adres (zie het sjabloon).
+  const open = tip.openingstijden
+    ? `<span class="tip-open">Open: ${htmlTekst(tip.openingstijden)}</span> `
+    : "";
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -1112,7 +1117,7 @@ ${foto(tip.foto1, tip.alt1, 1, true)}
 ${tip.alineas.map((a) => `    <p>${a}</p>`).join("\n")}
   </div>
 ${foto(tip.foto2, tip.alt2, 2, false)}
-  <p class="tip-adres">${adres}</p>
+  <p class="tip-adres">${open}${adres}</p>
   </div>
 </main>
 

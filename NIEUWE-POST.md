@@ -132,9 +132,9 @@ nieuwe post en zet hem klaar in de map `posts`. Dan `git add -A`, dan
 staat het live.)
 
 Heb je bij stap 1 een publicatiedatum ingevuld, dan hoef je op die dag
-zelf niets te doen: elke ochtend controleert de site vanzelf of er een
+zelf niets te doen: een paar keer per dag controleert de site vanzelf of er een
 post is waarvan de datum is aangebroken, en zet die dan automatisch
-online.
+online. Dat is in de loop van die dag, niet op een vast uur.
 
 ## Een korte tip ("Even langs")
 
@@ -152,6 +152,9 @@ je zelf bent geweest. Een tip is één tekstbestand; de site maakt de rest
    tweede regel `---`. De website van de zaak zet je er altijd bij, ook
    bij een kleine tip: zo steunen we de lokale ondernemer. Het wordt een
    link "Website" onder de tekst. Uitleg staat in het sjabloon zelf.
+   Staan de openingstijden op de website van de zaak zelf, zet ze dan op één
+   regel bij `openingstijden`. Ze komen boven het adres te staan. Staan ze er
+   niet, laat het veld dan leeg.
    Voor Google:
    - `titel` is de korte naam (De Kleine Kapitein). Die staat als kop op de
      pagina, op de homepage en op de kaart.
@@ -266,7 +269,7 @@ met `video.js` onderaan de post nodig.
 ## Snapshots uit 010 (je Instagram op de site)
 
 De pagina `instagram.html` laat steeds je laatste 6 Instagram-posts zien.
-Daar hoef je niets voor te doen: bij elke publicatie (en elke ochtend)
+Daar hoef je niets voor te doen: bij elke publicatie (en een paar keer per dag)
 worden ze vanzelf opgehaald. Wil je toch iets aanpassen, dan doe je dat
 in `src\instagram-uitzonderingen.json`, per post met de code uit de
 Instagram-link (bij `instagram.com/p/DeLpySNuRcr/` is dat `DeLpySNuRcr`):

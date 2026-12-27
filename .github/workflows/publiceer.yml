@@ -3,7 +3,7 @@ name: Bouw en publiceer
 # Draait de buildstap (node build.js) en zet het resultaat op GitHub Pages.
 # Dat gebeurt in drie gevallen:
 #  - bij elke push naar main (zoals nu al gebeurt via "Deploy from a branch");
-#  - elke ochtend automatisch, zodat een voorbereide post met een
+#  - drie keer per dag automatisch, zodat een voorbereide post met een
 #    publicatiedatum vanzelf verschijnt zonder dat iemand hoeft te pushen
 #    (zie "Voorbereide posts publiceren op datum" in CLAUDE.md);
 #  - handmatig via de knop "Run workflow" hierboven op GitHub.
@@ -16,9 +16,15 @@ on:
   push:
     branches: [main]
   schedule:
-    # 06:00 UTC = 07:00 of 08:00 Nederlandse tijd, afhankelijk van zomer-/
-    # wintertijd. Het exacte tijdstip maakt niet uit, dit is gewoon "'s ochtends".
-    - cron: "0 6 * * *"
+    # GitHub start geplande runs vaak uren te laat (gemeten in december 2026:
+    # 1 tot 20 uur na het geplande tijdstip). Daarom drie pogingen per dag, op
+    # een rustige minuut, zodat een voorbereide post op zijn publicatiedatum
+    # zo vroeg mogelijk online komt. Tijden in UTC: 's nachts en 's ochtends
+    # in Nederland. Extra runs zijn onschuldig: elke run publiceert gewoon de
+    # complete, actuele site.
+    - cron: "23 1 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 7 * * *"
   workflow_dispatch:
 
 permissions:
