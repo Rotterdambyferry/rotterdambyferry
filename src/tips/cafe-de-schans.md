@@ -15,10 +15,10 @@ foto2: cafe-de-schans-terras.jpg
 alt2: Volle tafeltjes op het zonnige terras van Café De Schans, met gekleurde slingers aan de groene luifel
 deelfoto: cafe-de-schans-deel.jpg
 ---
-In de zomer gaan we vaak naar bierfestival Hop, en dan maken we altijd een kroegentocht. Als je vanaf Delfshaven alle kroegen langsloopt, kom je langs het Heemraadsplein, waar Hop nu zit. Van al die kroegen is Café De Schans mijn favoriet.
+Elke zomer is er twee dagen lang bierfestival Hop op het Heemraadsplein. Wij gaan daar vaak heen en maken er dan een kroegentocht van, vanaf Delfshaven alle kroegen langs richting het plein. Café De Schans aan de Schiedamseweg is daarvan mijn favoriet.
 
-Wat maakt het voor mij zo mooi? De sfeer. Vaak staat dezelfde barvrouw achter de bar, je wordt buiten gewoon geserveerd en je kunt een bonnetje maken.
+Het is er altijd gezellig. Vaak staat dezelfde barvrouw achter de bar, je zit lekker relaxed buiten, wordt gewoon geserveerd en kunt een bonnetje maken.
 
-Binnen heb je een authentieke bar en een bruine inrichting, lekker Rotterdams. Er zitten wat stamgasten, mensen uit de buurt en mensen die toevallig voorbijlopen. Dat is echt een heel leuk sfeertje.
+Binnen is het echt wat je verwacht van een oude bruine kroeg, met een mooie authentieke bar en die typische bruine inrichting. Er zitten wat stamgasten, mensen uit de buurt en mensen die toevallig voorbijlopen. Echt een heel leuk sfeertje.
 
-Ben je in Delfshaven en hou je van een bruine kroeg? Dan mag je De Schans niet overslaan. In de zomer lekker op het terras, in de winter binnen.
+Dus ben je in Delfshaven en hou je van een bruine kroeg, dan mag je De Schans niet overslaan. In de zomer op het terras, in de winter lekker binnen.
