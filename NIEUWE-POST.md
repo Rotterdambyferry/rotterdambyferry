@@ -152,6 +152,9 @@ je zelf bent geweest. Een tip is één tekstbestand; de site maakt de rest
    tweede regel `---`. De website van de zaak zet je er altijd bij, ook
    bij een kleine tip: zo steunen we de lokale ondernemer. Het wordt een
    link "Website" onder de tekst. Uitleg staat in het sjabloon zelf.
+   Staan de openingstijden op de website van de zaak zelf, zet ze dan op één
+   regel bij `openingstijden`. Ze komen boven het adres te staan. Staan ze er
+   niet, laat het veld dan leeg.
    Voor Google:
    - `titel` is de korte naam (De Kleine Kapitein). Die staat als kop op de
      pagina, op de homepage en op de kaart.
