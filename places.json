@@ -159,6 +159,22 @@
     "teaser": "Bbq'en op een dak in de stad: ieder jaar weer iets magisch."
   },
   {
+    "naam": "Café De Schans",
+    "formaat": "tip",
+    "lat": 51.909668,
+    "lon": 4.447626,
+    "categorie": [
+      "bruine-kroeg"
+    ],
+    "gebied": "west",
+    "post": "posts/cafe-de-schans.html",
+    "image": "assets/img/cafe-de-schans-bar-kaart.jpg",
+    "alt": "De bar van Café De Schans met de geschilderde skyline van Rotterdam erboven, de Heineken-tap en het bordje Hier mag U met zwart geld betalen",
+    "teaser": "In de zomer gaan we vaak naar bierfestival Hop, en dan maken we altijd een kroegentocht.",
+    "straat": "Schiedamseweg 12B",
+    "postcode": "3025 AA"
+  },
+  {
     "naam": "De Kleine Kapitein",
     "formaat": "tip",
     "lat": 51.922104,
