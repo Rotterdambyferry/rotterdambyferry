@@ -1075,7 +1075,7 @@ function tipHtml(tip) {
     .join(" &middot; ");
   // Optioneel, op een eigen regel boven het adres (zie het sjabloon).
   const open = tip.openingstijden
-    ? `<span class="tip-open">Open: ${htmlTekst(tip.openingstijden)}</span>`
+    ? `<span class="tip-open">Open: ${htmlTekst(tip.openingstijden)}</span> `
     : "";
   return `<!DOCTYPE html>
 <html lang="nl">
