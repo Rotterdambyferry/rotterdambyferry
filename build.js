@@ -617,9 +617,10 @@ ${groepen}    </div>
 // (de build gaat door): meer dan TIP_MAX_WOORDEN woorden, een
 // gedachtestreepje, geen straat, geen seotitel, een <title> langer dan
 // TIP_MAX_TITEL tekens, een seotitel die zelf op " | Rotterdam by Ferry"
-// eindigt (dat stuk haalt de build weg), een seotitel of omschrijving tussen
-// aanhalingstekens, en een automatische omschrijving korter dan
-// TIP_MIN_OMSCHRIJVING tekens.
+// eindigt (dat stuk haalt de build weg), een seotitel, omschrijving of teaser
+// tussen aanhalingstekens, een teaser langer dan TIP_MAX_TEASER tekens, en
+// een automatische omschrijving korter dan TIP_MIN_OMSCHRIJVING tekens. Een
+// teaser met < of > stopt de build.
 const tipsmap = path.join(bronmap, "tips");
 const TIP_MAX_WOORDEN = 150;
 // Ongeveer zoveel tekens toont Google van een titel; daarna wordt hij
@@ -628,6 +629,9 @@ const TIP_MAX_TITEL = 60;
 // Korter dan dit is een automatische omschrijving te mager voor Google (zo
 // had De Kleine Kapitein eerst maar één korte zin).
 const TIP_MIN_OMSCHRIJVING = 100;
+// Zoveel tekens past er netjes in de popup op de kaart (de zin onder de naam
+// van de plek). Geldt voor de eerste zin van de tekst én voor het veld teaser.
+const TIP_MAX_TEASER = 110;
 const ACHTERVOEGSEL = " | Rotterdam by Ferry";
 // Een waarde die met een aanhalingsteken begint én eindigt ('...' of "..."),
 // ook de typografische van een telefoon.
@@ -638,7 +642,7 @@ const MAANDEN = [
 ];
 const GEDACHTESTREEPJE = /[\u2013\u2014]|&[mn]dash;/;
 const TIP_VELDEN = [
-  "titel", "seotitel", "omschrijving", "gebied", "categorie", "bezocht", "straat", "postcode", "lat", "lon",
+  "titel", "seotitel", "omschrijving", "teaser", "gebied", "categorie", "bezocht", "straat", "postcode", "lat", "lon",
   "foto1", "alt1", "foto2", "alt2", "deelfoto", "publicatiedatum", "website", "openingstijden", "instagram_url", "noindex",
 ];
 // Een link in de tekst: [linktekst](https://...). Het adres mag zelf één
@@ -927,7 +931,23 @@ function leesTips() {
       console.warn(`⚠ ${bron}: de automatische omschrijving voor Google is maar ${omschrijving.length} tekens ("${omschrijving}"). Vul het veld omschrijving in, ongeveer 120 tot 155 tekens.`);
     }
 
-    for (const [veld, waarde] of [["titel", titel], ["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""], ["tekst", tekst], ["openingstijden", velden.openingstijden || ""], ["alt1", alt1], ["alt2", alt2]]) {
+    // De zin in de popup op de kaart (en als "teaser" in places.json): het
+    // veld teaser, of anders de eerste zin van de tekst. Het veld is er voor
+    // een tip die met iets anders dan de plek zelf begint (Café De Schans
+    // begon met bierfestival Hop, en dat stond dan in de popup).
+    const eigenTeaser = velden.teaser || "";
+    if (/[<>]/.test(eigenTeaser)) {
+      throw new Error(`${bron}: teaser mag geen < of > bevatten; het is gewone tekst, één zin over de plek.`);
+    }
+    if (TUSSEN_AANHALINGSTEKENS.test(eigenTeaser)) {
+      console.warn(`⚠ ${bron}: teaser staat tussen aanhalingstekens; die komen dan letterlijk op de kaart. Haal ze weg.`);
+    }
+    if (eigenTeaser.length > TIP_MAX_TEASER) {
+      console.warn(`⚠ ${bron}: teaser is ${eigenTeaser.length} tekens; in de popup op de kaart past ongeveer ${TIP_MAX_TEASER}. Maak hem korter.`);
+    }
+    const teaser = eigenTeaser || tipSamenvatting(platteTekst, 1, TIP_MAX_TEASER);
+
+    for (const [veld, waarde] of [["titel", titel], ["seotitel", seoTitel || ""], ["omschrijving", velden.omschrijving || ""], ["teaser", eigenTeaser], ["tekst", tekst], ["openingstijden", velden.openingstijden || ""], ["alt1", alt1], ["alt2", alt2]]) {
       if (GEDACHTESTREEPJE.test(waarde)) console.warn(`⚠ ${bron}: gedachtestreepje in ${veld}. Gebruik een komma, dubbele punt of nieuwe zin.`);
     }
     if (!velden.straat) console.warn(`⚠ ${bron}: geen straat ingevuld; het adres ontbreekt dan op de pagina en in Google.`);
@@ -972,7 +992,7 @@ function leesTips() {
       instagramUrl: velden.instagram_url || null,
       noindex: /^(ja|true|1)$/i.test(velden.noindex || ""),
       alineas: tipAlineas(tekst),
-      teaser: tipSamenvatting(platteTekst, 1, 110),
+      teaser,
       kaartTekst: tipSamenvatting(platteTekst, 3, 260),
       publicatie,
       verborgen,

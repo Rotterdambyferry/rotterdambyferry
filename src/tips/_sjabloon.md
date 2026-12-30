@@ -19,6 +19,11 @@ seotitel:
 # zoekresultaten), ongeveer 120 tot 155 tekens. Vul hem in: leeg laten kan,
 # maar dan nemen we de eerste zinnen van je tekst en die zijn vaak te kort.
 omschrijving:
+# Optioneel: de ene zin die op de kaart in het ballonnetje van deze plek staat,
+# maximaal 110 tekens. Leeg laten kan: dan nemen we de eerste zin van je tekst.
+# Vul hem in als je tekst met iets anders begint dan de plek zelf (een festival,
+# een herinnering), anders zegt de kaart niets over de plek.
+teaser:
 # centrum, noord, oost, zuid, west of maasvlakte
 gebied: centrum
 # Eén of meer, met een komma: restaurant, lunchplek, bruine-kroeg, kidsproof,

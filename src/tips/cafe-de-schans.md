@@ -2,6 +2,7 @@
 titel: Café De Schans
 seotitel: Café De Schans: bruine kroeg in Rotterdam-Delfshaven
 omschrijving: Café De Schans aan de Schiedamseweg is mijn favoriete bruine kroeg in Delfshaven. In de zomer lekker op het terras, in de winter gezellig binnen.
+teaser: Mijn favoriete bruine kroeg in Delfshaven. In de zomer op het terras, in de winter lekker binnen.
 gebied: west
 categorie: bruine-kroeg
 bezocht: 2026-08
