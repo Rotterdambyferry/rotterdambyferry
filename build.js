@@ -1938,7 +1938,7 @@ ${eerdere.map(mrKaartHtml).join("\n")}
 <main class="mr-rubriek">
   <header class="mr-rubriek-kop">
     <h1>Mijn Rotterdam</h1>
-    <p>Elke maand vertelt een Rotterdammer over zijn of haar stad. Bekend of onbekend, van Zuid tot Noord.</p>
+    <p>Elke maand vertelt een bekende of minder bekende Rotterdammer over zijn of haar favoriete plekken in de stad.</p>
   </header>
 
   <section class="mr-nieuwste" aria-labelledby="mr-nieuwste-kop">
