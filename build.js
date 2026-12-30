@@ -1695,7 +1695,13 @@ function leesAfleveringen() {
     if (publicatie && !/^\d{4}-\d{2}-\d{2}$/.test(publicatie)) {
       throw new Error(`${bron}: publicatiedatum "${publicatie}" moet eruitzien als JJJJ-MM-DD.`);
     }
-    const concept = /^(ja|true|1)$/i.test(velden.concept || "");
+    // Alleen een duidelijke waarde telt. Een tikfout of extra woord (zoals
+    // "ja, testlink") zou de aflevering anders stilletjes live zetten.
+    const conceptWaarde = (velden.concept || "").trim().toLowerCase();
+    if (!["", "ja", "true", "1", "nee", "false", "0"].includes(conceptWaarde)) {
+      throw new Error(`${bron}: concept "${velden.concept}" is niet duidelijk. Vul "ja" in (testlink) of "nee" (live), of laat het veld leeg voor live.`);
+    }
+    const concept = ["ja", "true", "1"].includes(conceptWaarde);
     if (!concept && !publicatie) {
       throw new Error(`${bron}: zonder "concept: ja" is een publicatiedatum verplicht (JJJJ-MM-DD).`);
     }
