@@ -406,6 +406,9 @@ function preloadHtml(root, relatief, inhoud) {
     afbeelding = eersteAfbeelding(inhoud, /<img class="hero-foto"[^>]*\bid="hero-foto"([^>]*)>/);
   } else if (relatief.startsWith("posts" + path.sep)) {
     afbeelding = eersteAfbeelding(inhoud, /<figure class="(?:foto|post-foto|tip-foto tip-foto-1)">\s*<img\b([^>]*)>/);
+  } else if (relatief.startsWith("mijn-rotterdam" + path.sep)) {
+    // Aflevering: het portret. Rubriekpagina: het portret van de nieuwste.
+    afbeelding = eersteAfbeelding(inhoud, /<(?:figure class="mr-portret">|a class="mr-nieuwste-foto"[^>]*>)\s*<img\b([^>]*)>/);
   }
   if (afbeelding) {
     const srcsetAttr = afbeelding.srcset ? ` imagesrcset="${afbeelding.srcset}"` : "";
@@ -644,7 +647,7 @@ const TIP_LINK = /\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/;
 const TIP_LINK_ALLE = new RegExp(TIP_LINK.source, "g");
 
 // Leest de velden en de tekst uit een tipbestand. Geeft { velden, tekst }.
-function leesTipBestand(bestand) {
+function leesTipBestand(bestand, bekendeVelden = TIP_VELDEN, sjabloon = "src/tips/_sjabloon.md") {
   const inhoud = leesTekst(bestand);
   // Ruim: een lege regel bovenaan of spaties achter "---" (gebeurt snel in
   // Kladblok) mogen. Het BOM-teken (\uFEFF) dat sommige editors vooraan
@@ -652,7 +655,7 @@ function leesTipBestand(bestand) {
   const match = inhoud.match(/^\uFEFF?\s*---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)([\s\S]*)$/);
   if (!match) {
     throw new Error(
-      `${path.relative(__dirname, bestand)}: bovenaan ontbreken de velden tussen twee regels "---". Kopieer src/tips/_sjabloon.md en vul dat in.`
+      `${path.relative(__dirname, bestand)}: bovenaan ontbreken de velden tussen twee regels "---". Kopieer ${sjabloon} en vul dat in.`
     );
   }
   const velden = {};
@@ -676,8 +679,8 @@ function leesTipBestand(bestand) {
     );
   }
   for (const sleutel of Object.keys(velden)) {
-    if (!TIP_VELDEN.includes(sleutel)) {
-      const bedoeld = TIP_VELDEN.find((v) => v === sleutel.replace(/[- ]/g, "_"));
+    if (!bekendeVelden.includes(sleutel)) {
+      const bedoeld = bekendeVelden.find((v) => v === sleutel.replace(/[- ]/g, "_"));
       console.warn(
         `⚠ ${path.relative(__dirname, bestand).split(path.sep).join("/")}: onbekend veld "${sleutel}" wordt genegeerd${bedoeld ? ` (bedoel je "${bedoeld}"?)` : ""}.`
       );
@@ -1587,6 +1590,379 @@ function snapshotsHtml(root) {
   return `<p class="snapshots-uitleg">Hieronder alvast een kijkje op mijn Instagram: dit zijn de laatste ${snapshots.length} foto's uit Rotterdam.</p>\n<ul class="snapshots">\n${items}</ul>\n\n`;
 }
 
+// ---------- Mijn Rotterdam (src/mijn-rotterdam/*.md) ----------
+//
+// De rubriek Mijn Rotterdam: elke aflevering vertelt een Rotterdammer over
+// zijn of haar stad, in de vorm van Mijn Amsterdam van Het Parool: één kop
+// met de quote erin, een portret, een intro en daarna alleen kopje plus
+// antwoord. Eén aflevering is één tekstbestand src/mijn-rotterdam/<naam>.md
+// met velden tussen twee regels "---" en daaronder de antwoorden:
+//
+//   ## Kopje
+//   Het antwoord (links als [tekst](https://...)).
+//   foto: bestand.jpg | alt-tekst | bijschrift | link naar eigen verhaal | uitsnede
+//
+// De build maakt daarvan:
+//   - de aflevering op /mijn-rotterdam/<naam>.html;
+//   - de rubriekpagina /mijn-rotterdam/ (nieuwste groot, de rest als raster);
+//   - het menu-item Mijn Rotterdam en het blok op de homepage (marker
+//     MIJN-ROTTERDAM in src/index.html), allebei pas zodra er een aflevering
+//     echt live staat.
+//
+// Conceptstand ("concept: ja"): de testlink. De aflevering wordt gebouwd en
+// is op haar eigen adres te bekijken, maar krijgt noindex, staat niet in de
+// sitemap, niet in het menu en niet op de homepage. Staan er alleen
+// conceptafleveringen, dan geldt hetzelfde voor de rubriekpagina. Op de
+// conceptpagina's zelf staat het menu-item wel, zodat het te beoordelen is.
+// Sjabloon: src/mijn-rotterdam/_sjabloon.md. Uitleg: CLAUDE.md.
+const MR_MAP = path.join(bronmap, "mijn-rotterdam");
+const MR_VELDEN = [
+  "naam", "leeftijd", "wat", "quote", "intro", "portret", "portret_alt", "deelfoto",
+  "door", "seotitel", "omschrijving", "publicatiedatum", "concept",
+];
+// Gasten kiezen minimaal 12 vragen (besluit van Ferry, december 2026).
+const MR_MIN_ANTWOORDEN = 12;
+const MR_INSTAGRAM = "https://www.instagram.com/rotterdambyferry/";
+
+// "## Kopje" plus alinea's en fotoregels naar een lijst blokken.
+function mrBlokken(tekst, bron) {
+  const blokken = [];
+  let huidig = null;
+  for (const stuk of tekst.split(/\n\s*\n/)) {
+    const regel = stuk.replace(/\s*\n\s*/g, " ").trim();
+    if (!regel) continue;
+    const kop = regel.match(/^##\s+(.+)$/);
+    if (kop) {
+      huidig = { kop: kop[1].trim(), alineas: [], fotos: [] };
+      blokken.push(huidig);
+      continue;
+    }
+    if (!huidig) {
+      throw new Error(`${bron}: de tekst moet beginnen met een kopje ("## Mijn wijk"). Nu staat er eerst: "${regel.slice(0, 40)}..."`);
+    }
+    const foto = regel.match(/^foto:\s*(.+)$/i);
+    if (foto) {
+      const [bestand, alt, bijschrift, link, positie] = foto[1].split("|").map((deel) => deel.trim());
+      if (!bestand || !alt) {
+        throw new Error(`${bron}: een fotoregel onder "${huidig.kop}" mist de bestandsnaam of de alt-tekst. Zo hoort het: foto: bestand.jpg | alt-tekst | bijschrift`);
+      }
+      if (link && !/^https:\/\/rotterdambyferry\.nl\/posts\/[a-z0-9-]+\.html$/.test(link)) {
+        throw new Error(`${bron}: de link bij de foto onder "${huidig.kop}" moet naar een eigen verhaal gaan, zoals https://rotterdambyferry.nl/posts/vijgeboom.html.`);
+      }
+      if (positie && !/^\d{1,3}% \d{1,3}%$/.test(positie)) {
+        throw new Error(`${bron}: de uitsnede bij de foto onder "${huidig.kop}" moet eruitzien als 50% 75%.`);
+      }
+      huidig.fotos.push({ ...tipFoto(bestand, bron, `foto onder "${huidig.kop}"`, ["mobiel"]), alt, bijschrift: bijschrift || "", link: link || "", positie: positie || "" });
+      continue;
+    }
+    if (GEDACHTESTREEPJE.test(regel)) {
+      console.warn(`⚠ ${bron}: gedachtestreepje in het antwoord onder "${huidig.kop}". Maak er een komma of een nieuwe zin van.`);
+    }
+    huidig.alineas.push(...tipAlineas(regel));
+  }
+  return blokken;
+}
+
+// Een link naar een eigen verhaal krijgt de groene stijl en een pad binnen
+// de site (werkt dan ook in de lokale preview); een andere link het pijltje.
+function mrLinks(html) {
+  return html.replace(/<a href="([^"]+)" target="_blank" rel="noopener">/g, (heel, adres) =>
+    adres.startsWith(SITE)
+      ? `<a class="mr-eigen" href="../${adres.slice(SITE.length)}" target="_blank" rel="noopener">`
+      : `<a class="mr-extern" href="${adres}" target="_blank" rel="noopener">`
+  );
+}
+
+function leesAfleveringen() {
+  if (!fs.existsSync(MR_MAP)) return [];
+  const afleveringen = [];
+  for (const bestandsnaam of fs.readdirSync(MR_MAP).sort(alfabetisch)) {
+    if (!bestandsnaam.endsWith(".md") || bestandsnaam.startsWith("_")) continue;
+    const bestand = path.join(MR_MAP, bestandsnaam);
+    const bron = `src/mijn-rotterdam/${bestandsnaam}`;
+    const naam = bestandsnaam.slice(0, -".md".length);
+    if (!/^[a-z0-9-]+$/.test(naam) || naam === "index") {
+      throw new Error(`${bron}: de bestandsnaam mag alleen kleine letters, cijfers en streepjes bevatten (en niet "index" heten).`);
+    }
+    const { velden, tekst } = leesTipBestand(bestand, MR_VELDEN, "src/mijn-rotterdam/_sjabloon.md");
+    for (const verplicht of ["naam", "quote", "intro", "portret", "portret_alt", "omschrijving"]) {
+      if (!velden[verplicht]) throw new Error(`${bron}: het veld "${verplicht}" is niet ingevuld.`);
+    }
+    if (velden.leeftijd && !/^\d{1,3}$/.test(velden.leeftijd)) {
+      throw new Error(`${bron}: leeftijd "${velden.leeftijd}" moet een getal zijn.`);
+    }
+    const publicatie = velden.publicatiedatum || "";
+    if (publicatie && !/^\d{4}-\d{2}-\d{2}$/.test(publicatie)) {
+      throw new Error(`${bron}: publicatiedatum "${publicatie}" moet eruitzien als JJJJ-MM-DD.`);
+    }
+    // Alleen een duidelijke waarde telt. Een tikfout of extra woord (zoals
+    // "ja, testlink") zou de aflevering anders stilletjes live zetten.
+    const conceptWaarde = (velden.concept || "").trim().toLowerCase();
+    if (!["", "ja", "true", "1", "nee", "false", "0"].includes(conceptWaarde)) {
+      throw new Error(`${bron}: concept "${velden.concept}" is niet duidelijk. Vul "ja" in (testlink) of "nee" (live), of laat het veld leeg voor live.`);
+    }
+    const concept = ["ja", "true", "1"].includes(conceptWaarde);
+    if (!concept && !publicatie) {
+      throw new Error(`${bron}: zonder "concept: ja" is een publicatiedatum verplicht (JJJJ-MM-DD).`);
+    }
+    const blokken = mrBlokken(tekst, bron);
+    if (blokken.some((blok) => blok.alineas.length === 0)) {
+      const leeg = blokken.find((blok) => blok.alineas.length === 0);
+      throw new Error(`${bron}: onder het kopje "${leeg.kop}" staat geen antwoord.`);
+    }
+    if (blokken.length < MR_MIN_ANTWOORDEN) {
+      console.warn(`⚠ ${bron}: ${blokken.length} antwoorden; de afspraak is minimaal ${MR_MIN_ANTWOORDEN}.`);
+    }
+    for (const veld of ["quote", "intro", "omschrijving", "seotitel"]) {
+      if (velden[veld] && GEDACHTESTREEPJE.test(velden[veld])) {
+        console.warn(`⚠ ${bron}: gedachtestreepje in het veld "${veld}".`);
+      }
+    }
+    const quote = velden.quote.replace(/^["'“”‘’„‚]+|["'“”‘’.]+$/g, "");
+    const kop = `Het Rotterdam van ${velden.wat ? velden.wat + " " : ""}${velden.naam}${velden.leeftijd ? ` (${velden.leeftijd})` : ""}`;
+    const [jaar, maand] = publicatie ? publicatie.split("-") : [];
+    afleveringen.push({
+      naam,
+      bestand,
+      bron,
+      gast: velden.naam,
+      kop,
+      quote,
+      // De titel zonder opmaak: voor de <title> (als er geen seotitel is) en
+      // voor de kaartjes op de rubriekpagina.
+      titel: `${kop}: ‘${quote}’`,
+      paginaTitel: (velden.seotitel || `${kop}: ‘${quote}’`).replace(/ \| Rotterdam by Ferry$/, ""),
+      intro: velden.intro,
+      omschrijving: velden.omschrijving,
+      portret: tipFoto(velden.portret, bron, "portret", ["mobiel"]),
+      portretAlt: velden.portret_alt,
+      deelfoto: velden.deelfoto ? tipFoto(velden.deelfoto, bron, "deelfoto", []) : null,
+      door: velden.door || "Door Ferry",
+      publicatie,
+      maandTekst: publicatie ? `${MAANDEN[Number(maand) - 1]} ${jaar}` : "",
+      concept,
+      // Niet in concept en een datum in de toekomst: nog niet bouwen, net als
+      // een voorbereid verhaal ("node build.js --alles" bouwt hem wel).
+      verborgen: Boolean(!concept && publicatie && !alles && publicatie > vandaag),
+      blokken,
+    });
+  }
+  return afleveringen;
+}
+const alleAfleveringen = (() => {
+  try {
+    return leesAfleveringen();
+  } catch (fout) {
+    console.error(`✗ ${fout.message}`);
+    console.error("De build is gestopt; er is niets gepubliceerd. Pas het bestand van de aflevering aan en bouw opnieuw.");
+    process.exit(1);
+  }
+})();
+// Nieuwste eerst; bij gelijke datum op naam.
+const nieuwsteEerst = (a, b) => (a.publicatie === b.publicatie ? alfabetisch(a.naam, b.naam) : a.publicatie > b.publicatie ? -1 : 1);
+const liveAfleveringen = alleAfleveringen.filter((afl) => !afl.concept && !afl.verborgen).sort(nieuwsteEerst);
+const conceptAfleveringen = alleAfleveringen.filter((afl) => afl.concept).sort(nieuwsteEerst);
+// De rubriekpagina toont de live afleveringen. Zijn die er nog niet, dan is
+// het een testpagina met de conceptafleveringen (noindex, niet in de sitemap).
+const rubriekAfleveringen = liveAfleveringen.length ? liveAfleveringen : conceptAfleveringen;
+const rubriekIsConcept = liveAfleveringen.length === 0;
+// Het menu-item en het blok op de homepage: pas als er een aflevering live is.
+const metMijnRotterdam = liveAfleveringen.length > 0;
+
+// De kop van een aflevering als HTML: de quote in groen cursief.
+function mrKopHtml(afl) {
+  return `${htmlTekst(afl.kop)}: <span class="mr-quote">&lsquo;${htmlTekst(afl.quote)}&rsquo;</span>`;
+}
+
+function mrOgAfbeelding(afl) {
+  if (afl.deelfoto) return `${SITE}assets/img/${afl.deelfoto.naam}`;
+  return afl.portret.breedte >= 1000 && afl.portret.hoogte >= 630 ? `${SITE}assets/img/${afl.portret.naam}` : standaardOgAfbeelding;
+}
+
+function mrHoofd(titel, omschrijving) {
+  return `<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${htmlTekst(titel)}</title>
+  <meta name="description" content="${htmlTekst(omschrijving)}">
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192x192.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQS8RQWBE9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZQS8RQWBE9');
+  </script>
+</head>
+<body>
+
+<!-- INCLUDE:header -->
+`;
+}
+
+const MR_VOET = `
+<!-- INCLUDE:footer -->
+
+<script src="../assets/header.js" defer></script>
+
+</body>
+</html>
+`;
+
+// Het blok onderaan: wie wil meedoen, stuurt een berichtje op Instagram.
+// Bewust geen invulknop: de invulpagina is verborgen en Ferry stuurt de
+// link zelf (besluit van 29 december 2026).
+function mrWerfHtml() {
+  return `  <aside class="mr-werf">
+    <h2>Jouw Rotterdam in deze rubriek?</h2>
+    <p>Elke maand vertelt een Rotterdammer over zijn of haar stad. Wil je meedoen, of ken je iemand die dit moet doen? Stuur me een berichtje op Instagram.</p>
+    <a class="deelknop mr-knop" href="${MR_INSTAGRAM}" target="_blank" rel="noopener noreferrer">Stuur een berichtje op Instagram</a>
+  </aside>`;
+}
+
+function mrFotoHtml(foto) {
+  const stijl = foto.positie ? ` style="object-position: ${foto.positie}"` : "";
+  const img = `<img src="../assets/img/${foto.naam}" srcset="../assets/img/${foto.basis}-mobiel.jpg 800w, ../assets/img/${foto.naam} ${foto.breedte}w" sizes="(max-width: 720px) 100vw, 640px" alt="${htmlTekst(foto.alt)}" width="${foto.breedte}" height="${foto.hoogte}" loading="lazy"${stijl}>`;
+  const pad = foto.link ? "../" + foto.link.slice(SITE.length) : "";
+  const beeld = pad ? `<a href="${pad}" tabindex="-1" aria-hidden="true">${img}</a>` : img;
+  const bijschrift = [
+    foto.bijschrift ? htmlTekst(foto.bijschrift) + (pad && !/[.!?]$/.test(foto.bijschrift) ? "." : "") : "",
+    pad ? `<a class="mr-eigen" href="${pad}">Lees het verhaal<span class="visueel-verborgen"> over ${htmlTekst(foto.bijschrift || foto.alt)}</span></a>` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `  <figure class="mr-foto">
+    ${beeld}${bijschrift ? `\n    <figcaption>${bijschrift}</figcaption>` : ""}
+  </figure>`;
+}
+
+function afleveringHtml(afl) {
+  const antwoorden = afl.blokken
+    .map((blok) =>
+      [
+        `  <section class="mr-antwoord">\n    <h2>${htmlTekst(blok.kop)}</h2>\n${blok.alineas.map((a) => `    <p>${mrLinks(a)}</p>`).join("\n")}\n  </section>`,
+        ...blok.fotos.map(mrFotoHtml),
+      ].join("\n")
+    )
+    .join("\n\n");
+  const meta = [htmlTekst(afl.door), afl.maandTekst].filter(Boolean).join(" &middot; ");
+  return `${mrHoofd(afl.paginaTitel, afl.omschrijving)}
+<main class="artikel mr-aflevering">
+  <p class="mr-label"><a class="tag mr-tag" href="./">Mijn Rotterdam</a></p>
+  <h1>${mrKopHtml(afl)}</h1>
+  <figure class="mr-portret">
+    <img src="../assets/img/${afl.portret.naam}" srcset="../assets/img/${afl.portret.basis}-mobiel.jpg 800w, ../assets/img/${afl.portret.naam} ${afl.portret.breedte}w" sizes="(max-width: 520px) 100vw, 440px" alt="${htmlTekst(afl.portretAlt)}" width="${afl.portret.breedte}" height="${afl.portret.hoogte}" loading="eager" fetchpriority="high">
+  </figure>
+  <p class="mr-intro">${htmlTekst(afl.intro)}</p>
+  <p class="meta">${meta}</p>
+
+${antwoorden}
+
+${mrWerfHtml()}
+  <p class="mr-alle"><a href="./">Alle afleveringen van Mijn Rotterdam</a></p>
+</main>
+${MR_VOET}`;
+}
+
+function mrKaartHtml(afl) {
+  return `      <article class="mr-kaart">
+        <a class="mr-kaart-foto" href="${afl.naam}.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy"></a>
+        <h3><a href="${afl.naam}.html">${mrKopHtml(afl)}</a></h3>
+      </article>`;
+}
+
+function rubriekHtml() {
+  const [nieuwste, ...eerdere] = rubriekAfleveringen;
+  const raster = eerdere.length
+    ? `
+  <section class="mr-eerdere" aria-labelledby="mr-eerdere-kop">
+    <h2 class="mr-kopje" id="mr-eerdere-kop">Eerdere afleveringen</h2>
+    <div class="mr-raster">
+${eerdere.map(mrKaartHtml).join("\n")}
+    </div>
+  </section>
+`
+    : "";
+  return `${mrHoofd(
+    "Mijn Rotterdam: Rotterdammers over hun stad | Rotterdam by Ferry",
+    "Elke maand vertelt een Rotterdammer over zijn of haar stad: het lekkerste broodje, de stamkroeg, het mooiste uitzicht en de plekken die je nog niet kent."
+  )}
+<main class="mr-rubriek">
+  <header class="mr-rubriek-kop">
+    <h1>Mijn Rotterdam</h1>
+    <p>Elke maand vertelt een Rotterdammer over zijn of haar stad. Bekend of onbekend, van Zuid tot Noord.</p>
+  </header>
+
+  <section class="mr-nieuwste" aria-labelledby="mr-nieuwste-kop">
+    <div class="mr-nieuwste-tekst">
+      <span class="tag mr-tag">Nieuwste aflevering</span>
+      <h2 id="mr-nieuwste-kop"><a href="${nieuwste.naam}.html">${mrKopHtml(nieuwste)}</a></h2>
+      <p>${htmlTekst(nieuwste.intro)}</p>
+      <a class="deelknop mr-knop" href="${nieuwste.naam}.html">Lees de aflevering<span class="visueel-verborgen"> van ${htmlTekst(nieuwste.gast)}</span></a>
+    </div>
+    <a class="mr-nieuwste-foto" href="${nieuwste.naam}.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/${nieuwste.portret.naam}" srcset="../assets/img/${nieuwste.portret.basis}-mobiel.jpg 800w, ../assets/img/${nieuwste.portret.naam} ${nieuwste.portret.breedte}w" sizes="(max-width: 720px) 100vw, 460px" alt="" width="${nieuwste.portret.breedte}" height="${nieuwste.portret.hoogte}" loading="eager" fetchpriority="high"></a>
+  </section>
+${raster}
+${mrWerfHtml()}
+</main>
+${MR_VOET}`;
+}
+
+// Het vaste blok op de homepage met de nieuwste aflevering (marker
+// MIJN-ROTTERDAM in src/index.html). Paden zonder "../": de homepage staat
+// in de hoofdmap.
+function mrHomeBlokHtml() {
+  const afl = liveAfleveringen[0];
+  return `<section class="mr-home" aria-labelledby="mr-home-kop">
+  <div class="inner">
+    <a class="mr-home-foto" href="mijn-rotterdam/${afl.naam}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy"></a>
+    <div class="mr-home-tekst">
+      <span class="tag mr-tag">Mijn Rotterdam<span class="mr-home-nieuw"> &middot; nieuwste aflevering</span></span>
+      <h2 id="mr-home-kop"><a href="mijn-rotterdam/${afl.naam}.html">${mrKopHtml(afl)}</a></h2>
+      <p class="mr-home-intro">${htmlTekst(afl.intro)}</p>
+      <p class="mr-home-links"><a class="deelknop mr-knop" href="mijn-rotterdam/${afl.naam}.html">Lees de aflevering<span class="visueel-verborgen"> van ${htmlTekst(afl.gast)}</span></a> <a class="mr-home-alle" href="mijn-rotterdam/">Alle afleveringen</a></p>
+    </div>
+  </div>
+</section>
+
+`;
+}
+
+// JSON-LD voor een aflevering: een gewoon artikel, met een kruimelpad
+// Home > Mijn Rotterdam > naam.
+function mrJsonLd(afl, { paginaUrl, ogTitel, beschrijving, ogAfbeelding }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    mainEntityOfPage: { "@type": "WebPage", "@id": paginaUrl },
+    headline: ogTitel,
+    description: beschrijving,
+    image: [ogAfbeelding],
+    datePublished: afl.publicatie || eersteWijziging(afl.bestand),
+    dateModified: afl.publicatie && afl.publicatie > laatsteGitWijziging(afl.bestand) ? afl.publicatie : laatsteGitWijziging(afl.bestand),
+    author: { "@type": "Person", name: "Ferry", url: SITE + "over.html" },
+    publisher: { "@type": "Organization", name: "Rotterdam by Ferry", logo: { "@type": "ImageObject", url: standaardLogo } },
+  };
+  const kruimels = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Mijn Rotterdam", item: SITE + "mijn-rotterdam/" },
+      { "@type": "ListItem", position: 3, name: afl.kop, item: paginaUrl },
+    ],
+  };
+  return jsonLdScript(schema) + "\n" + jsonLdScript(kruimels);
+}
+
 // Verzamelt de pagina's die in sitemap.xml moeten komen: alle echt gebouwde
 // pagina's (het kopieersjabloon wordt niet gebouwd, zie hieronder).
 const sitemapPaginas = [];
@@ -1600,9 +1976,17 @@ const bronnen = verzamelHtml(bronmap).map((bronbestand) => ({ bronbestand, relat
 for (const tip of alleTips) {
   bronnen.push({ bronbestand: tip.bestand, relatief: path.join("posts", `${tip.naam}.html`), tip });
 }
+// Mijn Rotterdam: een pagina per aflevering, plus de rubriekpagina (met als
+// bronbestand de nieuwste aflevering, voor de datum in de sitemap).
+for (const aflevering of alleAfleveringen) {
+  bronnen.push({ bronbestand: aflevering.bestand, relatief: path.join("mijn-rotterdam", `${aflevering.naam}.html`), aflevering });
+}
+if (rubriekAfleveringen.length) {
+  bronnen.push({ bronbestand: rubriekAfleveringen[0].bestand, relatief: path.join("mijn-rotterdam", "index.html"), rubriek: true });
+}
 
 let aantal = 0;
-for (const { bronbestand, relatief, tip } of bronnen) {
+for (const { bronbestand, relatief, tip, aflevering, rubriek } of bronnen) {
   const delen = relatief.split(path.sep);
   const doel = path.join(__dirname, relatief);
 
@@ -1611,6 +1995,14 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   if (tip && tip.verborgen) {
     if (fs.existsSync(doel)) fs.unlinkSync(doel);
     console.log(`○ ${relatief}  (tip, nog niet gepubliceerd: ${tip.publicatie})`);
+    continue;
+  }
+
+  // Aflevering van Mijn Rotterdam met een publicatiedatum in de toekomst
+  // (en niet in concept): nog geen pagina bouwen.
+  if (aflevering && aflevering.verborgen) {
+    if (fs.existsSync(doel)) fs.unlinkSync(doel);
+    console.log(`○ ${relatief}  (aflevering, nog niet gepubliceerd: ${aflevering.publicatie})`);
     continue;
   }
 
@@ -1650,9 +2042,19 @@ for (const { bronbestand, relatief, tip } of bronnen) {
 
   // Het echte webadres van deze pagina (de homepage is gewoon de site-root).
   const relatiefUrl = delen.join("/");
-  const paginaUrl = SITE + (relatiefUrl === "index.html" ? "" : relatiefUrl);
+  const paginaUrl = SITE + (relatiefUrl === "index.html" ? "" : rubriek ? "mijn-rotterdam/" : relatiefUrl);
 
-  const inhoud = tip ? tipHtml(tip) : leesTekst(bronbestand);
+  // Conceptpagina van Mijn Rotterdam (de testlink): wel gebouwd, maar niet
+  // in Google, niet in de sitemap en nergens gelinkt.
+  const mrConcept = Boolean((aflevering && aflevering.concept) || (rubriek && rubriekIsConcept));
+
+  const inhoud = tip
+    ? tipHtml(tip)
+    : aflevering
+      ? afleveringHtml(aflevering)
+      : rubriek
+        ? rubriekHtml()
+        : leesTekst(bronbestand);
 
   // Waarschuwing (geen stop) voor foto's zonder alt-tekst in de bron: een
   // homepagekaart, postfoto of videoplaatje met alt="" of zonder alt. Zo
@@ -1664,7 +2066,9 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   // Ook een niet-ingevulde invulplek telt als lege alt: tekst tussen
   // [blokhaken] (zoals in _template.html) of drie of meer woorden in
   // hoofdletters achter elkaar (zoals in de blokjes uit NIEUWE-POST.md).
-  for (const img of inhoud.match(/<img\b[^>]*>/g) || []) {
+  // De rubriekpagina van Mijn Rotterdam maakt de build zelf: de portretten
+  // daar hebben bewust een lege alt, want de naam staat ernaast als linktekst.
+  for (const img of rubriek ? [] : inhoud.match(/<img\b[^>]*>/g) || []) {
     const alt = img.match(/\balt="([^"]*)"/);
     const tekst = alt ? alt[1].trim() : "";
     const invulplek = /\[|\b[A-Z]{2,}(?:[ ,]+[A-Z]{2,}){2,}/.test(tekst);
@@ -1681,7 +2085,7 @@ for (const { bronbestand, relatief, tip } of bronnen) {
   const { blok: nieuwMetaBlok, ogTitel, beschrijving, ogAfbeelding } = metaBlok({
     inhoud,
     paginaUrl,
-    ogType: delen[0] === "posts" ? "article" : "website",
+    ogType: delen[0] === "posts" || aflevering ? "article" : "website",
     // Tip: de eigen deelfoto, of foto 1 als die groot genoeg is (minimaal
     // 1000x630), anders de standaardfoto.
     vasteOgAfbeelding: tip
@@ -1690,7 +2094,11 @@ for (const { bronbestand, relatief, tip } of bronnen) {
         : tip.foto1.breedte >= 1000 && tip.foto1.hoogte >= 630
           ? `${SITE}assets/img/${tip.foto1.naam}`
           : standaardOgAfbeelding
-      : undefined,
+      : aflevering
+        ? mrOgAfbeelding(aflevering)
+        : rubriek
+          ? mrOgAfbeelding(rubriekAfleveringen[0])
+          : undefined,
   });
   //
   // Let op bij alle vervangingen hieronder: tekst die (deels) uit een post,
@@ -1738,7 +2146,12 @@ for (const { bronbestand, relatief, tip } of bronnen) {
       // Zelfde bericht als assets/deel.js maakt (titel, nieuwe regel, URL),
       // zodat de WhatsApp-knop ook zonder JavaScript de titel meestuurt.
       .replace(/\{\{deel-tekst\}\}/g, () => encodeURIComponent(ogTitel + "\n" + paginaUrl))
-      .replace(/\{\{instagram-knop\}\}/g, () => instagramKnop);
+      .replace(/\{\{instagram-knop\}\}/g, () => instagramKnop)
+      // Het menu-item Mijn Rotterdam: pas als er een aflevering live staat,
+      // en op de conceptpagina's zelf (zodat het daar te beoordelen is).
+      .replace(/\{\{menu-mijn-rotterdam\}\}/g, () =>
+        metMijnRotterdam || mrConcept ? `\n      <a href="${root}mijn-rotterdam/">Mijn Rotterdam</a>` : ""
+      );
   });
 
   // Vervang de stylesheet-link door de volledige stijl, inline in de pagina.
@@ -1776,6 +2189,18 @@ for (const { bronbestand, relatief, tip } of bronnen) {
 
     // Labels boven het artikel klikbaar maken (zie klikbareLabels hierboven).
     resultaat = klikbareLabels(resultaat, relatief);
+  }
+
+  // Op een aflevering van Mijn Rotterdam: Article-schema vlak voor </head>.
+  if (aflevering) {
+    const jsonLd = mrJsonLd(aflevering, { paginaUrl, ogTitel, beschrijving, ogAfbeelding });
+    resultaat = resultaat.replace("</head>", () => jsonLd + "\n</head>");
+  }
+
+  // Op de homepage: het blok met de nieuwste aflevering van Mijn Rotterdam,
+  // of niets zolang er geen aflevering live staat.
+  if (resultaat.includes("<!-- MIJN-ROTTERDAM -->")) {
+    resultaat = resultaat.replace(/[ \t]*<!-- MIJN-ROTTERDAM -->\n\n?/, () => (metMijnRotterdam ? mrHomeBlokHtml() : ""));
   }
 
   // Op de homepage: kaartjes van nog niet gepubliceerde posts eruit filteren.
@@ -1861,6 +2286,12 @@ for (const { bronbestand, relatief, tip } of bronnen) {
     resultaat = resultaat.replace("</head>", '  <meta name="robots" content="noindex">\n</head>');
   }
 
+  // Conceptpagina van Mijn Rotterdam: niet in Google, en verderop ook geen
+  // regel in de sitemap.
+  if (mrConcept) {
+    resultaat = resultaat.replace("</head>", '  <meta name="robots" content="noindex">\n</head>');
+  }
+
   // privacy.html (de privacyverklaring, sinds december 2026) hoort bewust
   // niet in Google: zelfde noindex-regel als hierboven, en verderop ook geen
   // regel in de sitemap. De pagina is er voor bezoekers (link in de footer)
@@ -1883,11 +2314,25 @@ for (const { bronbestand, relatief, tip } of bronnen) {
 
   fs.mkdirSync(path.dirname(doel), { recursive: true });
   schrijfTekst(doel, resultaat);
-  console.log(`✓ ${relatief}${tip ? "  (tip)" : ""}`);
+  console.log(`✓ ${relatief}${tip ? "  (tip)" : ""}${mrConcept ? "  (concept, alleen via de testlink)" : ""}`);
   aantal++;
 
-  if (!is404 && !isPrivacy && (!isSnapshotsPagina || snapshotsEcht) && !(tip && tip.noindex)) {
+  if (!is404 && !isPrivacy && (!isSnapshotsPagina || snapshotsEcht) && !(tip && tip.noindex) && !mrConcept) {
     sitemapPaginas.push({ url: paginaUrl, bronbestand });
+  }
+}
+
+// Opruimen: een pagina in mijn-rotterdam/ waar geen aflevering meer bij
+// hoort (bestand verwijderd, hernoemd naar _naam.md of weer verborgen). Die
+// map bevat alleen pagina's die deze build zelf maakt.
+{
+  const map = path.join(__dirname, "mijn-rotterdam");
+  const verwacht = new Set(alleAfleveringen.filter((afl) => !afl.verborgen).map((afl) => `${afl.naam}.html`));
+  if (rubriekAfleveringen.length) verwacht.add("index.html");
+  for (const bestandsnaam of fs.existsSync(map) ? fs.readdirSync(map).sort(alfabetisch) : []) {
+    if (!bestandsnaam.endsWith(".html") || verwacht.has(bestandsnaam)) continue;
+    fs.unlinkSync(path.join(map, bestandsnaam));
+    console.log(`○ mijn-rotterdam/${bestandsnaam}  (oude pagina opgeruimd: geen aflevering meer)`);
   }
 }
 

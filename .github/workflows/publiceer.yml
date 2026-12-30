@@ -81,6 +81,9 @@ jobs:
           cp index.html over.html kaart.html instagram.html 404.html privacy.html favicon.ico sitemap.xml robots.txt places.json google943d5d50987785df.html _site/
           [ -f CNAME ] && cp CNAME _site/
           cp -r posts assets _site/
+          # Mijn Rotterdam: de afleveringen en de rubriekpagina (de map
+          # bestaat alleen als er een aflevering is, ook in conceptstand).
+          [ -d mijn-rotterdam ] && cp -r mijn-rotterdam _site/ || true
 
       - name: Pages instellen
         uses: actions/configure-pages@v5

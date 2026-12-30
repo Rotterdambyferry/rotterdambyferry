@@ -1,0 +1,84 @@
+---
+# Mijn Rotterdam: één aflevering is één bestand. Uitleg: _sjabloon.md
+naam: Ferry
+leeftijd: 47
+wat:
+quote: In Rotterdam bestel je gewoon een broodje dynamite
+intro: Ferry (47) is geboren en getogen in Charlois en woont al veertien jaar in Nesselande. Hij eet zijn broodje dynamite bij Kiem Foei, drinkt zijn biertje in De Vijgeboom en midgetgolft nog altijd aan de voet van de Euromast.
+portret: mijn-rotterdam-ferry-portret.jpg
+portret_alt: Ferry voor de deur van Kiem Foei aan de West-Kruiskade, onder het geel met rode uithangbord, terwijl twee mensen onder een paraplu voorbijlopen
+deelfoto: mijn-rotterdam-ferry-portret-liggend.jpg
+door: Door Ferry
+seotitel: Mijn Rotterdam: Ferry over Kiem Foei, De Vijgeboom en de Euromast
+omschrijving: Ferry (47) over zijn Rotterdam: het broodje dynamite bij Kiem Foei, stamkroeg De Vijgeboom, Het Park bij de Euromast en de festivals van de zomer.
+publicatiedatum:
+concept: ja
+---
+
+## Mijn wijk
+
+Ik ben geboren en getogen in Charlois. Altijd een volkswijk geweest, en voor mij voelt het nog steeds als thuis. Opgegroeid op de Carnisselaan, naar de Elisabethschool, boodschappen doen bij de Nettomarkt, winkelen op het Zuidplein en met lijn 2 naar de Kuip. Nu woon ik al veertien jaar in Nesselande. In het begin moest ik even wennen: van de drukte op straat naar de rust op straat, dat was een kleine cultuurshock. Het is er fijn wonen, met een leuke school en sport in de buurt. En nog steeds de metro. Op vrijdagavond stap ik hier in en stap ik in de stad uit. En in de zomer het strandje.
+
+## Lekkerste broodje
+
+Iedereen kent het broodje kip kerrie en het broodje tjasiew, vaak is dat je lievelingsbroodje. Wat heel veel mensen niet weten, is dat je dat in Rotterdam gewoon kan combineren. Hij staat vaak niet op de kaart, maar in Rotterdam bestel je gewoon een broodje dynamite. Dan krijg je de helft kip kerrie en de helft tjasiew op je broodje. Bij veel Surinaamse eettentjes is hij top, maar bij Kiem Foei aan de West-Kruiskade vind ik hem het lekkerst. Ik neem er ook vaak moksi meti, maar daar moet je echt even voor gaan zitten. Het stukje Chinatown daar is sowieso tof, met heel veel goede broodjeszaakjes. In de zomer eet ik er vaak na een middagje kroegentocht door de stad.
+
+foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij, met de helft kip kerrie en de helft tjasiew en twee plakken komkommer | Broodje dynamite bij Kiem Foei, West-Kruiskade
+
+## Favoriete restaurant
+
+In Den Rustwat, 100 procent. Een geweldig restaurant, ik ga er minimaal één keer per jaar heen. De ultieme tip is lunchen in de zomer, op het heerlijke terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
+
+## Kroeg
+
+[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag, nu niet meer. Maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
+
+foto: vijgeboom.jpg | Het terras van De Vijgeboom op een avond, met de groene luifel | De Vijgeboom aan de Oude Binnenweg | https://rotterdambyferry.nl/posts/vijgeboom.html
+
+## Favoriete Rotterdammer
+
+Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013 Cameretten won in het Luxor. Een legendarische show, waarin hij die sketch met het prullenbakkie deed. Ken je hem niet, zoek hem dan zeker even op YouTube. Daarna heb ik hem nog heel vaak gezien, afgelopen jaar nog in het nieuwe Theater Zuidplein, in mijn oude buurt. Nu is hij een van de bekendere comedians van Nederland, maar het blijft een echte Rotterdammer. Lekker Rotterdamse tongval, Rotterdamse humor, hard en grof, maar vooral heel erg grappig.
+
+## Uitgaan
+
+Vroeger was het voor ons heel simpel: altijd de Hollywood Music Hall, die er nu helaas niet meer is. Nu begint de avond vaak in een bruine kroeg. Onze stamkroeg, of we maken een ronde langs verschillende bruine kroegen door de stad. En dan is het of de laatste metro naar huis, of nog even doorgaan. Doorgaan is dan NRC op de Witte de With, Get Back op het Stadhuisplein of Ferry aan de Westblaak.
+
+## Museum
+
+Fenix moet iedereen een keer gezien hebben, zo indrukwekkend qua gebouw en verhaal. Het Fotomuseum hoort daar wat mij betreft ook bij. En in de Kunsthal komen we vaak, daar is altijd wel iets te zien voor de kids en voor ons.
+
+## Kidsproof Rotterdam
+
+Met de kids is het Wereldmuseum onze all-time favoriet. De Superstraat blijft leuk voor alle leeftijden. Je loopt door een straat met huisjes en winkeltjes van buren. Je maakt een poppetje voor het Zomercarnaval, legt hem neer en dan gaat hij helemaal dansen op het scherm. En in de toko scan je een boodschappenlijstje en ga je alles bij elkaar zoeken. Zo zie je meteen wat al die verschillende culturen in Rotterdam eten.
+
+## Zondagmiddag met de kids
+
+Een middagje Het Park bij de Euromast. In de zomer neem je een bal mee en ga je lekker voetballen op het veld. Dan een rondje midgetgolfen, op de baan waar ik als klein kind al kwam, en met de Rotterdampas nog even de Euromast op. In het park heb je Parqiet, heel leuk om op het terras te zitten, en Dudok. Je maakt er zelf een beetje een mix van. In de herfst ga je kastanjes zoeken, in de winter loop je gewoon een rondje park.
+
+foto: mijn-rotterdam-parqiet.jpg | Mensen in strandstoelen op het gras voor het witte huis van Parqiet in Het Park | Parqiet in Het Park, bij de Euromast
+
+## Mooiste wandeling
+
+Dat zijn er zoveel. Maar dan ga ik toch voor een rondje Kralingse Plas in het Kralingse Bos, met een stuk over de houten vlonders. Bij restaurant De Schone Lei kun je mooi even stoppen, want vanaf daar heb je een heel vet uitzicht over de skyline van Rotterdam.
+
+## Mooiste uitzicht
+
+Natuurlijk vanaf de Euromast. Als je naar beneden kijkt, zie je Het Park, in elk seizoen mooi, maar zeker in de herfst. Maar ook gewoon vanaf Hotel New York, of juist vanaf Fenix. Dan zie je de skyline, de Erasmusbrug en de watertaxi's.
+
+## Lied over Rotterdam
+
+De Allermooiste Rotstad van de Hermes House Band. Je kan hem overal zingen: in de Kuip, in de skihut of op mijn verjaardag. Het zegt ook precies hoe het zit. Kom je uit Rotterdam, dan mag je erop schelden. Maar van buiten Rotterdam mag je er niks over zeggen. Het is onze rotstad. Een rotstad die de afgelopen jaren wel steeds een stukje mooier is geworden, en die we met steeds meer toeristen moeten delen. Eigenlijk is het gewoon het volkslied van Rotterdam.
+
+## Vakantie in eigen stad
+
+Dan denk ik meteen aan de festivals in de zomer, die geven mij het gevoel van een echte zomer. [DÂK Rotterdam](https://rotterdambyferry.nl/posts/dak-rotterdam.html), een paar weken lang op het dak van de parkeergarage aan de Westblaak, vlak bij de Witte de With. Daar sta je gewoon lekker op het dak sangria te drinken. Maar ook het Zomercarnaval en HOP, het bierfestival. Dat zijn mijn ijkpunten van de zomer. En na al die jaren komt straks gelukkig ook de Dance Parade weer terug. Zoveel mensen, zoveel feesten, alles door elkaar heen.
+
+foto: dak-rotterdam-loungen.jpg | Mensen op het gras en in strandstoelen op het dak van DÂK Rotterdam in de zomer | DÂK Rotterdam, op het dak aan de Westblaak | https://rotterdambyferry.nl/posts/dak-rotterdam.html | 50% 75%
+
+## Geheim adresje
+
+Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.html). Dit is echt een avond uit, een stukje mini-Italië in Rotterdam. Het zit een beetje uit de loop, dus je moet er echt bewust naartoe. Maar als je er één keer bent geweest, kom je 100 procent zeker nog een keer terug. Voor de geweldige bediening, voor de tiramisu, voor de limoncello na afloop. Maar vooral voor de sfeer, en natuurlijk voor het heerlijke eten en de heerlijke wijnen.
+
+## Jeugdsentiment
+
+De Hollywood Music Hall, dat is mijn hele jeugd geweest. Daar ging ik jarenlang uit, talloze vrijdagen en zaterdagen, en ik heb er mijn vriendin ontmoet. Helaas is de Hollywood Music Hall er niet meer. Jeugdtheater Hofplein gelukkig nog wel. Daar ging ik vroeger met mijn ouders heen, rond kerst en op andere momenten in het jaar. En dit jaar was ik er weer, nu met mijn eigen kinderen, bij Pietje Bell.
