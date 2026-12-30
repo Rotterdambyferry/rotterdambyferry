@@ -34,3 +34,6 @@ af29496869c61d138395e1a5f8e9f5388f354368  # 2026-11-25 knop Gebied en compactere
 8c7e0ae0d6932f86505a1b2c6e1711548914290c  # 2026-11-25 regel Wis filters en filters uit het adres vóór het kaartscript: techniek in src/kaart.html (filterbalk-compact, taak E)
 fd6b8d10854a23dbbf2ce4faff3712abec9bf143  # 2026-11-25 filterkeuze in het adres: alleen commentaar in src/kaart.html (filterbalk-compact, taak F)
 8f7c1ea0bcf142793e0ce928850839c8bce09457  # 2026-11-25 punten uit de review: volgorde knop Gebied en adresscript in src/kaart.html, techniek (filterbalk-compact)
+449894a260fe49a4d48f748949e7aced47124af3  # 2026-12-29 vlaggetje van Leaflet weg uit de bronvermelding: alleen techniek in src/kaart.html (kaart-vlaggetje-en-wijknamen)
+982772477bd869ba358b79d1ba6a3a4f5425b3fb  # 2026-12-29 wijknamen leesbaar via een eigen namenlaag: alleen techniek en opmaak in src/kaart.html (kaart-vlaggetje-en-wijknamen)
+81b1253f0549c90c583c5533b356d19074dd9041  # 2026-12-30 infade van kaarttegels uit: alleen techniek in src/kaart.html (kaart-vlaggetje-en-wijknamen, review)
