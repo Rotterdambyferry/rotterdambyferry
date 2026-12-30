@@ -1682,6 +1682,11 @@ body:has(.artikel) .site-footer .inner {
   line-height: 44px;
   font-size: 24px;
 }
+/* De namen op de kaart (wijken, straten, water) zijn een eigen laag boven de
+   donkere ondergrond, zie kaart.html. CARTO levert ze donkergrijs; dit maakt
+   ze lichtgrijs zodat je ze kunt lezen. Het donkere randje om de letters
+   blijft donker. Getal omhoog = lichter. */
+#plattegrond .kaart-namen { filter: brightness(1.8); }
 /* Clustericoon: grotere versie van de losse pin, met het aantal erin */
 .cluster-pin {
   background: var(--groen);

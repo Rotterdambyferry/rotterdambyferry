@@ -1693,6 +1693,11 @@ body:has(.artikel) .site-footer .inner {
   line-height: 44px;
   font-size: 24px;
 }
+/* De namen op de kaart (wijken, straten, water) zijn een eigen laag boven de
+   donkere ondergrond, zie kaart.html. CARTO levert ze donkergrijs; dit maakt
+   ze lichtgrijs zodat je ze kunt lezen. Het donkere randje om de letters
+   blijft donker. Getal omhoog = lichter. */
+#plattegrond .kaart-namen { filter: brightness(1.8); }
 /* Clustericoon: grotere versie van de losse pin, met het aantal erin */
 .cluster-pin {
   background: var(--groen);
@@ -2135,15 +2140,32 @@ body:has(.artikel) .site-footer .inner {
     // binnen zijn (toonPlekken hieronder). Zo worden de kaarttegels maar één
     // keer geladen, meteen voor de goede uitsnede, in plaats van eerst voor
     // een tijdelijke positie en daarna nog eens.
-    var map = L.map("plattegrond", { scrollWheelZoom: false });
+    // fadeAnimation uit: kaarttegels verschijnen direct in plaats van met een
+    // korte infade. Niet weghalen: met de infade aan ruimt Leaflet de tegels
+    // van het vorige zoomniveau soms niet op (als het apparaat even hapert),
+    // en omdat de namenlaag doorzichtig is bleven er dan uitvergrote namen
+    // van het oude zoomniveau door de nieuwe heen staan.
+    var map = L.map("plattegrond", { scrollWheelZoom: false, fadeAnimation: false });
     map.on("focus click", function () { map.scrollWheelZoom.enable(); });
     map.on("blur", function () { map.scrollWheelZoom.disable(); });
+    // Rechtsonder alleen het woord Leaflet, zonder het vlaggetje dat de
+    // kaartsoftware er zelf voor zet. OpenStreetMap en CARTO blijven staan.
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_283v_1_7344fc65603e7c769adfc539", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 19
-    }).addTo(map);
+    // De kaart bestaat uit twee lagen van CARTO: de donkere ondergrond zonder
+    // namen, en daarboven een doorzichtige laag met alleen de namen (wijken,
+    // straten, water). In de kant-en-klare donkere kaart (dark_all) zijn de
+    // namen donkergrijs en amper te lezen; als losse laag kan style.css ze
+    // lichter maken (.kaart-namen). De pins liggen er gewoon bovenop.
+    function kaartlaag(soort, opties) {
+      opties.subdomains = "abcd";
+      opties.maxZoom = 19;
+      return L.tileLayer("https://{s}.basemaps.cartocdn.com/" + soort + "/{z}/{x}/{y}{r}.png?key=cb1_283v_1_7344fc65603e7c769adfc539", opties).addTo(map);
+    }
+    kaartlaag("dark_nolabels", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+    });
+    kaartlaag("dark_only_labels", { className: "kaart-namen", zIndex: 2 });
 
     // Overlappende pins samenvoegen tot één groene stip met een getal.
     // Kleine radius: alleen clusteren als pins elkaar echt raken, niet
