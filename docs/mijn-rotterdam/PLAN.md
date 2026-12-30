@@ -39,3 +39,15 @@ Afwijkingen van de schets, bewust:
 - Let op bij publiceren: volgens Uitagenda Rotterdam is de Euromast van 5 januari tot begin april 2027 dicht voor een verbouwing. In het antwoord "Zondagmiddag met de kids" staat "nog even de Euromast op".
 - De verborgen invulpagina voor gasten: geschetst, nog niet gebouwd. Eerst op een testlink, met een proefinzending naar een apart testtabblad.
 - Het hulpje `npm run nieuwe-aflevering` bestaat niet; het sjabloon is het hulpje.
+
+## Rubriekpagina in de opzet van Mijn Amsterdam (30 december 2026)
+
+Besluit van Ferry, na het bekijken van de testversie: alleen de rubriekpagina volgt de opzet van het overzicht van Mijn Amsterdam, de rest van de site niet. Mijn Rotterdam is een eigen kopje in het menu en de nieuwste aflevering staat altijd in het blok op de homepage.
+
+- Laptop: de nieuwste aflevering groot (kop en intro links, liggende foto 3:2 rechts), daaronder de eerdere afleveringen als raster van vier naast elkaar (foto 3:2 met de kop eronder). Tablet: drie (vanaf 800px) of twee naast elkaar.
+- Telefoon (tot 640px): de grote foto boven de kop, en het raster als lijst met een vierkant fotootje van 84px links en de kop rechts, met een dunne lijn ertussen.
+- Geen knoppen op de rubriekpagina: de kop en de foto zijn de link. De knop "Lees de aflevering" is weg; op de homepage heet de knop "Lees het verhaal".
+- "Alle afleveringen" (onder een aflevering en op de homepage) en "nieuwste aflevering" (label op de homepage) verschijnen pas vanaf twee afleveringen.
+- De liggende foto is het veld deelfoto, met een -mobiel variant. Zonder dat veld snijdt de rubriekpagina het portret bij.
+- Getest met een kopie buiten de repo met 9 afleveringen (waaronder een hele lange en een hele korte kop en een zonder liggende foto) op 320, 390, 820, 1280 en 1536 breed, en met 1 en 2 afleveringen live voor het blok op de homepage.
+

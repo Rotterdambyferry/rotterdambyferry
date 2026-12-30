@@ -2080,7 +2080,11 @@ a.mr-extern::after {
   line-height: 1.6;
 }
 
-/* De rubriekpagina: nieuwste aflevering groot, de rest als raster. */
+/* De rubriekpagina, opgebouwd zoals het overzicht van Mijn Amsterdam: de
+   nieuwste aflevering groot (kop links, liggende foto rechts), daaronder
+   de eerdere als raster van vier naast elkaar. Op een telefoon: de grote
+   foto boven de kop, en het raster als lijst met een klein vierkant
+   fotootje links. */
 .mr-rubriek {
   max-width: var(--breedte);
   margin: 0 auto;
@@ -2106,22 +2110,19 @@ a.mr-extern::after {
   color: #3F474B;
 }
 .mr-nieuwste {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem 2.5rem;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 1.1rem 2.5rem;
+  align-items: start;
 }
 .mr-nieuwste-tekst {
-  flex: 1 1 380px;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 .mr-nieuwste-tekst h2 {
   margin: 0;
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-size: clamp(1.6rem, 3.1vw, 2.3rem);
   line-height: 1.1;
 }
 .mr-nieuwste-tekst h2 a,
@@ -2134,11 +2135,8 @@ a.mr-extern::after {
 .mr-kaart h3 a:hover .mr-quote,
 .mr-home-tekst h2 a:hover .mr-quote { text-decoration: underline; }
 .mr-nieuwste-tekst p { margin: 0; line-height: 1.6; }
-.mr-nieuwste-foto {
-  flex: 1 1 380px;
-  min-width: 0;
-  max-width: 460px;
-}
+.mr-nieuwste-foto,
+.mr-kaart-foto { display: block; }
 .mr-nieuwste-foto img,
 .mr-kaart-foto img,
 .mr-home-foto img {
@@ -2148,28 +2146,51 @@ a.mr-extern::after {
   object-fit: cover;
   border: 2px solid var(--ink);
 }
-.mr-nieuwste-foto img { aspect-ratio: 4 / 5; }
-.mr-eerdere { margin-top: 3rem; }
-.mr-kopje {
-  margin: 0 0 1.25rem;
-  padding-top: 1rem;
+.mr-nieuwste-foto img,
+.mr-kaart-foto img { aspect-ratio: 3 / 2; }
+/* Een aflevering zonder liggende foto: het portret, met het gezicht in beeld. */
+.mr-rubriek img.mr-bijgesneden { object-position: 50% 22%; }
+.mr-eerdere {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
   border-top: 3px solid var(--ink);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .mr-raster {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
 }
-.mr-kaart-foto { display: block; margin-bottom: 0.7rem; }
-.mr-kaart-foto img { aspect-ratio: 4 / 5; }
+.mr-kaart-foto { margin-bottom: 0.75rem; }
 .mr-kaart h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   line-height: 1.25;
   letter-spacing: 0;
+}
+@media (min-width: 800px) {
+  .mr-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .mr-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 799px) {
+  .mr-nieuwste { grid-template-columns: minmax(0, 1fr); }
+  .mr-nieuwste-foto { order: -1; }
+}
+@media (max-width: 640px) {
+  .mr-eerdere { margin-top: 2rem; padding-top: 0; }
+  .mr-raster { display: block; }
+  .mr-kaart {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    padding: 1rem 0;
+  }
+  .mr-kaart + .mr-kaart { border-top: 1px solid var(--lijn); }
+  .mr-kaart-foto { margin-bottom: 0; }
+  .mr-kaart-foto img { aspect-ratio: 1 / 1; }
+  .mr-kaart h3 { font-size: 1.05rem; }
 }
 .mr-rubriek .mr-werf { margin-top: 3rem; }
 
@@ -2224,7 +2245,6 @@ a.mr-extern::after {
   .mr-werf { padding: 1.3rem 1.2rem; }
   .mr-werf h2 { font-size: 1.4rem; }
   .mr-werf .mr-knop { width: 100%; justify-content: center; }
-  .mr-nieuwste-foto { max-width: none; order: -1; }
   .mr-home .inner { gap: 0.9rem; padding-top: 1rem; padding-bottom: 0.6rem; align-items: flex-start; }
   .mr-home-foto { flex-basis: 92px; }
   .mr-home-tekst { gap: 0.45rem; }
@@ -2233,6 +2253,8 @@ a.mr-extern::after {
   .mr-home-nieuw,
   .mr-home-links .mr-knop { display: none; }
   .mr-home-links { font-size: 0.85rem; }
+  /* Met één aflevering staat er alleen de knop, en die is hier verborgen. */
+  .mr-home-links.mr-home-alleen { display: none; }
 }
 
 /* Vijf menulinks passen op een telefoon niet naast elkaar met de gewone
