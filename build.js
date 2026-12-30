@@ -1607,7 +1607,8 @@ function snapshotsHtml(root) {
 //   - de rubriekpagina /mijn-rotterdam/ (nieuwste groot, de rest als raster);
 //   - het menu-item Mijn Rotterdam en het blok op de homepage (marker
 //     MIJN-ROTTERDAM in src/index.html), allebei pas zodra er een aflevering
-//     echt live staat.
+//     echt live staat. Het blok verdwijnt vanzelf weer als de nieuwste
+//     aflevering ouder is dan MR_HOME_DAGEN; het menu-item blijft.
 //
 // Conceptstand ("concept: ja"): de testlink. De aflevering wordt gebouwd en
 // is op haar eigen adres te bekijken, maar krijgt noindex, staat niet in de
@@ -1623,6 +1624,12 @@ const MR_VELDEN = [
 // Gasten kiezen minimaal 12 vragen (besluit van Ferry, december 2026).
 const MR_MIN_ANTWOORDEN = 12;
 const MR_INSTAGRAM = "https://www.instagram.com/rotterdambyferry/";
+// Vangnet (besluit van Ferry, 30 december 2026): het blok op de homepage
+// toont de nieuwste aflevering tot en met zoveel dagen na de publicatiedatum
+// (zes weken). Slaat de rubriek een maand over, dan staat er dus nooit
+// maandenlang een oude aflevering bovenaan. De dagelijkse build haalt het
+// blok vanzelf weg en zet het terug zodra er een nieuwe aflevering is.
+const MR_HOME_DAGEN = 42;
 
 // "## Kopje" plus alinea's en fotoregels naar een lijst blokken.
 function mrBlokken(tekst, bron) {
@@ -1781,6 +1788,19 @@ const rubriekAfleveringen = liveAfleveringen.length ? liveAfleveringen : concept
 const rubriekIsConcept = liveAfleveringen.length === 0;
 // Het menu-item en het blok op de homepage: pas als er een aflevering live is.
 const metMijnRotterdam = liveAfleveringen.length > 0;
+// Het aantal dagen tussen twee datums (JJJJ-MM-DD), zonder tijdzones.
+function dagenTussen(van, tot) {
+  const dag = (datum) => {
+    const [jaar, maand, d] = datum.split("-").map(Number);
+    return Date.UTC(jaar, maand - 1, d);
+  };
+  return Math.round((dag(tot) - dag(van)) / 86400000);
+}
+// Het blok op de homepage: alleen zolang de nieuwste aflevering vers is.
+const mrOpHome = metMijnRotterdam && dagenTussen(liveAfleveringen[0].publicatie, vandaag) <= MR_HOME_DAGEN;
+if (metMijnRotterdam && !mrOpHome) {
+  console.log(`○ Mijn Rotterdam: geen blok op de homepage, de nieuwste aflevering (${liveAfleveringen[0].publicatie}) is ouder dan ${MR_HOME_DAGEN} dagen.`);
+}
 
 // De kop van een aflevering als HTML: de quote in groen cursief.
 function mrKopHtml(afl) {
@@ -1954,7 +1974,9 @@ ${mrWerfHtml()}
 ${MR_VOET}`;
 }
 
-// Het vaste blok op de homepage met de nieuwste aflevering (marker
+// Het blok op de homepage met de nieuwste aflevering. Bewust compact (klein
+// portret, label, kop, knop), zodat de verhalen in het eerste scherm blijven
+// staan; de intro staat er daarom niet in. Marker
 // MIJN-ROTTERDAM in src/index.html). Paden zonder "../": de homepage staat
 // in de hoofdmap.
 function mrHomeBlokHtml() {
@@ -1967,7 +1989,6 @@ function mrHomeBlokHtml() {
     <div class="mr-home-tekst">
       <span class="tag mr-tag">Mijn Rotterdam${meer ? '<span class="mr-home-nieuw"> &middot; nieuwste aflevering</span>' : ""}</span>
       <h2 id="mr-home-kop"><a href="mijn-rotterdam/${afl.naam}.html">${mrKopHtml(afl)}</a></h2>
-      <p class="mr-home-intro">${htmlTekst(afl.intro)}</p>
       <p class="mr-home-links${meer ? "" : " mr-home-alleen"}"><a class="deelknop mr-knop" href="mijn-rotterdam/${afl.naam}.html">Lees het verhaal<span class="visueel-verborgen"> van ${htmlTekst(afl.gast)}</span></a>${meer ? ' <a class="mr-home-alle" href="mijn-rotterdam/">Alle afleveringen</a>' : ""}</p>
     </div>
   </div>
@@ -2240,7 +2261,7 @@ for (const { bronbestand, relatief, tip, aflevering, rubriek } of bronnen) {
   // Op de homepage: het blok met de nieuwste aflevering van Mijn Rotterdam,
   // of niets zolang er geen aflevering live staat.
   if (resultaat.includes("<!-- MIJN-ROTTERDAM -->")) {
-    resultaat = resultaat.replace(/[ \t]*<!-- MIJN-ROTTERDAM -->\n\n?/, () => (metMijnRotterdam ? mrHomeBlokHtml() : ""));
+    resultaat = resultaat.replace(/[ \t]*<!-- MIJN-ROTTERDAM -->\n\n?/, () => (mrOpHome ? mrHomeBlokHtml() : ""));
   }
 
   // Op de homepage: kaartjes van nog niet gepubliceerde posts eruit filteren.
