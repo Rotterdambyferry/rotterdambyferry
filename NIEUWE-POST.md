@@ -155,6 +155,10 @@ je zelf bent geweest. Een tip is één tekstbestand; de site maakt de rest
    Staan de openingstijden op de website van de zaak zelf, zet ze dan op één
    regel bij `openingstijden`. Ze komen boven het adres te staan. Staan ze er
    niet, laat het veld dan leeg.
+   Begint je tekst met iets anders dan de plek zelf (een festival, een
+   herinnering)? Zet dan bij `teaser` één zin over de plek, maximaal 110
+   tekens. Die staat op de kaart in het ballonnetje. Leeg laten kan: dan
+   staat daar de eerste zin van je tekst.
    Voor Google:
    - `titel` is de korte naam (De Kleine Kapitein). Die staat als kop op de
      pagina, op de homepage en op de kaart.

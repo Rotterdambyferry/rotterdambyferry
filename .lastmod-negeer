@@ -37,3 +37,4 @@ fd6b8d10854a23dbbf2ce4faff3712abec9bf143  # 2026-11-25 filterkeuze in het adres:
 449894a260fe49a4d48f748949e7aced47124af3  # 2026-12-29 vlaggetje van Leaflet weg uit de bronvermelding: alleen techniek in src/kaart.html (kaart-vlaggetje-en-wijknamen)
 982772477bd869ba358b79d1ba6a3a4f5425b3fb  # 2026-12-29 wijknamen leesbaar via een eigen namenlaag: alleen techniek en opmaak in src/kaart.html (kaart-vlaggetje-en-wijknamen)
 81b1253f0549c90c583c5533b356d19074dd9041  # 2026-12-30 infade van kaarttegels uit: alleen techniek in src/kaart.html (kaart-vlaggetje-en-wijknamen, review)
+c7817e1131755e1b63c8ac3aebe996f135ba1bd2  # 2026-12-30 veld teaser voor de kaartpopup: de pagina van Café De Schans zelf verandert niet (tip-kaartzin)
