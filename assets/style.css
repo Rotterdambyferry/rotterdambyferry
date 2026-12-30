@@ -1889,3 +1889,331 @@ body:has(.artikel) .site-footer .inner {
   .snapshot-verhaal { font-size: 0.8rem; }
   .snapshots-kop { padding-top: 1.5rem; }
 }
+
+/* ---------- Mijn Rotterdam (rubriek, sinds januari 2027) ----------
+   De aflevering (.mr-aflevering), de rubriekpagina (.mr-rubriek) en het
+   blok op de homepage (.mr-home). Alles wordt gemaakt door build.js, blok
+   "Mijn Rotterdam". Vorm zoals Mijn Amsterdam van Het Parool: één kop met
+   de quote erin, een portret, een intro en daarna alleen kopje plus
+   antwoord. */
+.tag.mr-tag {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--papier);
+  text-decoration: none;
+}
+a.tag.mr-tag:hover,
+a.tag.mr-tag:focus-visible {
+  background: var(--groen);
+  border-color: var(--groen);
+}
+.mr-quote {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--groen);
+}
+a.mr-eigen {
+  color: var(--groen);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a.mr-extern {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+a.mr-extern::after {
+  content: " \2197";
+  font-size: 0.75em;
+  color: var(--staal);
+}
+.deelknop.mr-knop {
+  background: var(--ink);
+  color: var(--papier);
+}
+.deelknop.mr-knop:hover {
+  background: var(--groen);
+  border-color: var(--groen);
+}
+
+/* De aflevering: kop, portret en intro gecentreerd en wat breder dan de
+   leeskolom; de antwoorden op leesbreedte. Op een telefoon alles links. */
+.artikel.mr-aflevering { max-width: 900px; }
+.mr-aflevering > * {
+  max-width: var(--leesbreedte);
+  margin-left: auto;
+  margin-right: auto;
+}
+.mr-aflevering .mr-label {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+.mr-aflevering > h1 {
+  max-width: none;
+  margin-bottom: 1.6rem;
+  font-size: clamp(1.95rem, 5vw, 3.1rem);
+  line-height: 1.08;
+  text-align: center;
+}
+.mr-aflevering .mr-portret {
+  max-width: 440px;
+  margin-top: 0;
+  margin-bottom: 1.6rem;
+}
+.mr-portret img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+.mr-aflevering .mr-intro {
+  margin-bottom: 1rem;
+  font-family: "Archivo", sans-serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  text-align: center;
+}
+.mr-aflevering > .meta {
+  margin-bottom: 2.75rem;
+  text-align: center;
+}
+.mr-aflevering .mr-antwoord { margin-top: 2.1rem; }
+.mr-antwoord h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.mr-aflevering .mr-antwoord p { margin: 0 0 0.8em; }
+.mr-aflevering .mr-antwoord p:last-child { margin-bottom: 0; }
+.mr-aflevering .mr-foto {
+  margin-top: 2.1rem;
+  margin-bottom: 0;
+}
+.mr-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+.mr-foto figcaption {
+  margin-top: 0.5rem;
+  font-family: "Archivo", sans-serif;
+  font-size: 0.8rem;
+  color: var(--staal);
+}
+.mr-aflevering .mr-alle {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.mr-alle a,
+.mr-home-alle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Het blok "Jouw Rotterdam in deze rubriek?" */
+.mr-werf {
+  border: 2px solid var(--ink);
+  background: var(--groen-licht);
+  padding: 1.6rem 1.75rem;
+}
+.mr-aflevering .mr-werf { margin-top: 3rem; }
+.mr-werf h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+.mr-werf p,
+.mr-aflevering .mr-werf p {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* De rubriekpagina: nieuwste aflevering groot, de rest als raster. */
+.mr-rubriek {
+  max-width: var(--breedte);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.mr-rubriek-kop {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 3px solid var(--ink);
+}
+.mr-rubriek-kop h1 {
+  margin: 0 0 0.5rem;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1;
+}
+.mr-rubriek-kop p {
+  margin: 0;
+  font-family: "Archivo", sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #3F474B;
+}
+.mr-nieuwste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 2.5rem;
+  align-items: flex-start;
+}
+.mr-nieuwste-tekst {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.mr-nieuwste-tekst h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+.mr-nieuwste-tekst h2 a,
+.mr-kaart h3 a,
+.mr-home-tekst h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.mr-nieuwste-tekst h2 a:hover .mr-quote,
+.mr-kaart h3 a:hover .mr-quote,
+.mr-home-tekst h2 a:hover .mr-quote { text-decoration: underline; }
+.mr-nieuwste-tekst p { margin: 0; line-height: 1.6; }
+.mr-nieuwste-foto {
+  flex: 1 1 380px;
+  min-width: 0;
+  max-width: 460px;
+}
+.mr-nieuwste-foto img,
+.mr-kaart-foto img,
+.mr-home-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+.mr-nieuwste-foto img { aspect-ratio: 4 / 5; }
+.mr-eerdere { margin-top: 3rem; }
+.mr-kopje {
+  margin: 0 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.mr-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem 1.5rem;
+}
+.mr-kaart-foto { display: block; margin-bottom: 0.7rem; }
+.mr-kaart-foto img { aspect-ratio: 4 / 5; }
+.mr-kaart h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.mr-rubriek .mr-werf { margin-top: 3rem; }
+
+/* Het blok op de homepage, tussen de foto bovenaan en de filters. Op de
+   computer portret met kop en intro, op een telefoon compact: een klein
+   portret met de kop ernaast, zodat de verhalen snel in beeld komen. */
+.mr-home .inner {
+  max-width: var(--breedte);
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  gap: 2.25rem;
+  align-items: center;
+}
+.mr-home-foto {
+  flex: 0 0 200px;
+  display: block;
+}
+.mr-home-foto img { aspect-ratio: 4 / 5; }
+.mr-home-tekst {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.mr-home-tekst h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.1;
+}
+.mr-home-tekst p { margin: 0; line-height: 1.6; }
+.mr-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .mr-aflevering .mr-label,
+  .mr-aflevering > h1,
+  .mr-aflevering .mr-intro,
+  .mr-aflevering > .meta { text-align: left; }
+  .mr-aflevering .mr-portret { max-width: none; }
+  .mr-aflevering .mr-intro { font-size: 1.12rem; line-height: 1.5; }
+  .mr-antwoord h2 { font-size: 1.25rem; }
+  .mr-werf { padding: 1.3rem 1.2rem; }
+  .mr-werf h2 { font-size: 1.4rem; }
+  .mr-werf .mr-knop { width: 100%; justify-content: center; }
+  .mr-nieuwste-foto { max-width: none; order: -1; }
+  .mr-home .inner { gap: 0.9rem; padding-top: 1rem; padding-bottom: 0.6rem; align-items: flex-start; }
+  .mr-home-foto { flex-basis: 92px; }
+  .mr-home-tekst { gap: 0.45rem; }
+  .mr-home-tekst h2 { font-size: 1.12rem; line-height: 1.2; }
+  .mr-home-intro,
+  .mr-home-nieuw,
+  .mr-home-links .mr-knop { display: none; }
+  .mr-home-links { font-size: 0.85rem; }
+}
+
+/* Vijf menulinks passen op een telefoon niet naast elkaar met de gewone
+   maat. Alleen als het vijfde item (Mijn Rotterdam) er staat: iets kleiner
+   en dichter op elkaar; past het nog niet, dan loopt het menu door op een
+   tweede regel. */
+@media (max-width: 640px) {
+  .site-header nav:has(a:nth-child(5)) { flex-wrap: wrap; }
+  .site-header nav:has(a:nth-child(5)) a {
+    padding: 0 0.34rem;
+    font-size: 0.76rem;
+  }
+  .site-header nav:has(a:nth-child(5)) { margin-left: -0.34rem; }
+}
+@media (max-width: 374px) {
+  .site-header nav:has(a:nth-child(5)) a {
+    padding: 0 0.27rem;
+    font-size: 0.72rem;
+  }
+  .site-header nav:has(a:nth-child(5)) { margin-left: -0.27rem; }
+}
