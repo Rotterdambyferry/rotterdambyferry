@@ -51,3 +51,15 @@ Besluit van Ferry, na het bekijken van de testversie: alleen de rubriekpagina vo
 - De liggende foto is het veld deelfoto, met een -mobiel variant. Zonder dat veld snijdt de rubriekpagina het portret bij.
 - Getest met een kopie buiten de repo met 9 afleveringen (waaronder een hele lange en een hele korte kop en een zonder liggende foto) op 320, 390, 820, 1280 en 1536 breed, en met 1 en 2 afleveringen live voor het blok op de homepage.
 
+## Blok op de homepage: compact, met een vangnet van zes weken (30 december 2026)
+
+Ferry vroeg of het logisch is dat Mijn Rotterdam bovenaan de homepage staat, en voor hoe lang. Gemeten met het blok aan: op een telefoon was het al compact (141px, de foto van het eerste verhaal blijft in beeld), op de laptop was het 339px hoog en begonnen de verhalen pas op 792px, onder de rand van een laptopscherm (zonder blok op 453px).
+
+Besluit van Ferry:
+
+- Op tablet en computer een compact blok: klein portret, label, kop, rechts de knop, geen intro. Het blok is 137px hoog, de verhalen beginnen op 590px. De telefoon is op de pixel gelijk gebleven.
+- Het blok is een vaste plek die elke maand wisselt naar de nieuwste aflevering. Een nieuw verhaal staat er direct onder, bovenaan het raster.
+- Vangnet: is de nieuwste aflevering ouder dan 42 dagen, dan verdwijnt het blok vanzelf van de homepage tot de volgende er is (MR_HOME_DAGEN in build.js). Het menu-item blijft.
+
+Getest met een kopie buiten de repo: datums van 42 en 43 dagen oud, 1 en 2 afleveringen live, op 320, 390, 641, 820, 1024, 1280 en 1536 breed. Bekend: een hele lange kop (met een lange omschrijving voor de naam en een lange quote) maakt het blok op een telefoon hoog; houd quotes voor de kop dus kort.
+
