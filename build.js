@@ -1718,6 +1718,19 @@ function leesAfleveringen() {
         console.warn(`⚠ ${bron}: gedachtestreepje in het veld "${veld}".`);
       }
     }
+    // De liggende foto: voor het delen (og:image) en voor de rubriekpagina,
+    // waar elke aflevering een liggende foto krijgt. Zonder liggende foto
+    // snijdt de rubriekpagina het portret bij.
+    let deelfoto = null;
+    if (velden.deelfoto) {
+      deelfoto = tipFoto(velden.deelfoto, bron, "deelfoto", []);
+      deelfoto.mobiel = fs.existsSync(path.join(__dirname, "assets", "img", `${deelfoto.basis}-mobiel.jpg`));
+      if (!deelfoto.mobiel) {
+        console.warn(`⚠ ${bron}: assets/img/${deelfoto.basis}-mobiel.jpg ontbreekt; de rubriekpagina laadt nu de grote foto. Maak de mobiele variant.`);
+      }
+    } else {
+      console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden.`);
+    }
     const quote = velden.quote.replace(/^["'“”‘’„‚]+|["'“”‘’.]+$/g, "");
     const kop = `Het Rotterdam van ${velden.wat ? velden.wat + " " : ""}${velden.naam}${velden.leeftijd ? ` (${velden.leeftijd})` : ""}`;
     const [jaar, maand] = publicatie ? publicatie.split("-") : [];
@@ -1736,7 +1749,7 @@ function leesAfleveringen() {
       omschrijving: velden.omschrijving,
       portret: tipFoto(velden.portret, bron, "portret", ["mobiel"]),
       portretAlt: velden.portret_alt,
-      deelfoto: velden.deelfoto ? tipFoto(velden.deelfoto, bron, "deelfoto", []) : null,
+      deelfoto,
       door: velden.door || "Door Ferry",
       publicatie,
       maandTekst: publicatie ? `${MAANDEN[Number(maand) - 1]} ${jaar}` : "",
@@ -1866,25 +1879,52 @@ function afleveringHtml(afl) {
 
 ${antwoorden}
 
-${mrWerfHtml()}
-  <p class="mr-alle"><a href="./">Alle afleveringen van Mijn Rotterdam</a></p>
+${mrWerfHtml()}${
+    // Pas als er meer dan één aflevering is om naartoe te gaan.
+    rubriekAfleveringen.length > 1 ? `\n  <p class="mr-alle"><a href="./">Alle afleveringen van Mijn Rotterdam</a></p>` : ""
+  }
 </main>
 ${MR_VOET}`;
 }
 
+// De liggende foto van een aflevering op de rubriekpagina: de deelfoto, of
+// anders het portret (dat de opmaak dan bijsnijdt, klasse mr-bijgesneden).
+// "klein" is de variant van 800 breed, voor de kaartjes.
+function mrLiggend(afl) {
+  const foto = afl.deelfoto || afl.portret;
+  const metMobiel = afl.deelfoto ? afl.deelfoto.mobiel : true;
+  const hoogteKlein = Math.round((800 * foto.hoogte) / foto.breedte);
+  return {
+    foto,
+    klasse: afl.deelfoto ? "" : ' class="mr-bijgesneden"',
+    klein: metMobiel
+      ? { bestand: `${foto.basis}-mobiel.jpg`, breedte: 800, hoogte: hoogteKlein }
+      : { bestand: foto.naam, breedte: foto.breedte, hoogte: foto.hoogte },
+    srcset: metMobiel ? ` srcset="../assets/img/${foto.basis}-mobiel.jpg 800w, ../assets/img/${foto.naam} ${foto.breedte}w"` : "",
+  };
+}
+
+// Een eerdere aflevering in het raster: liggende foto met de kop eronder.
+// Op een telefoon wordt dat een lijst met een klein vierkant fotootje links.
 function mrKaartHtml(afl) {
+  const { klein, klasse } = mrLiggend(afl);
   return `      <article class="mr-kaart">
-        <a class="mr-kaart-foto" href="${afl.naam}.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy"></a>
+        <a class="mr-kaart-foto" href="${afl.naam}.html" tabindex="-1" aria-hidden="true"><img${klasse} src="../assets/img/${klein.bestand}" alt="" width="${klein.breedte}" height="${klein.hoogte}" loading="lazy"></a>
         <h3><a href="${afl.naam}.html">${mrKopHtml(afl)}</a></h3>
       </article>`;
 }
 
+// De rubriekpagina, opgebouwd zoals het overzicht van Mijn Amsterdam: de
+// nieuwste aflevering groot (kop links, liggende foto rechts), daaronder
+// de eerdere afleveringen als raster van vier naast elkaar. Geen knoppen:
+// de kop en de foto zijn de link.
 function rubriekHtml() {
   const [nieuwste, ...eerdere] = rubriekAfleveringen;
+  const groot = mrLiggend(nieuwste);
   const raster = eerdere.length
     ? `
   <section class="mr-eerdere" aria-labelledby="mr-eerdere-kop">
-    <h2 class="mr-kopje" id="mr-eerdere-kop">Eerdere afleveringen</h2>
+    <h2 class="visueel-verborgen" id="mr-eerdere-kop">Eerdere afleveringen</h2>
     <div class="mr-raster">
 ${eerdere.map(mrKaartHtml).join("\n")}
     </div>
@@ -1903,12 +1943,10 @@ ${eerdere.map(mrKaartHtml).join("\n")}
 
   <section class="mr-nieuwste" aria-labelledby="mr-nieuwste-kop">
     <div class="mr-nieuwste-tekst">
-      <span class="tag mr-tag">Nieuwste aflevering</span>
       <h2 id="mr-nieuwste-kop"><a href="${nieuwste.naam}.html">${mrKopHtml(nieuwste)}</a></h2>
       <p>${htmlTekst(nieuwste.intro)}</p>
-      <a class="deelknop mr-knop" href="${nieuwste.naam}.html">Lees de aflevering<span class="visueel-verborgen"> van ${htmlTekst(nieuwste.gast)}</span></a>
     </div>
-    <a class="mr-nieuwste-foto" href="${nieuwste.naam}.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/${nieuwste.portret.naam}" srcset="../assets/img/${nieuwste.portret.basis}-mobiel.jpg 800w, ../assets/img/${nieuwste.portret.naam} ${nieuwste.portret.breedte}w" sizes="(max-width: 720px) 100vw, 460px" alt="" width="${nieuwste.portret.breedte}" height="${nieuwste.portret.hoogte}" loading="eager" fetchpriority="high"></a>
+    <a class="mr-nieuwste-foto" href="${nieuwste.naam}.html" tabindex="-1" aria-hidden="true"><img${groot.klasse} src="../assets/img/${groot.foto.naam}"${groot.srcset} sizes="(max-width: 799px) 100vw, 660px" alt="" width="${groot.foto.breedte}" height="${groot.foto.hoogte}" loading="eager" fetchpriority="high"></a>
   </section>
 ${raster}
 ${mrWerfHtml()}
@@ -1921,14 +1959,16 @@ ${MR_VOET}`;
 // in de hoofdmap.
 function mrHomeBlokHtml() {
   const afl = liveAfleveringen[0];
+  // "Nieuwste aflevering" en "Alle afleveringen" pas als er meer dan één is.
+  const meer = liveAfleveringen.length > 1;
   return `<section class="mr-home" aria-labelledby="mr-home-kop">
   <div class="inner">
     <a class="mr-home-foto" href="mijn-rotterdam/${afl.naam}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy"></a>
     <div class="mr-home-tekst">
-      <span class="tag mr-tag">Mijn Rotterdam<span class="mr-home-nieuw"> &middot; nieuwste aflevering</span></span>
+      <span class="tag mr-tag">Mijn Rotterdam${meer ? '<span class="mr-home-nieuw"> &middot; nieuwste aflevering</span>' : ""}</span>
       <h2 id="mr-home-kop"><a href="mijn-rotterdam/${afl.naam}.html">${mrKopHtml(afl)}</a></h2>
       <p class="mr-home-intro">${htmlTekst(afl.intro)}</p>
-      <p class="mr-home-links"><a class="deelknop mr-knop" href="mijn-rotterdam/${afl.naam}.html">Lees de aflevering<span class="visueel-verborgen"> van ${htmlTekst(afl.gast)}</span></a> <a class="mr-home-alle" href="mijn-rotterdam/">Alle afleveringen</a></p>
+      <p class="mr-home-links${meer ? "" : " mr-home-alleen"}"><a class="deelknop mr-knop" href="mijn-rotterdam/${afl.naam}.html">Lees het verhaal<span class="visueel-verborgen"> van ${htmlTekst(afl.gast)}</span></a>${meer ? ' <a class="mr-home-alle" href="mijn-rotterdam/">Alle afleveringen</a>' : ""}</p>
     </div>
   </div>
 </section>

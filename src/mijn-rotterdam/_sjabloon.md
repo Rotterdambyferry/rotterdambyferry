@@ -19,7 +19,9 @@ intro:
 # Het portret: staand 4:5, in assets/img, met een -mobiel variant ernaast.
 portret:
 portret_alt:
-# Liggende foto voor het delen (WhatsApp, Facebook), minimaal 1000 bij 630. Mag leeg.
+# Liggende foto (3:2, minimaal 1000 bij 630), met een -mobiel variant ernaast.
+# Voor het delen (WhatsApp, Facebook) en voor de rubriekpagina, waar elke
+# aflevering een liggende foto krijgt. Leeg: dan wordt het portret bijgesneden.
 deelfoto:
 # De regel onder de intro. Bij gasten: Opgetekend door Ferry
 door: Opgetekend door Ferry
