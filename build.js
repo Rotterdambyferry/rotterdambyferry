@@ -2102,7 +2102,7 @@ ${eerdere.map(mrKaartHtml).join("\n")}
 `
     : "";
   return `${mrHoofd(
-    "Mijn Rotterdam: Rotterdammers over hun stad | Rotterdam by Ferry",
+    "Mijn Rotterdam: Rotterdammers over hun favoriete plekken",
     "Elke maand vertelt een Rotterdammer over zijn of haar stad: het lekkerste broodje, de stamkroeg, het mooiste uitzicht en de plekken die je nog niet kent."
   )}
 <main class="mr-rubriek">
