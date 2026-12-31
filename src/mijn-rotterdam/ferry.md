@@ -11,8 +11,8 @@ deelfoto: mijn-rotterdam-ferry-portret-liggend.jpg
 door: Door Ferry
 seotitel: Mijn Rotterdam: Ferry over Kiem Foei, De Vijgeboom en de Euromast
 omschrijving: Ferry (47) over zijn Rotterdam: het broodje dynamite bij Kiem Foei, stamkroeg De Vijgeboom, Het Park bij de Euromast en de festivals van de zomer.
-publicatiedatum:
-concept: ja
+publicatiedatum: 2026-12-31
+concept: nee
 ---
 
 ## Mijn wijk

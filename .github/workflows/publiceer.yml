@@ -83,7 +83,7 @@ jobs:
           cp -r posts assets _site/
           # Mijn Rotterdam: de afleveringen en de rubriekpagina (de map
           # bestaat alleen als er een aflevering is, ook in conceptstand).
-          [ -d mijn-rotterdam ] && cp -r mijn-rotterdam _site/ || true
+          if [ -d mijn-rotterdam ]; then cp -r mijn-rotterdam _site/; fi
 
       - name: Pages instellen
         uses: actions/configure-pages@v5

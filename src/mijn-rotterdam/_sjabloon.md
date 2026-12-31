@@ -28,11 +28,14 @@ door: Opgetekend door Ferry
 # Titel en omschrijving voor Google. Omschrijving: 120 tot 155 tekens.
 seotitel:
 omschrijving:
-# JJJJ-MM-DD. Verplicht zodra concept uit staat.
+# JJJJ-MM-DD. Verplicht zodra concept uit staat. Let op: zonder concept en
+# met een datum in de toekomst bestaat de pagina tot die dag helemaal niet,
+# ook niet op de testlink. Wil je een aflevering vooraf laten nalezen, laat
+# concept dan op ja staan tot de dag dat ze live gaat.
 publicatiedatum:
 # ja = testlink: de pagina bestaat wel, maar staat niet in het menu, niet op
 # de homepage, niet in de sitemap en niet in Google. Weghalen of "nee" om
-# de aflevering live te zetten.
+# de aflevering live te zetten. Iets anders dan ja of nee stopt de build.
 concept: ja
 ---
 

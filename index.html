@@ -2046,6 +2046,15 @@ a.mr-extern::after {
   font-size: 0.8rem;
   color: var(--staal);
 }
+/* "Lees het verhaal" onder een foto: op een telefoon een tikvlak van ruim
+   44px hoog, zonder dat het bijschrift verschuift. */
+@media (max-width: 640px) {
+  .mr-foto figcaption a {
+    display: inline-block;
+    padding: 0.8rem 0;
+    margin: -0.8rem 0;
+  }
+}
 .mr-aflevering .mr-alle {
   margin-top: 1.25rem;
   margin-bottom: 0;
@@ -2291,6 +2300,23 @@ a.mr-extern::after {
   }
   .site-header nav:has(a:nth-child(5)) { margin-left: -0.27rem; }
 }
+/* Tablet (641 tot 829px) met vijf menu-items: het logo en het menu groeien
+   mee met de breedte, zodat het menu naast het logo op één regel blijft.
+   Zonder dit liep het menu daar door op een tweede regel en was de vaste
+   kop 121px hoog in plaats van 75. Vanaf 830px passen de gewone maten. */
+@media (min-width: 641px) and (max-width: 829px) {
+  .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(1rem, 2.6vw, 1.35rem); }
+  .site-header nav:has(a:nth-child(5)) a {
+    font-size: clamp(0.76rem, 1.83vw, 0.95rem);
+    margin-left: clamp(0.5rem, calc(5.93vw - 1.9rem), 1.25rem);
+  }
+}
+/* Heel smalle telefoon met vijf menu-items: het menu staat op twee regels
+   en de vaste kop is 120px hoog. Een sprong naar een anker houdt daar
+   rekening mee. */
+@media (max-width: 339px) {
+  html:has(.site-header nav a:nth-child(5)) { scroll-padding-top: 8rem; }
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQS8RQWBE9"></script>
@@ -2309,6 +2335,7 @@ a.mr-extern::after {
     <a class="wordmark" href="/">Rotterdam by Ferry <span class="hart">&#10084;</span></a>
     <nav>
       <a href="/">Verhalen</a>
+      <a href="mijn-rotterdam/">Mijn Rotterdam</a>
       <a href="kaart.html">Kaart</a>
       <a href="over.html">Over Ferry</a>
       <a href="instagram.html">Instagram</a>
@@ -2527,6 +2554,17 @@ a.mr-extern::after {
     else window.addEventListener("load", start);
   })();
 </script>
+
+<section class="mr-home" aria-labelledby="mr-home-kop">
+  <div class="inner">
+    <a class="mr-home-foto" href="mijn-rotterdam/ferry.html" tabindex="-1" aria-hidden="true"><img src="assets/img/mijn-rotterdam-ferry-portret-mobiel.jpg" alt="" width="800" height="1000" loading="lazy"></a>
+    <div class="mr-home-tekst">
+      <span class="tag mr-tag">Mijn Rotterdam</span>
+      <h2 id="mr-home-kop"><a href="mijn-rotterdam/ferry.html">Het Rotterdam van Ferry (47): <span class="mr-quote">&lsquo;In Rotterdam bestel je gewoon een broodje dynamite&rsquo;</span></a></h2>
+      <p class="mr-home-links mr-home-alleen"><a class="deelknop mr-knop" href="mijn-rotterdam/ferry.html">Lees het verhaal<span class="visueel-verborgen"> van Ferry</span></a></p>
+    </div>
+  </div>
+</section>
 
 <section class="filters" aria-label="Filter verhalen en tips">
   <div class="inner">
