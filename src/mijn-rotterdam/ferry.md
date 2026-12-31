@@ -79,7 +79,7 @@ foto: mijn-rotterdam-koekela-vitrine.jpg | De toonbank van Koekela met rode zakj
 
 ## Geheim adresje (3)
 
-Voor de foodbars van Arzu aan de Bergweg rij ik echt om. Vroeger stonden ze met een klein kraampje op de Swan Market, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. In de vitrine liggen de foodbars in allerlei smaken. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak, zoals de baklava foodbar met melkchocolade.
+Voor de foodbars van Arzu aan de Bergweg rij ik echt om. Vroeger stonden ze met een klein kraampje op de Swan Market, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak, zoals de baklava foodbar met melkchocolade.
 
 foto: mijn-rotterdam-arzu-foodbars.jpg | Links het dichte witte doosje van Arzu The Foodbar Supplier, rechts het open doosje met zes foodbars met noten, kokos en chocola | Het doosje met foodbars van Arzu
 
