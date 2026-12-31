@@ -41,7 +41,7 @@ Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013
 
 ## Uitgaan
 
-Vroeger was het voor ons heel simpel: altijd de Hollywood Music Hall, die er nu helaas niet meer is. Nu begint de avond vaak in een bruine kroeg. Onze stamkroeg, of we maken een ronde langs verschillende bruine kroegen door de stad. En dan is het of de laatste metro naar huis, of nog even doorgaan. Doorgaan is dan NRC op de Witte de With, Get Back op het Stadhuisplein of Ferry aan de Westblaak.
+Vroeger was het voor ons heel simpel: ieder weekend gingen we naar de Hollywood Music Hall in de Delftsestraat. BJ voor de deur, DJ Patrick achter de draaitafel, robots die om twaalf uur de opening deden. Geweldig. Nu begint de avond vaak in een bruine kroeg. Onze stamkroeg, of we maken een ronde langs verschillende bruine kroegen door de stad. En dan is het of de laatste metro naar huis, of nog even doorgaan. Doorgaan is dan NRC op de Witte de With, Get Back op het Stadhuisplein of Ferry aan de Westblaak.
 
 ## Museum
 
