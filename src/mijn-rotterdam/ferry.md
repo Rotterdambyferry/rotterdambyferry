@@ -21,31 +21,15 @@ Ik ben geboren en getogen in Charlois. Altijd een volkswijk geweest, en voor mij
 
 foto: mijn-rotterdam-zuidplein-dak.jpg | Uitzicht over de beschilderde daken van winkelcentrum Zuidplein, met daarachter de flats met vlaggen op de balkons | Het dak van winkelcentrum Zuidplein, tijdens de Rotterdamse Dakendagen
 
+## Favoriete Rotterdammer
+
+Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013 Cameretten won in het Luxor. Een legendarische show, waarin hij die sketch met het prullenbakkie deed. Ken je hem niet, zoek hem dan zeker even op YouTube. Daarna heb ik hem nog heel vaak gezien, afgelopen jaar nog in het nieuwe Theater Zuidplein, in mijn oude buurt. Nu is hij een van de bekendere comedians van Nederland, maar het blijft een echte Rotterdammer. Lekker Rotterdamse tongval, Rotterdamse humor, hard en grof, maar vooral heel erg grappig.
+
 ## Lekkerste broodje
 
 Iedereen kent het broodje kip kerrie en het broodje char siu, vaak is dat je lievelingsbroodje. Wat heel veel mensen niet weten, is dat je dat in Rotterdam gewoon kan combineren. Hij staat vaak niet op de kaart, maar in Rotterdam bestel je gewoon een broodje dynamite. Dan krijg je de helft kip kerrie en de helft char siu op je broodje. Bij veel Surinaamse eettentjes is hij top, maar bij Kiem Foei aan de West-Kruiskade vind ik hem het lekkerst. Ik neem er ook vaak moksi meti, maar daar moet je echt even voor gaan zitten. Het stukje Chinatown daar is sowieso tof, met heel veel goede broodjeszaakjes. In de zomer eet ik er vaak na een middagje kroegentocht door de stad.
 
 foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij, met de helft kip kerrie en de helft char siu en twee plakken komkommer | Broodje dynamite bij Kiem Foei, West-Kruiskade
-
-## Favoriete restaurant
-
-Dat is een hele lastige vraag. Dat zijn er echt heel veel, maar als ik er één moet kiezen, dan is het restaurant In Den Rustwat. We gaan daar minimaal één keer per jaar eten. Het vaste bezoek is altijd een lunch in de zomer op het terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
-
-foto: mijn-rotterdam-in-den-rustwat.jpg | Gedekte tafel met een bord en glazen wijn op het terras van In Den Rustwat, onder de parasols tussen het groen | Lunch op het terras van In Den Rustwat
-
-## Kroeg
-
-[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag. Nu is de frequentie wat lager, maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
-
-foto: vijgeboom.jpg | Het terras van De Vijgeboom op een avond, met de groene luifel | De Vijgeboom aan de Oude Binnenweg | https://rotterdambyferry.nl/posts/vijgeboom.html
-
-## Favoriete Rotterdammer
-
-Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013 Cameretten won in het Luxor. Een legendarische show, waarin hij die sketch met het prullenbakkie deed. Ken je hem niet, zoek hem dan zeker even op YouTube. Daarna heb ik hem nog heel vaak gezien, afgelopen jaar nog in het nieuwe Theater Zuidplein, in mijn oude buurt. Nu is hij een van de bekendere comedians van Nederland, maar het blijft een echte Rotterdammer. Lekker Rotterdamse tongval, Rotterdamse humor, hard en grof, maar vooral heel erg grappig.
-
-## Uitgaan
-
-Vroeger was het voor ons heel simpel: ieder weekend gingen we naar de Hollywood Music Hall in de Delftsestraat. BJ voor de deur, DJ Patrick achter de draaitafel, robots die om twaalf uur de opening deden. Geweldig. Nu begint de avond vaak in een bruine kroeg. Onze stamkroeg, of we maken een ronde langs verschillende bruine kroegen door de stad. En dan is het of de laatste metro naar huis, of nog even doorgaan. Doorgaan is dan NRC op de Witte de With, Get Back op het Stadhuisplein of Ferry aan de Westblaak.
 
 ## Museum
 
@@ -75,15 +59,31 @@ foto: mijn-rotterdam-euromast-herfst.jpg | Uitzicht vanaf de Euromast over Het P
 
 De Allermooiste Rotstad van de Hermes House Band. Je kan hem overal zingen: in de Kuip, in de skihut of op mijn verjaardag. Het zegt ook precies hoe het zit. Kom je uit Rotterdam, dan mag je erop schelden. Maar van buiten Rotterdam mag je er niks over zeggen. Het is onze rotstad. Een rotstad die de afgelopen jaren wel steeds een stukje mooier is geworden, en die we met steeds meer toeristen moeten delen. Eigenlijk is het gewoon het volkslied van Rotterdam.
 
+## Favoriete restaurant
+
+Dat is een hele lastige vraag. Dat zijn er echt heel veel, maar als ik er één moet kiezen, dan is het restaurant In Den Rustwat. We gaan daar minimaal één keer per jaar eten. Het vaste bezoek is altijd een lunch in de zomer op het terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
+
+foto: mijn-rotterdam-in-den-rustwat.jpg | Gedekte tafel met een bord en glazen wijn op het terras van In Den Rustwat, onder de parasols tussen het groen | Lunch op het terras van In Den Rustwat
+
+## Geheim adresje
+
+Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.html). Dit is echt een avond uit, een stukje mini-Italië in Rotterdam. Het zit een beetje uit de loop, dus je moet er echt bewust naartoe. Maar als je er één keer bent geweest, kom je 100 procent zeker nog een keer terug. Voor de geweldige bediening, voor de tiramisu, voor de limoncello na afloop. Maar vooral voor de sfeer, en natuurlijk voor het heerlijke eten en de heerlijke wijnen.
+
+## Kroeg
+
+[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag. Nu is de frequentie wat lager, maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
+
+foto: vijgeboom.jpg | Het terras van De Vijgeboom op een avond, met de groene luifel | De Vijgeboom aan de Oude Binnenweg | https://rotterdambyferry.nl/posts/vijgeboom.html
+
+## Uitgaan
+
+Vroeger was het voor ons heel simpel: ieder weekend gingen we naar de Hollywood Music Hall in de Delftsestraat. BJ voor de deur, DJ Patrick achter de draaitafel, robots die om twaalf uur de opening deden. Geweldig. Nu begint de avond vaak in een bruine kroeg. Onze stamkroeg, of we maken een ronde langs verschillende bruine kroegen door de stad. En dan is het of de laatste metro naar huis, of nog even doorgaan. Doorgaan is dan NRC op de Witte de With, Get Back op het Stadhuisplein of Ferry aan de Westblaak.
+
 ## Vakantie in eigen stad
 
 Dan denk ik meteen aan de festivals in de zomer, die geven mij het gevoel van een echte zomer. [DÂK Rotterdam](https://rotterdambyferry.nl/posts/dak-rotterdam.html), een paar weken lang op het dak van de parkeergarage aan de Westblaak, vlak bij de Witte de With. Daar sta je gewoon lekker op het dak sangria te drinken. Maar ook het Zomercarnaval en HOP, het bierfestival. Dat zijn mijn ijkpunten van de zomer. En na al die jaren komt straks gelukkig ook de Dance Parade weer terug. Zoveel mensen, zoveel feesten, alles door elkaar heen.
 
 foto: dak-rotterdam-loungen.jpg | Mensen op het gras en in strandstoelen op het dak van DÂK Rotterdam in de zomer | DÂK Rotterdam, op het dak aan de Westblaak | https://rotterdambyferry.nl/posts/dak-rotterdam.html | 50% 75%
-
-## Geheim adresje
-
-Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.html). Dit is echt een avond uit, een stukje mini-Italië in Rotterdam. Het zit een beetje uit de loop, dus je moet er echt bewust naartoe. Maar als je er één keer bent geweest, kom je 100 procent zeker nog een keer terug. Voor de geweldige bediening, voor de tiramisu, voor de limoncello na afloop. Maar vooral voor de sfeer, en natuurlijk voor het heerlijke eten en de heerlijke wijnen.
 
 ## Jeugdsentiment
 
