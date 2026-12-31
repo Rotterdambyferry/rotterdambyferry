@@ -49,7 +49,7 @@ Fenix moet iedereen een keer gezien hebben, zo indrukwekkend qua gebouw en verha
 
 ## Kidsproof Rotterdam
 
-Met de kids is het Wereldmuseum onze all-time favoriet. De Superstraat blijft leuk voor alle leeftijden. Je loopt door een straat met huisjes en winkeltjes van buren. Je maakt een poppetje voor het Zomercarnaval, legt hem neer en dan gaat hij helemaal dansen op het scherm. En in de toko scan je een boodschappenlijstje en ga je alles bij elkaar zoeken. Zo zie je meteen wat al die verschillende culturen in Rotterdam eten.
+Met de kids is het Wereldmuseum onze all-time favoriet. De Superstraat blijft leuk voor alle leeftijden. Je loopt door een straat met huisjes en winkeltjes van buren. Voor het Zomercarnaval teken je een poppetje dat meedoet aan de straatparade, in allemaal verschillende kleurtjes. Als je hem scant, gaat hij helemaal dansen en zie je jouw eigen poppetje op het scherm voorbijkomen. De toko is nagemaakt van gewoon een toko in een willekeurige straat in Rotterdam, met alle smaken van de stad. Je scant er een boodschappenlijstje en gaat alles bij elkaar zoeken. Zo zie je meteen wat al die verschillende culturen in Rotterdam eten.
 
 ## Zondagmiddag met de kids
 
