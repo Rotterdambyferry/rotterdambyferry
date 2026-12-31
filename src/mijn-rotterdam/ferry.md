@@ -9,7 +9,7 @@ portret: mijn-rotterdam-ferry-portret.jpg
 portret_alt: Ferry voor de deur van Kiem Foei aan de West-Kruiskade, onder het geel met rode uithangbord, terwijl twee mensen onder een paraplu voorbijlopen
 deelfoto: mijn-rotterdam-ferry-portret-liggend.jpg
 door: Door Ferry
-seotitel: Mijn Rotterdam: Ferry over Kiem Foei, De Vijgeboom en de Euromast
+seotitel: Mijn Rotterdam: Ferry over Kiem Foei, Vijgeboom en Euromast
 omschrijving: Ferry (47) over zijn Rotterdam: het broodje dynamite bij Kiem Foei, stamkroeg De Vijgeboom, Het Park bij de Euromast en de festivals van de zomer.
 publicatiedatum: 2026-12-31
 concept: nee
@@ -23,7 +23,7 @@ foto: mijn-rotterdam-zuidplein-dak.jpg | Uitzicht over de beschilderde daken van
 
 ## Favoriete Rotterdammer
 
-Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013 Cameretten won in het Luxor. Een legendarische show, waarin hij die sketch met het prullenbakkie deed. Ken je hem niet, zoek hem dan zeker even op YouTube. Daarna heb ik hem nog heel vaak gezien, afgelopen jaar nog in het nieuwe Theater Zuidplein, in mijn oude buurt. Nu is hij een van de bekendere comedians van Nederland, maar het blijft een echte Rotterdammer. Lekker Rotterdamse tongval, Rotterdamse humor, hard en grof, maar vooral heel erg grappig.
+Patrick Laureij, de comedian. Ik zag een van zijn eerste shows, toen hij in 2013 Cameretten won in het Luxor. Een legendarische show, waarin hij die sketch met het prullenbakkie deed. Ken je hem niet, zoek hem dan zeker even op YouTube. Daarna heb ik hem nog heel vaak gezien, in 2026 nog in het nieuwe Theater Zuidplein, in mijn oude buurt. Nu is hij een van de bekendere comedians van Nederland, maar het blijft een echte Rotterdammer. Lekker Rotterdamse tongval, Rotterdamse humor, hard en grof, maar vooral heel erg grappig.
 
 ## Lekkerste broodje
 
@@ -69,9 +69,21 @@ foto: mijn-rotterdam-in-den-rustwat.jpg | Gedekte tafel met een bord en glazen w
 
 Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.html). Dit is echt een avond uit, een stukje mini-Italië in Rotterdam. Het zit een beetje uit de loop, dus je moet er echt bewust naartoe. Maar als je er één keer bent geweest, kom je 100 procent zeker nog een keer terug. Voor de geweldige bediening, voor de tiramisu, voor de limoncello na afloop. Maar vooral voor de sfeer, en natuurlijk voor het heerlijke eten en de heerlijke wijnen.
 
+## Geheim adresje (2)
+
+Koekela aan de Nieuwe Binnenweg. Op mijn werk kent iedereen Koekela, want als ik jarig ben, haal ik daar altijd taart, met koekjes erbij. Je kan er ook gewoon een taartje eten, maar wij halen het altijd om lekker thuis op te eten. Dus ben je een dagje in Rotterdam geweest, neem daar wat lekkers mee voor 's avonds.
+
+foto: mijn-rotterdam-koekela-taarten.jpg | Vitrine van Koekela met een lemon meringue pie, een chocoladetaart en cheesecakes op houten plateaus | De taarten van Koekela aan de Nieuwe Binnenweg
+
+## Geheim adresje (3)
+
+Voor de foodbars van Arzu aan de Bergweg rij ik echt om. Het was vroeger een hele kleine pop-up op de Rotterdamse Oogst, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak.
+
+foto: mijn-rotterdam-arzu-koffie.jpg | Kop koffie met een stukje chocola en een schaaltje dadels op de menukaart van Arzu The Foodbar Supplier | Koffie en chocola bij Arzu aan de Bergweg
+
 ## Kroeg
 
-[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag. Nu is de frequentie wat lager, maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
+[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag. Nu is de frequentie wat lager, maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet er echt heel Rotterdam voorbijkomen.
 
 foto: vijgeboom.jpg | Het terras van De Vijgeboom op een avond, met de groene luifel | De Vijgeboom aan de Oude Binnenweg | https://rotterdambyferry.nl/posts/vijgeboom.html
 
@@ -87,4 +99,4 @@ foto: dak-rotterdam-loungen.jpg | Mensen op het gras en in strandstoelen op het 
 
 ## Jeugdsentiment
 
-De Hollywood Music Hall, dat is mijn hele jeugd geweest. Daar ging ik jarenlang uit, talloze vrijdagen en zaterdagen, en ik heb er mijn vriendin ontmoet. Helaas is de Hollywood Music Hall er niet meer. Jeugdtheater Hofplein gelukkig nog wel. Daar ging ik vroeger met mijn ouders heen, rond kerst en op andere momenten in het jaar. En dit jaar was ik er weer, nu met mijn eigen kinderen, bij Pietje Bell.
+De Hollywood Music Hall, dat is mijn hele jeugd geweest. Daar ging ik jarenlang uit, talloze vrijdagen en zaterdagen, en ik heb er mijn vriendin ontmoet. Helaas is de Hollywood Music Hall er niet meer. Jeugdtheater Hofplein gelukkig nog wel. Daar ging ik vroeger met mijn ouders heen, rond kerst en op andere momenten in het jaar. En eind 2026 was ik er weer, nu met mijn eigen kinderen, bij Pietje Bell.

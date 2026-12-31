@@ -53,6 +53,9 @@ zaak gaat zo: [De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html).
 ## Favoriete restaurant
 
 Elk kopje begint met twee hekjes. Minimaal 12 kopjes per aflevering.
+Twee plekken bij dezelfde vraag? Geef elke plek een eigen kopje, met een
+cijfer tussen haakjes: Geheim adresje (2), Geheim adresje (3). Een eigen
+kopje mag ook.
 
 foto: bestandsnaam.jpg | alt-tekst | bijschrift | https://rotterdambyferry.nl/posts/voorbeeld.html
 

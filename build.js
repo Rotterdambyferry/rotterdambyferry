@@ -2102,7 +2102,7 @@ ${eerdere.map(mrKaartHtml).join("\n")}
 `
     : "";
   return `${mrHoofd(
-    "Mijn Rotterdam: Rotterdammers over hun stad | Rotterdam by Ferry",
+    "Mijn Rotterdam: Rotterdammers over hun favoriete plekken",
     "Elke maand vertelt een Rotterdammer over zijn of haar stad: het lekkerste broodje, de stamkroeg, het mooiste uitzicht en de plekken die je nog niet kent."
   )}
 <main class="mr-rubriek">
@@ -2177,6 +2177,44 @@ function mrJsonLd(afl, { paginaUrl, ogTitel, beschrijving, ogAfbeelding }) {
     ],
   };
   return jsonLdScript(schema) + "\n" + jsonLdScript(kruimels);
+}
+
+// Gestructureerde gegevens voor de homepage en de pagina Over Ferry (sinds
+// 31 december 2026). Verhalen, tips en afleveringen hadden al een schema;
+// deze twee pagina's vertelden zoekmachines nog niet wat de site is en van
+// wie. De homepage krijgt WebSite (de naam van de site, ook voor de regel
+// boven een zoekresultaat), Over Ferry krijgt ProfilePage met de persoon.
+// Bewust alleen wat ook zichtbaar op de site staat: de voornaam en de link
+// naar Instagram. Helpt ook tegen de verwarring met de veerboot ("ferry").
+const FERRY_PERSOON = {
+  "@type": "Person",
+  "@id": SITE + "over.html#ferry",
+  name: "Ferry",
+  url: SITE + "over.html",
+  sameAs: ["https://www.instagram.com/rotterdambyferry/"],
+};
+function siteJsonLd(beschrijving) {
+  return jsonLdScript({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": SITE + "#website",
+    url: SITE,
+    name: "Rotterdam by Ferry",
+    alternateName: "rotterdambyferry.nl",
+    description: beschrijving,
+    inLanguage: "nl-NL",
+    publisher: FERRY_PERSOON,
+  });
+}
+function overJsonLd(beschrijving) {
+  return jsonLdScript({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: SITE + "over.html",
+    inLanguage: "nl-NL",
+    isPartOf: { "@id": SITE + "#website" },
+    mainEntity: { ...FERRY_PERSOON, description: beschrijving, homeLocation: { "@type": "City", name: "Rotterdam" } },
+  });
 }
 
 // Verzamelt de pagina's die in sitemap.xml moeten komen: alle echt gebouwde
@@ -2411,6 +2449,14 @@ for (const { bronbestand, relatief, tip, aflevering, rubriek } of bronnen) {
   if (aflevering) {
     const jsonLd = mrJsonLd(aflevering, { paginaUrl, ogTitel, beschrijving, ogAfbeelding });
     resultaat = resultaat.replace("</head>", () => jsonLd + "\n</head>");
+  }
+
+  // Op de homepage en op Over Ferry: wat de site is en van wie (zie
+  // siteJsonLd en overJsonLd hierboven).
+  if (relatiefUrl === "index.html") {
+    resultaat = resultaat.replace("</head>", () => siteJsonLd(beschrijving) + "\n</head>");
+  } else if (relatiefUrl === "over.html") {
+    resultaat = resultaat.replace("</head>", () => overJsonLd(beschrijving) + "\n</head>");
   }
 
   // Op de homepage: het blok met de nieuwste aflevering van Mijn Rotterdam,

@@ -7,17 +7,17 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="../assets/img/panzero-puccia.jpg" imagesrcset="../assets/img/panzero-puccia-mobiel.jpg 800w, ../assets/img/panzero-puccia.jpg 1400w" imagesizes="(max-width: 640px) 100vw, 312px" fetchpriority="high">
   <title>Panzerò Rotterdam: Italiaanse streetfood uit Puglia</title>
-  <meta name="description" content="Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia.">
+  <meta name="description" content="Panzerò aan de Botersloot is Italiaans streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rotterdam by Ferry">
   <meta property="og:title" content="Panzerò Rotterdam: Italiaanse streetfood uit Puglia">
-  <meta property="og:description" content="Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia.">
+  <meta property="og:description" content="Panzerò aan de Botersloot is Italiaans streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.">
   <meta property="og:url" content="https://rotterdambyferry.nl/posts/panzero.html">
   <meta property="og:image" content="https://rotterdambyferry.nl/assets/img/panzero-puccia-deel.jpg">
   <meta property="og:locale" content="nl_NL">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Panzerò Rotterdam: Italiaanse streetfood uit Puglia">
-  <meta name="twitter:description" content="Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia.">
+  <meta name="twitter:description" content="Panzerò aan de Botersloot is Italiaans streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.">
   <meta name="twitter:image" content="https://rotterdambyferry.nl/assets/img/panzero-puccia-deel.jpg">
   <link rel="canonical" href="https://rotterdambyferry.nl/posts/panzero.html">
   <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
@@ -1997,6 +1997,10 @@ a.mr-extern::after {
   line-height: 1.08;
   text-align: center;
 }
+/* De quote begint op een eigen regel, op elke breedte (sinds 31 december
+   2026 ook op telefoon en tablet): anders breekt de kop midden in
+   "(47): 'In". */
+.mr-kopblok > h1 .mr-quote { display: block; text-wrap: balance; }
 .mr-kopblok .mr-portret {
   max-width: 440px;
   margin-top: 0;
@@ -2052,9 +2056,6 @@ a.mr-extern::after {
     font-size: clamp(1.9rem, 3.2vw, 2.35rem);
     line-height: 1.1;
   }
-  /* De quote begint op een eigen regel, dan breekt de kop niet midden in
-     "(47): 'In". */
-  .mr-kopblok > h1 .mr-quote { display: block; text-wrap: balance; }
   .mr-kopblok .mr-intro { grid-row: 4; font-size: 1.12rem; line-height: 1.5; }
   .mr-kopblok > .meta { grid-row: 5; margin-bottom: 0; }
   /* De foto begint gelijk met het label. Is de tekst korter dan de foto,
@@ -2376,10 +2377,18 @@ a.mr-extern::after {
     inset: calc((1em - 44px) / 2) -0.25rem;
   }
 }
-/* Heel smalle telefoon met vijf menu-items: het menu staat op twee regels
-   en de vaste kop is 120px hoog. Een sprong naar een anker houdt daar
-   rekening mee. */
+/* Heel smalle telefoon (tot 339px) met vijf menu-items: de letter en de
+   ruimte tussen de links nog iets kleiner, zodat het menu ook daar op één
+   regel past en de vaste kop 76px hoog blijft in plaats van 120 (sinds
+   31 december 2026). Past het op een toestel toch niet, dan loopt het menu
+   door op een tweede regel (flex-wrap hierboven); de sprong naar een anker
+   houdt daar voor de zekerheid rekening mee. */
 @media (max-width: 339px) {
+  .site-header nav:has(a:nth-child(5)) a {
+    padding: 0 0.18rem;
+    font-size: 0.7rem;
+  }
+  .site-header nav:has(a:nth-child(5)) { margin-left: -0.18rem; }
   html:has(.site-header nav a:nth-child(5)) { scroll-padding-top: 8rem; }
 }
   </style>
@@ -2400,12 +2409,12 @@ a.mr-extern::after {
       "@id": "https://rotterdambyferry.nl/posts/panzero.html"
     },
     "headline": "Panzerò Rotterdam: Italiaanse streetfood uit Puglia",
-    "description": "Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia.",
+    "description": "Panzerò aan de Botersloot is Italiaans streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.",
     "image": [
       "https://rotterdambyferry.nl/assets/img/panzero-puccia-deel.jpg"
     ],
     "datePublished": "2026-11-25",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-31",
     "author": {
       "@type": "Person",
       "name": "Ferry",
@@ -2499,7 +2508,9 @@ a.mr-extern::after {
     <img src="../assets/img/panzero-puccia.jpg" srcset="../assets/img/panzero-puccia-mobiel.jpg 800w, ../assets/img/panzero-puccia.jpg 1400w" sizes="(max-width: 640px) 100vw, 312px" alt="Puccia met capocollo, stracciatella en rucola, doormidden gesneden, met een flesje Aranciata Rossa op de achtergrond" width="1400" height="1867" loading="eager" fetchpriority="high">
   </figure>
   <div class="tip-tekst">
-    <p>Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia. De kaart is niet supergroot, maar kiezen is toch lastig, want er staan veel bekende gerechten op en veel die ik niet kende. Ik nam de SpecialOne, een puccia met capocollo, stracciatella en rucola, met een Aranciata Rossa erbij. Ik ga zeker nog een keer terug voor de panzerotti, een soort gefrituurde minicalzone met gesmolten vulling. In veel blogs en Instagram-posts van locals die hier geweest zijn, lees je dat je die zeker moet proberen. Echt een aanrader voor een Italiaanse lunch. Zin in iets voor de kinderen? <a href="https://rotterdambyferry.nl/posts/de-kleine-kapitein.html" target="_blank" rel="noopener">De Kleine Kapitein</a> zit ook aan de Botersloot, op 173.</p>
+    <p>Zin in een Italiaanse lunch in de binnenstad? Panzerò zit op de Botersloot, een paar minuten lopen van de Markthal, en is echt streetfood uit Puglia. De kaart is niet supergroot, maar kiezen is toch lastig, want er staan veel bekende gerechten op en veel die ik niet kende.</p>
+    <p>Ik nam de SpecialOne, een puccia met capocollo, stracciatella en rucola, met een Aranciata Rossa erbij. Ik ga zeker nog een keer terug voor de panzerotti, een soort gefrituurde minicalzone met gesmolten vulling. In veel blogs en Instagram-posts van locals die hier geweest zijn, lees je dat je die zeker moet proberen. Echt een aanrader voor een Italiaanse lunch.</p>
+    <p>Met de kinderen op pad? <a href="https://rotterdambyferry.nl/posts/de-kleine-kapitein.html" target="_blank" rel="noopener">De Kleine Kapitein</a> zit ook aan de Botersloot, op 173.</p>
   </div>
   <figure class="tip-foto tip-foto-2">
     <img src="../assets/img/panzero-terras.jpg" srcset="../assets/img/panzero-terras-mobiel.jpg 800w, ../assets/img/panzero-terras.jpg 1400w" sizes="(max-width: 640px) 100vw, 312px" alt="Het terras van Panzerò onder een parasol, met witte stoeltjes en houten tafeltjes en erachter het raam met het logo en de gele bank" width="1400" height="1867" loading="eager">
