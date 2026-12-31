@@ -1831,6 +1831,14 @@ function leesAfleveringen() {
     } else {
       console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden.`);
     }
+    // Het portret, met een kleine variant (-klein, 280 breed) voor het blok
+    // op de homepage: daar is de foto maar 84 tot 92 pixels breed. Zonder
+    // die variant laadt de homepage de foto van 800 breed.
+    const portret = tipFoto(velden.portret, bron, "portret", ["mobiel"]);
+    portret.klein = jpegAfmetingen(path.join(__dirname, "assets", "img", `${portret.basis}-klein.jpg`));
+    if (!portret.klein) {
+      console.warn(`⚠ ${bron}: assets/img/${portret.basis}-klein.jpg ontbreekt (het portret op 280 breed); het blok op de homepage laadt nu de foto van 800 breed.`);
+    }
     const quote = velden.quote.replace(/^["'“”‘’„‚]+|["'“”‘’.]+$/g, "");
     const kop = `Het Rotterdam van ${velden.wat ? velden.wat + " " : ""}${velden.naam}${velden.leeftijd ? ` (${velden.leeftijd})` : ""}`;
     const [jaar, maand] = publicatie ? publicatie.split("-") : [];
@@ -1847,7 +1855,7 @@ function leesAfleveringen() {
       paginaTitel: (velden.seotitel || `${kop}: ‘${quote}’`).replace(/ \| Rotterdam by Ferry$/, ""),
       intro: velden.intro,
       omschrijving: velden.omschrijving,
-      portret: tipFoto(velden.portret, bron, "portret", ["mobiel"]),
+      portret,
       portretAlt: velden.portret_alt,
       deelfoto,
       door: velden.door || "Door Ferry",
@@ -2099,9 +2107,14 @@ function mrHomeBlokHtml() {
   const afl = liveAfleveringen[0];
   // "Nieuwste aflevering" en "Alle afleveringen" pas als er meer dan één is.
   const meer = liveAfleveringen.length > 1;
+  // De kleine variant van het portret als die er is. Zonder loading="lazy":
+  // het blok staat in het eerste scherm en de foto is maar een paar KB.
+  const foto = afl.portret.klein
+    ? `<img src="assets/img/${afl.portret.basis}-klein.jpg" alt="" width="${afl.portret.klein.breedte}" height="${afl.portret.klein.hoogte}">`
+    : `<img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy">`;
   return `<section class="mr-home" aria-labelledby="mr-home-kop">
   <div class="inner">
-    <a class="mr-home-foto" href="mijn-rotterdam/${afl.naam}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy"></a>
+    <a class="mr-home-foto" href="mijn-rotterdam/${afl.naam}.html" tabindex="-1" aria-hidden="true">${foto}</a>
     <div class="mr-home-tekst">
       <span class="tag mr-tag">Mijn Rotterdam${meer ? '<span class="mr-home-nieuw"> &middot; nieuwste aflevering</span>' : ""}</span>
       <h2 id="mr-home-kop"><a href="mijn-rotterdam/${afl.naam}.html">${mrKopHtml(afl)}</a></h2>
