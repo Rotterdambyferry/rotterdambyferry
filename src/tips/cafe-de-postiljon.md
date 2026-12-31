@@ -2,6 +2,7 @@
 titel: Café de Postiljon
 seotitel: Café de Postiljon: bruine kroeg op het Noordplein
 omschrijving: Café de Postiljon op het Noordplein is mijn favoriete bruine kroeg in Rotterdam-Noord. Op zaterdag eerst naar de Rotterdamse Oogst, daarna borrelen.
+teaser: Mijn favoriete bruine kroeg in Rotterdam-Noord, op het Noordplein.
 gebied: noord
 categorie: bruine-kroeg
 bezocht: 2026-12
