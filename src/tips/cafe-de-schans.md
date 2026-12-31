@@ -16,10 +16,10 @@ foto2: cafe-de-schans-terras.jpg
 alt2: Volle tafeltjes op het zonnige terras van Café De Schans, met gekleurde slingers aan de groene luifel
 deelfoto: cafe-de-schans-deel.jpg
 ---
-Elke zomer is er twee dagen lang bierfestival Hop op het Heemraadsplein. Wij gaan daar vaak heen en maken er dan een kroegentocht van, vanaf Delfshaven alle kroegen langs richting het plein. Café De Schans aan de Schiedamseweg is daarvan mijn favoriet.
+Elke zomer is er twee dagen lang bierfestival HOP op het Heemraadsplein. Wij gaan daar vaak heen en maken er dan een kroegentocht van, vanaf Delfshaven alle kroegen langs richting het plein. Café De Schans aan de Schiedamseweg is daarvan mijn favoriet.
 
 Het is er altijd gezellig. Vaak staat dezelfde barvrouw achter de bar, je zit lekker relaxed buiten, wordt gewoon geserveerd en kunt een bonnetje maken.
 
 Binnen is het echt wat je verwacht van een oude bruine kroeg, met een mooie authentieke bar en die typische bruine inrichting. Er zitten wat stamgasten, mensen uit de buurt en mensen die toevallig voorbijlopen. Echt een heel leuk sfeertje.
 
-Dus ben je in Delfshaven en hou je van een bruine kroeg, dan mag je De Schans niet overslaan. In de zomer op het terras, in de winter lekker binnen.
+Dus ben je in Delfshaven en hou je van een bruine kroeg, ga dan even langs bij De Schans. In de zomer op het terras, in de winter lekker binnen.

@@ -20,7 +20,7 @@ openingstijden: dinsdag tot en met donderdag en zondag 12.00 tot 00.00 uur, vrij
 ---
 Ik ben gek op bruine kroegen, ze geven onze stad karakter. Café de Postiljon op het Noordplein is mijn favoriet in Rotterdam-Noord.
 
-Het gebied is constant in ontwikkeling. Loop je het ene hoekje om, dan gaat het een beetje richting de yuppenkant. Aan de andere kant is het nog traditioneel Rotterdams. En de Postiljon brengt die twee werelden mooi samen.
+De buurt verandert de laatste jaren flink. Loop je het ene hoekje om, dan gaat het een beetje richting de yuppenkant. Aan de andere kant is het nog traditioneel Rotterdams. In de Postiljon zit het gewoon allemaal door elkaar.
 
 Een echte bruine kroeg, mooi van buiten en van binnen. Inrichting, kleur, tafels, barpersoneel, allemaal top. En dat ook nog op een mooie plek.
 
