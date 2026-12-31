@@ -1668,8 +1668,9 @@ const MR_VELDEN = [
 ];
 // Gasten kiezen minimaal 12 vragen (besluit van Ferry, december 2026).
 const MR_MIN_ANTWOORDEN = 12;
-// Langer dan dit en de kop en intro worden op een computer hoger dan de foto
-// ernaast, en op een telefoon duurt het lang voor het eerste antwoord komt.
+// Langer dan dit en de tekst hangt op een computer ruim onder de liggende
+// foto ernaast (bij 90 en 300 tekens ongeveer 170px op 1280 breed), en op
+// een telefoon duurt het lang voor het eerste antwoord komt.
 const MR_MAX_QUOTE = 90;
 const MR_MAX_INTRO = 300;
 const MR_INSTAGRAM = "https://www.instagram.com/rotterdambyferry/";
@@ -1719,11 +1720,12 @@ function mrBlokken(tekst, bron) {
       throw new Error(`${bron}: de regel "${regel.slice(0, 40)}" begint met een hekje, maar is geen kopje. Een kopje is twee hekjes, een spatie en dan de tekst: "## Mijn wijk".`);
     }
     // Een fotoregel is "foto:" met een bestandsnaam en rechte strepen tussen
-    // de stukken. Een gewone zin die met "Foto:" begint ("Foto: die maakte
-    // ik zelf") blijft tekst; wel met een melding, voor het geval het een
-    // fotoregel met een tikfout is.
+    // de stukken. Staat er direct na "foto:" een bestandsnaam, of zit er een
+    // rechte streep in de regel, dan is het een fotoregel (en stopt de build
+    // als er iets aan ontbreekt). Een gewone zin die met "Foto:" begint
+    // ("Foto: die maakte ik zelf") blijft tekst, met een melding.
     const naFoto = /^foto\s*:/i.test(regel) ? regel.replace(/^foto\s*:/i, "").trim() : null;
-    const isFotoregel = naFoto !== null && (naFoto === "" || naFoto.includes("|") || /^\S+\.(jpe?g|png|webp|gif)$/i.test(naFoto));
+    const isFotoregel = naFoto !== null && (naFoto === "" || naFoto.includes("|") || /^\S+\.(jpe?g|png|webp|gif|heic|avif)\b/i.test(naFoto));
     if (naFoto !== null && !isFotoregel) {
       console.warn(`⚠ ${bron}: de regel "${regel.slice(0, 40)}" begint met "Foto:" maar is geen fotoregel (geen bestandsnaam met | erachter). Hij staat nu als gewone tekst op de pagina.`);
     }
