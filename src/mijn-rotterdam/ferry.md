@@ -73,9 +73,13 @@ Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.ht
 
 Koekela aan de Nieuwe Binnenweg. Op mijn werk kent iedereen Koekela, want als ik jarig ben, haal ik daar altijd taart, met koekjes erbij. Je kan er ook gewoon een taartje eten, maar wij halen het altijd om lekker thuis op te eten. Dus ben je een dagje in Rotterdam geweest, neem daar wat lekkers mee voor 's avonds.
 
+foto: mijn-rotterdam-koekela-taarten.jpg | Vitrine van Koekela met een lemon meringue pie, een chocoladetaart en cheesecakes op houten plateaus | De taarten van Koekela aan de Nieuwe Binnenweg
+
 ## Geheim adresje (3)
 
 Voor de foodbars van Arzu aan de Bergweg rij ik echt om. Het was vroeger een hele kleine pop-up op de Rotterdamse Oogst, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak.
+
+foto: mijn-rotterdam-arzu-koffie.jpg | Kop koffie met een stukje chocola en een schaaltje dadels op de menukaart van Arzu The Foodbar Supplier | Koffie en chocola bij Arzu aan de Bergweg
 
 ## Kroeg
 
