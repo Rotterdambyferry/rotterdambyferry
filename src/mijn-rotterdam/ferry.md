@@ -19,6 +19,8 @@ concept: nee
 
 Ik ben geboren en getogen in Charlois. Altijd een volkswijk geweest, en voor mij voelt het nog steeds als thuis. Opgegroeid op de Carnisselaan, naar de Elisabethschool, boodschappen doen bij de Nettomarkt, winkelen op het Zuidplein en met lijn 2 naar de Kuip. Nu woon ik al veertien jaar in Nesselande. In het begin moest ik even wennen: van de drukte op straat naar de rust op straat, dat was een kleine cultuurshock. Het is hier fijn wonen. De school voor de kinderen is dichtbij, voor mijn hardlooprondje loop ik zo het bos in voor een rondje om de Zevenhuizerplas, en als ik op vrijdag naar de stad wil, stap ik hier zo de metro in. En in de zomer is het strandje van Nesselande natuurlijk ook super voor de kinderen.
 
+foto: mijn-rotterdam-zuidplein-dak.jpg | Uitzicht over de beschilderde daken van winkelcentrum Zuidplein, met daarachter de flats met vlaggen op de balkons | Het dak van winkelcentrum Zuidplein, tijdens de Rotterdamse Dakendagen
+
 ## Lekkerste broodje
 
 Iedereen kent het broodje kip kerrie en het broodje char siu, vaak is dat je lievelingsbroodje. Wat heel veel mensen niet weten, is dat je dat in Rotterdam gewoon kan combineren. Hij staat vaak niet op de kaart, maar in Rotterdam bestel je gewoon een broodje dynamite. Dan krijg je de helft kip kerrie en de helft char siu op je broodje. Bij veel Surinaamse eettentjes is hij top, maar bij Kiem Foei aan de West-Kruiskade vind ik hem het lekkerst. Ik neem er ook vaak moksi meti, maar daar moet je echt even voor gaan zitten. Het stukje Chinatown daar is sowieso tof, met heel veel goede broodjeszaakjes. In de zomer eet ik er vaak na een middagje kroegentocht door de stad.
@@ -28,6 +30,8 @@ foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij,
 ## Favoriete restaurant
 
 Dat is een hele lastige vraag. Dat zijn er echt heel veel, maar als ik er één moet kiezen, dan is het restaurant In Den Rustwat. We gaan daar minimaal één keer per jaar eten. Het vaste bezoek is altijd een lunch in de zomer op het terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
+
+foto: mijn-rotterdam-in-den-rustwat.jpg | Gedekte tafel met een bord en glazen wijn op het terras van In Den Rustwat, onder de parasols tussen het groen | Lunch op het terras van In Den Rustwat
 
 ## Kroeg
 
