@@ -418,7 +418,22 @@ function preloadHtml(root, relatief, inhoud) {
     afbeelding = eersteAfbeelding(inhoud, /<figure class="(?:foto|post-foto|tip-foto tip-foto-1)">\s*<img\b([^>]*)>/);
   } else if (relatief.startsWith("mijn-rotterdam" + path.sep)) {
     // Aflevering: het portret. Rubriekpagina: het portret van de nieuwste.
-    afbeelding = eersteAfbeelding(inhoud, /<(?:figure class="mr-portret">|a class="mr-nieuwste-foto"[^>]*>)\s*<img\b([^>]*)>/);
+    afbeelding = eersteAfbeelding(inhoud, /<(?:figure class="mr-portret">\s*<picture>(?:\s*<source\b[^>]*>)?|a class="mr-nieuwste-foto"[^>]*>)\s*<img\b([^>]*)>/);
+    // Aflevering met een liggende foto voor de computer: twee preloads met
+    // elk hun eigen breedte, anders haalt een computer ook het portret op.
+    const bron = inhoud.match(/<figure class="mr-portret">\s*<picture>\s*<source\b([^>]*)>/);
+    if (afbeelding && bron) {
+      const media = (bron[1].match(/\bmedia="([^"]+)"/) || [])[1];
+      const srcset = (bron[1].match(/\bsrcset="([^"]+)"/) || [])[1];
+      const sizes = (bron[1].match(/\bsizes="([^"]+)"/) || [])[1];
+      if (media && srcset) {
+        regels.push(
+          `  <link rel="preload" as="image" media="${media}" imagesrcset="${srcset}"${sizes ? ` imagesizes="${sizes}"` : ""} fetchpriority="high">`,
+          `  <link rel="preload" as="image" media="not all and ${media}" href="${afbeelding.src}"${afbeelding.srcset ? ` imagesrcset="${afbeelding.srcset}"` : ""}${afbeelding.sizes ? ` imagesizes="${afbeelding.sizes}"` : ""} fetchpriority="high">`
+        );
+        afbeelding = null;
+      }
+    }
   }
   if (afbeelding) {
     const srcsetAttr = afbeelding.srcset ? ` imagesrcset="${afbeelding.srcset}"` : "";
@@ -1942,6 +1957,10 @@ function mrWerfHtml() {
   </aside>`;
 }
 
+// Vanaf deze breedte staat bovenaan een aflevering de kop links en de foto
+// rechts. Houd gelijk aan de media query bij .mr-kopblok in style.css.
+const MR_BREED = "(min-width: 900px)";
+
 function mrFotoHtml(foto) {
   const stijl = foto.positie ? ` style="object-position: ${foto.positie}"` : "";
   const img = `<img src="../assets/img/${foto.naam}" srcset="../assets/img/${foto.basis}-mobiel.jpg 800w, ../assets/img/${foto.naam} ${foto.breedte}w" sizes="(max-width: 720px) 100vw, 640px" alt="${htmlTekst(foto.alt)}" width="${foto.breedte}" height="${foto.hoogte}" loading="lazy"${stijl}>`;
@@ -1970,15 +1989,29 @@ function afleveringHtml(afl) {
     )
     .join("\n\n");
   const meta = [htmlTekst(afl.door), afl.maandTekst].filter(Boolean).join(" &middot; ");
+  // Op een computer (vanaf 900px) staat de kop links en de foto breed
+  // rechts, zoals bij Mijn Amsterdam. Is er een liggende foto (deelfoto),
+  // dan toont de browser daar die in plaats van het staande portret; op
+  // een telefoon en tablet blijft het het portret.
+  const liggend = afl.deelfoto;
+  const liggendBron = liggend
+    ? `\n        <source media="${MR_BREED}" srcset="${
+        liggend.mobiel ? `../assets/img/${liggend.basis}-mobiel.jpg 800w, ` : ""
+      }../assets/img/${liggend.naam} ${liggend.breedte}w" sizes="(min-width: 1080px) 616px, 58vw" width="${liggend.breedte}" height="${liggend.hoogte}">`
+    : "";
   return `${mrHoofd(afl.paginaTitel, afl.omschrijving)}
 <main class="artikel mr-aflevering">
-  <p class="mr-label"><a class="tag mr-tag" href="./">Mijn Rotterdam</a></p>
-  <h1>${mrKopHtml(afl)}</h1>
-  <figure class="mr-portret">
-    <img src="../assets/img/${afl.portret.naam}" srcset="../assets/img/${afl.portret.basis}-mobiel.jpg 800w, ../assets/img/${afl.portret.naam} ${afl.portret.breedte}w" sizes="(max-width: 520px) 100vw, 440px" alt="${htmlTekst(afl.portretAlt)}" width="${afl.portret.breedte}" height="${afl.portret.hoogte}" loading="eager" fetchpriority="high">
-  </figure>
-  <p class="mr-intro">${htmlTekst(afl.intro)}</p>
-  <p class="meta">${meta}</p>
+  <header class="mr-kopblok${liggend ? " mr-kopblok-liggend" : ""}">
+    <p class="mr-label"><a class="tag mr-tag" href="./">Mijn Rotterdam</a></p>
+    <h1>${mrKopHtml(afl)}</h1>
+    <figure class="mr-portret">
+      <picture>${liggendBron}
+        <img src="../assets/img/${afl.portret.naam}" srcset="../assets/img/${afl.portret.basis}-mobiel.jpg 800w, ../assets/img/${afl.portret.naam} ${afl.portret.breedte}w" sizes="(max-width: 520px) 100vw, 440px" alt="${htmlTekst(afl.portretAlt)}" width="${afl.portret.breedte}" height="${afl.portret.hoogte}" loading="eager" fetchpriority="high">
+      </picture>
+    </figure>
+    <p class="mr-intro">${htmlTekst(afl.intro)}</p>
+    <p class="meta">${meta}</p>
+  </header>
 
 ${antwoorden}
 

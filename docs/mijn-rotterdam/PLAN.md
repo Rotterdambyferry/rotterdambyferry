@@ -51,6 +51,15 @@ Besluit van Ferry, na het bekijken van de testversie: alleen de rubriekpagina vo
 - De liggende foto is het veld deelfoto, met een -mobiel variant. Zonder dat veld snijdt de rubriekpagina het portret bij.
 - Getest met een kopie buiten de repo met 9 afleveringen (waaronder een hele lange en een hele korte kop en een zonder liggende foto) op 320, 390, 820, 1280 en 1536 breed, en met 1 en 2 afleveringen live voor het blok op de homepage.
 
+## Bovenkant van de aflevering op een computer (31 december 2026)
+
+Ferry bekeek de live aflevering op zijn laptop en vond dat de kop veel wit had: label, kop, portret en intro stonden onder elkaar in het midden, en de tekst begon pas ver onder de rand van het scherm. Het Parool zet de kop links en de eerste foto breed rechts; dat vond hij mooi.
+
+- Twee varianten als proef aan Ferry getoond op de maat van zijn scherm (1536 bij 777): A met de liggende foto breed rechts, B met het staande portret groot rechts. Ferry koos A.
+- Gebouwd: vanaf 900px staan label, kop, intro en naam links en de foto rechts (5 en 8 delen, zoals de grote aflevering op de rubriekpagina). De liggende foto is het veld deelfoto; zonder dat veld staat het staande portret rechts (variant B). Onder 900px is niets veranderd.
+- Gemeten op 1536 bij 777: het kopblok is 446px hoog en het eerste antwoord begint op 621px (was ruim 1000px). Getest op 1536, 1280, 1024, 900, 899, 768 en 390 breed; nergens loopt iets buiten beeld.
+- Dezelfde dag: de herfstfoto vanaf de Euromast (van Ferry's eigen Instagram, 2 november 2025, vierkant 1440) staat als liggende uitsnede onder Mooiste uitzicht. De broodjesfoto blijft staan (Ferry twijfelde, besloot hem te houden).
+
 ## Blok op de homepage: compact, met een vangnet van zes weken (30 december 2026)
 
 Ferry vroeg of het logisch is dat Mijn Rotterdam bovenaan de homepage staat, en voor hoe lang. Gemeten met het blok aan: op een telefoon was het al compact (141px, de foto van het eerste verhaal blijft in beeld), op de laptop was het 339px hoog en begonnen de verhalen pas op 792px, onder de rand van een laptopscherm (zonder blok op 453px).

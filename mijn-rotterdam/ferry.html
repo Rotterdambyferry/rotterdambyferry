@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-latin.woff2" crossorigin>
-  <link rel="preload" as="image" href="../assets/img/mijn-rotterdam-ferry-portret.jpg" imagesrcset="../assets/img/mijn-rotterdam-ferry-portret-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret.jpg 1400w" imagesizes="(max-width: 520px) 100vw, 440px" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 900px)" imagesrcset="../assets/img/mijn-rotterdam-ferry-portret-liggend-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret-liggend.jpg 1400w" imagesizes="(min-width: 1080px) 616px, 58vw" fetchpriority="high">
+  <link rel="preload" as="image" media="not all and (min-width: 900px)" href="../assets/img/mijn-rotterdam-ferry-portret.jpg" imagesrcset="../assets/img/mijn-rotterdam-ferry-portret-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret.jpg 1400w" imagesizes="(max-width: 520px) 100vw, 440px" fetchpriority="high">
   <title>Mijn Rotterdam: Ferry over Kiem Foei, De Vijgeboom en de Euromast</title>
   <meta name="description" content="Ferry (47) over zijn Rotterdam: het broodje dynamite bij Kiem Foei, stamkroeg De Vijgeboom, Het Park bij de Euromast en de festivals van de zomer.">
   <meta property="og:type" content="article">
@@ -1968,8 +1969,9 @@ a.mr-extern::after {
 
 /* De aflevering: kop, portret en intro gecentreerd en wat breder dan de
    leeskolom; de antwoorden op leesbreedte. Op een telefoon alles links. */
-.artikel.mr-aflevering { max-width: 900px; }
-.mr-aflevering > * {
+.artikel.mr-aflevering { max-width: var(--breedte); }
+.mr-aflevering > *,
+.mr-kopblok > * {
   max-width: var(--leesbreedte);
   margin-left: auto;
   margin-right: auto;
@@ -1978,23 +1980,25 @@ a.mr-extern::after {
    "Alle afleveringen") apart: ".artikel p" zet hun marges links en rechts
    op 0 en is specifieker dan de regel hierboven, waardoor ze op een
    computer links van het midden stonden. */
-.mr-aflevering > p {
+.mr-aflevering > p,
+.mr-kopblok > p {
   margin-left: auto;
   margin-right: auto;
 }
-.mr-aflevering .mr-label {
+.mr-aflevering > .mr-kopblok { max-width: none; }
+.mr-kopblok .mr-label {
   margin-top: 0;
   margin-bottom: 1.2rem;
   text-align: center;
 }
-.mr-aflevering > h1 {
-  max-width: none;
+.mr-kopblok > h1 {
+  max-width: 860px;
   margin-bottom: 1.6rem;
   font-size: clamp(1.95rem, 5vw, 3.1rem);
   line-height: 1.08;
   text-align: center;
 }
-.mr-aflevering .mr-portret {
+.mr-kopblok .mr-portret {
   max-width: 440px;
   margin-top: 0;
   margin-bottom: 1.6rem;
@@ -2007,7 +2011,7 @@ a.mr-extern::after {
   object-fit: cover;
   border: 2px solid var(--ink);
 }
-.mr-aflevering .mr-intro {
+.mr-kopblok .mr-intro {
   margin-bottom: 1rem;
   font-family: "Archivo", sans-serif;
   font-weight: 500;
@@ -2015,9 +2019,53 @@ a.mr-extern::after {
   line-height: 1.55;
   text-align: center;
 }
-.mr-aflevering > .meta {
+.mr-kopblok > .meta {
   margin-bottom: 2.75rem;
   text-align: center;
+}
+/* Op een computer: de kop, de intro en de naam links, de foto breed rechts,
+   zoals bij Mijn Amsterdam. Met een liggende foto (deelfoto) is dat die
+   foto; anders het staande portret in een smallere kolom. De breedte moet
+   gelijk zijn aan MR_BREED in build.js. */
+@media (min-width: 900px) {
+  .mr-aflevering > .mr-kopblok {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: 2.5rem;
+    margin-bottom: 3.25rem;
+  }
+  .mr-aflevering > .mr-kopblok-liggend { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .mr-kopblok .mr-label,
+  .mr-kopblok > h1,
+  .mr-kopblok .mr-intro,
+  .mr-kopblok > .meta {
+    grid-column: 1;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+  .mr-kopblok .mr-label { grid-row: 2; margin-bottom: 1rem; }
+  .mr-kopblok > h1 {
+    grid-row: 3;
+    margin-bottom: 1.1rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.35rem);
+    line-height: 1.1;
+  }
+  /* De quote begint op een eigen regel, dan breekt de kop niet midden in
+     "(47): 'In". */
+  .mr-kopblok > h1 .mr-quote { display: block; text-wrap: balance; }
+  .mr-kopblok .mr-intro { grid-row: 4; font-size: 1.12rem; line-height: 1.5; }
+  .mr-kopblok > .meta { grid-row: 5; margin-bottom: 0; }
+  .mr-kopblok .mr-portret {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    max-width: none;
+    margin: 0;
+  }
+  .mr-kopblok-liggend .mr-portret img { aspect-ratio: 3 / 2; }
 }
 .mr-aflevering .mr-antwoord { margin-top: 2.1rem; }
 .mr-antwoord h2 {
@@ -2254,12 +2302,12 @@ a.mr-extern::after {
 }
 
 @media (max-width: 640px) {
-  .mr-aflevering .mr-label,
-  .mr-aflevering > h1,
-  .mr-aflevering .mr-intro,
-  .mr-aflevering > .meta { text-align: left; }
-  .mr-aflevering .mr-portret { max-width: none; }
-  .mr-aflevering .mr-intro { font-size: 1.12rem; line-height: 1.5; }
+  .mr-kopblok .mr-label,
+  .mr-kopblok > h1,
+  .mr-kopblok .mr-intro,
+  .mr-kopblok > .meta { text-align: left; }
+  .mr-kopblok .mr-portret { max-width: none; }
+  .mr-kopblok .mr-intro { font-size: 1.12rem; line-height: 1.5; }
   .mr-antwoord h2 { font-size: 1.25rem; }
   .mr-werf { padding: 1.3rem 1.2rem; }
   .mr-werf h2 { font-size: 1.4rem; }
@@ -2401,13 +2449,18 @@ a.mr-extern::after {
 <div id="inhoud" tabindex="-1"></div>
 
 <main class="artikel mr-aflevering">
-  <p class="mr-label"><a class="tag mr-tag" href="./">Mijn Rotterdam</a></p>
-  <h1>Het Rotterdam van Ferry (47): <span class="mr-quote">&lsquo;In Rotterdam bestel je gewoon een broodje dynamite&rsquo;</span></h1>
-  <figure class="mr-portret">
-    <img src="../assets/img/mijn-rotterdam-ferry-portret.jpg" srcset="../assets/img/mijn-rotterdam-ferry-portret-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret.jpg 1400w" sizes="(max-width: 520px) 100vw, 440px" alt="Ferry voor de deur van Kiem Foei aan de West-Kruiskade, onder het geel met rode uithangbord, terwijl twee mensen onder een paraplu voorbijlopen" width="1400" height="1750" loading="eager" fetchpriority="high">
-  </figure>
-  <p class="mr-intro">Ferry (47) is geboren en getogen in Charlois en woont al veertien jaar in Nesselande. Hij eet zijn broodje dynamite bij Kiem Foei, drinkt zijn biertje in De Vijgeboom en midgetgolft nog altijd aan de voet van de Euromast.</p>
-  <p class="meta">Door Ferry &middot; december 2026</p>
+  <header class="mr-kopblok mr-kopblok-liggend">
+    <p class="mr-label"><a class="tag mr-tag" href="./">Mijn Rotterdam</a></p>
+    <h1>Het Rotterdam van Ferry (47): <span class="mr-quote">&lsquo;In Rotterdam bestel je gewoon een broodje dynamite&rsquo;</span></h1>
+    <figure class="mr-portret">
+      <picture>
+        <source media="(min-width: 900px)" srcset="../assets/img/mijn-rotterdam-ferry-portret-liggend-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret-liggend.jpg 1400w" sizes="(min-width: 1080px) 616px, 58vw" width="1400" height="933">
+        <img src="../assets/img/mijn-rotterdam-ferry-portret.jpg" srcset="../assets/img/mijn-rotterdam-ferry-portret-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-ferry-portret.jpg 1400w" sizes="(max-width: 520px) 100vw, 440px" alt="Ferry voor de deur van Kiem Foei aan de West-Kruiskade, onder het geel met rode uithangbord, terwijl twee mensen onder een paraplu voorbijlopen" width="1400" height="1750" loading="eager" fetchpriority="high">
+      </picture>
+    </figure>
+    <p class="mr-intro">Ferry (47) is geboren en getogen in Charlois en woont al veertien jaar in Nesselande. Hij eet zijn broodje dynamite bij Kiem Foei, drinkt zijn biertje in De Vijgeboom en midgetgolft nog altijd aan de voet van de Euromast.</p>
+    <p class="meta">Door Ferry &middot; december 2026</p>
+  </header>
 
   <section class="mr-antwoord">
     <h2>Mijn wijk</h2>
@@ -2475,6 +2528,10 @@ a.mr-extern::after {
     <h2>Mooiste uitzicht</h2>
     <p>Natuurlijk vanaf de Euromast. Als je naar beneden kijkt, zie je Het Park, in elk seizoen mooi, maar zeker in de herfst. Maar ook gewoon vanaf Hotel New York, of juist vanaf Fenix. Dan zie je de skyline, de Erasmusbrug en de watertaxi's.</p>
   </section>
+  <figure class="mr-foto">
+    <img src="../assets/img/mijn-rotterdam-euromast-herfst.jpg" srcset="../assets/img/mijn-rotterdam-euromast-herfst-mobiel.jpg 800w, ../assets/img/mijn-rotterdam-euromast-herfst.jpg 1400w" sizes="(max-width: 720px) 100vw, 640px" alt="Uitzicht vanaf de Euromast over Het Park in herfstkleuren, met daarachter de skyline, de Erasmusbrug en een cruiseschip aan de kade" width="1400" height="933" loading="lazy">
+    <figcaption>Het Park in de herfst, gezien vanaf de Euromast</figcaption>
+  </figure>
 
   <section class="mr-antwoord">
     <h2>Lied over Rotterdam</h2>
