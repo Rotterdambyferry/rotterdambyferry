@@ -27,7 +27,7 @@ foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij,
 
 ## Favoriete restaurant
 
-In Den Rustwat, 100 procent. Een geweldig restaurant, ik ga er minimaal één keer per jaar heen. De ultieme tip is lunchen in de zomer, op het heerlijke terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
+Dat is een hele lastige vraag. Dat zijn er echt heel veel, maar als ik er één moet kiezen, dan is het restaurant In Den Rustwat. We gaan daar minimaal één keer per jaar eten. Het vaste bezoek is altijd een lunch in de zomer op het terras. Het ligt naast de botanische tuin van Trompenburg, en je hebt het gevoel dat je in een bos zit, met een schitterende tuin. Je eet er gewoon heerlijk. En als je daar met je aperitief zit, is het bijna een Frans dorpje.
 
 ## Kroeg
 
