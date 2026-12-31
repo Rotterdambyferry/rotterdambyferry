@@ -13,6 +13,7 @@ Elke maand vertelt een Rotterdammer over zijn of haar stad. Het voorbeeld is Mij
 - Links spaarzaam: groen naar eigen verhalen, verder alleen een kleine zaak met een eigen website. Een foto van een plek met een eigen verhaal mag doorklikken.
 - Vaste rubriek met een eigen pagina en menu-item, plus een vast blok op de homepage met de nieuwste aflevering.
 - Gasten kiezen uit een brede lijst vragen, minimaal 12. Altijd: Mijn wijk, Favoriete restaurant, Kroeg of café.
+- Een vraag mag twee of drie keer beantwoord worden (besluit van Ferry, 31 december 2026, zoals het Parool dat doet): het kopje krijgt dan een cijfer, zoals Geheim adresje 2 in de aflevering van Ferry (Koekela en Arzu), of drie keer Kidsproof Rotterdam bij een kidsblogger. In de lijst staat sinds die dag ook Lekkers voor thuis (bakker, taart, delicatessen, markt), en een gast mag altijd een eigen kopje toevoegen.
 - Meedoen: openbaar alleen "stuur me een berichtje op Instagram". De invulpagina is verborgen en Ferry stuurt de link zelf. In het begin kiest hij bekende Rotterdammers met een eigen achterban.
 - Geen naam van de fotograaf onder het portret van Ferry (gemaakt door een voorbijgangster die dat niet wilde). De twee voorbijgangers op het portret hebben ter plekke toestemming gegeven.
 - Testlink eerst: Ferry keurt goed op zijn eigen telefoon, daarna pas live.
