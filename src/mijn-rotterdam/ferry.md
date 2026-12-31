@@ -49,6 +49,8 @@ foto: mijn-rotterdam-parqiet.jpg | Mensen in strandstoelen op het gras voor het 
 
 Dat zijn er zoveel. Maar dan ga ik toch voor een rondje Kralingse Plas in het Kralingse Bos, met een stuk over de houten vlonders. Bij restaurant De Schone Lei kun je mooi even stoppen, want vanaf daar heb je een heel vet uitzicht over de skyline van Rotterdam.
 
+foto: mijn-rotterdam-kralingse-plas-vlonder.jpg | Houten vlonder over de Kralingse Plas op een winderige winterdag, met de skyline van Rotterdam aan de overkant | De vlonder over de Kralingse Plas, met de skyline aan de overkant
+
 ## Mooiste uitzicht
 
 Natuurlijk vanaf de Euromast. Als je naar beneden kijkt, zie je Het Park, in elk seizoen mooi, maar zeker in de herfst. Maar ook gewoon vanaf Hotel New York, of juist vanaf Fenix. Dan zie je de skyline, de Erasmusbrug en de watertaxi's.
