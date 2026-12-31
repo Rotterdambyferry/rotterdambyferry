@@ -65,6 +65,8 @@ Dat zijn er zoveel. Maar dan ga ik toch voor een rondje Kralingse Plas in het Kr
 
 Natuurlijk vanaf de Euromast. Als je naar beneden kijkt, zie je Het Park, in elk seizoen mooi, maar zeker in de herfst. Maar ook gewoon vanaf Hotel New York, of juist vanaf Fenix. Dan zie je de skyline, de Erasmusbrug en de watertaxi's.
 
+foto: mijn-rotterdam-euromast-herfst.jpg | Uitzicht vanaf de Euromast over Het Park in herfstkleuren, met daarachter de skyline, de Erasmusbrug en een cruiseschip aan de kade | Het Park in de herfst, gezien vanaf de Euromast
+
 ## Lied over Rotterdam
 
 De Allermooiste Rotstad van de Hermes House Band. Je kan hem overal zingen: in de Kuip, in de skihut of op mijn verjaardag. Het zegt ook precies hoe het zit. Kom je uit Rotterdam, dan mag je erop schelden. Maar van buiten Rotterdam mag je er niks over zeggen. Het is onze rotstad. Een rotstad die de afgelopen jaren wel steeds een stukje mooier is geworden, en die we met steeds meer toeristen moeten delen. Eigenlijk is het gewoon het volkslied van Rotterdam.
