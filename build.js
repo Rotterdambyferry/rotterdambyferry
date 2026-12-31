@@ -1714,10 +1714,19 @@ function mrBlokken(tekst, bron) {
     if (regel.startsWith("#")) {
       throw new Error(`${bron}: de regel "${regel.slice(0, 40)}" begint met een hekje, maar is geen kopje. Een kopje is twee hekjes, een spatie en dan de tekst: "## Mijn wijk".`);
     }
-    if (/^foto\s*:/i.test(regel)) {
+    // Een fotoregel is "foto:" met een bestandsnaam en rechte strepen tussen
+    // de stukken. Een gewone zin die met "Foto:" begint ("Foto: die maakte
+    // ik zelf") blijft tekst; wel met een melding, voor het geval het een
+    // fotoregel met een tikfout is.
+    const naFoto = /^foto\s*:/i.test(regel) ? regel.replace(/^foto\s*:/i, "").trim() : null;
+    const isFotoregel = naFoto !== null && (naFoto === "" || naFoto.includes("|") || /^\S+\.(jpe?g|png|webp|gif)$/i.test(naFoto));
+    if (naFoto !== null && !isFotoregel) {
+      console.warn(`⚠ ${bron}: de regel "${regel.slice(0, 40)}" begint met "Foto:" maar is geen fotoregel (geen bestandsnaam met | erachter). Hij staat nu als gewone tekst op de pagina.`);
+    }
+    if (isFotoregel) {
       sluitAlinea();
       if (!huidig) throw zonderKopje(regel);
-      const [bestand, alt, bijschrift, link, positie] = regel.replace(/^foto\s*:/i, "").split("|").map((deel) => deel.trim());
+      const [bestand, alt, bijschrift, link, positie] = naFoto.split("|").map((deel) => deel.trim());
       if (!bestand || !alt) {
         throw new Error(`${bron}: een fotoregel onder "${huidig.kop}" mist de bestandsnaam of de alt-tekst. Zo hoort het: foto: bestand.jpg | alt-tekst | bijschrift`);
       }
