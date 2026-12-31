@@ -31,7 +31,7 @@ Dat is een hele lastige vraag. Dat zijn er echt heel veel, maar als ik er één 
 
 ## Kroeg
 
-[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag, nu niet meer. Maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
+[De Vijgeboom](https://rotterdambyferry.nl/posts/vijgeboom.html) aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag. Nu is de frequentie wat lager, maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.
 
 foto: vijgeboom.jpg | Het terras van De Vijgeboom op een avond, met de groene luifel | De Vijgeboom aan de Oude Binnenweg | https://rotterdambyferry.nl/posts/vijgeboom.html
 
