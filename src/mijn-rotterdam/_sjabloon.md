@@ -13,11 +13,14 @@ leeftijd:
 # "Het Rotterdam van trambestuurder Edwin (48)". Mag leeg.
 wat:
 # De mooiste zin uit de antwoorden, zonder aanhalingstekens en zonder punt.
+# Houd hem kort, tot ongeveer 90 tekens: hij staat groot in de kop.
 quote:
 # Twee zinnen in de derde persoon: wie het is, plus drie plekken als voorproefje.
+# Tot ongeveer 300 tekens.
 intro:
 # Het portret: staand 4:5, in assets/img, met een -mobiel variant ernaast
 # (800 breed) en een -klein variant (280 breed, voor het blok op de homepage).
+# Die varianten maakt Claude Code voor je uit het grote bestand.
 portret:
 portret_alt:
 # Liggende foto (3:2, minimaal 1000 bij 630), met een -mobiel variant ernaast.

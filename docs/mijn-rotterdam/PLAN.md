@@ -60,6 +60,17 @@ Ferry bekeek de live aflevering op zijn laptop en vond dat de kop veel wit had: 
 - Gemeten op 1536 bij 777: het kopblok is 446px hoog en het eerste antwoord begint op 621px (was ruim 1000px). Getest op 1536, 1280, 1024, 900, 899, 768 en 390 breed; nergens loopt iets buiten beeld.
 - Dezelfde dag: de herfstfoto vanaf de Euromast (van Ferry's eigen Instagram, 2 november 2025, vierkant 1440) staat als liggende uitsnede onder Mooiste uitzicht. De broodjesfoto blijft staan (Ferry twijfelde, besloot hem te houden).
 
+## Kleine punten voor de eerste gast (31 december 2026)
+
+Na de laatste twee reviews door Ferry goedgekeurd en gebouwd:
+
+- Het blok op de homepage laadt een portret van 280 breed (-klein) in plaats van de foto van 800 breed.
+- Op een tablet is de menuletter minimaal 12,8px en heeft elke menulink tot 1024px breed een onzichtbaar tikvlak van ongeveer 45px hoog.
+- Een gewone zin die met "Foto:" begint blijft tekst en stopt de build niet meer (met een melding).
+- De foto bovenaan een aflevering begint op een computer gelijk met het label, ook bij een lange kop en intro. De build meldt een quote boven de 90 tekens en een intro boven de 300 tekens.
+- Een link naar een eigen tip die nog niet online staat geeft een waarschuwing, net als bij een verhaal.
+- Bewust niet gedaan: de krappe tekstkolom tussen 900 en 1000px breed (bijna niemand heeft zijn venster op die breedte).
+
 ## Blok op de homepage: compact, met een vangnet van zes weken (30 december 2026)
 
 Ferry vroeg of het logisch is dat Mijn Rotterdam bovenaan de homepage staat, en voor hoe lang. Gemeten met het blok aan: op een telefoon was het al compact (141px, de foto van het eerste verhaal blijft in beeld), op de laptop was het 339px hoog en begonnen de verhalen pas op 792px, onder de rand van een laptopscherm (zonder blok op 453px).

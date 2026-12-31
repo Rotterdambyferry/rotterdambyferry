@@ -1668,6 +1668,11 @@ const MR_VELDEN = [
 ];
 // Gasten kiezen minimaal 12 vragen (besluit van Ferry, december 2026).
 const MR_MIN_ANTWOORDEN = 12;
+// Langer dan dit en de tekst hangt op een computer ruim onder de liggende
+// foto ernaast (bij 90 en 300 tekens ongeveer 170px op 1280 breed), en op
+// een telefoon duurt het lang voor het eerste antwoord komt.
+const MR_MAX_QUOTE = 90;
+const MR_MAX_INTRO = 300;
 const MR_INSTAGRAM = "https://www.instagram.com/rotterdambyferry/";
 // Vangnet (besluit van Ferry, 30 december 2026): het blok op de homepage
 // toont de nieuwste aflevering tot en met zoveel dagen na de publicatiedatum
@@ -1714,10 +1719,20 @@ function mrBlokken(tekst, bron) {
     if (regel.startsWith("#")) {
       throw new Error(`${bron}: de regel "${regel.slice(0, 40)}" begint met een hekje, maar is geen kopje. Een kopje is twee hekjes, een spatie en dan de tekst: "## Mijn wijk".`);
     }
-    if (/^foto\s*:/i.test(regel)) {
+    // Een fotoregel is "foto:" met een bestandsnaam en rechte strepen tussen
+    // de stukken. Staat er direct na "foto:" een bestandsnaam, of zit er een
+    // rechte streep in de regel, dan is het een fotoregel (en stopt de build
+    // als er iets aan ontbreekt). Een gewone zin die met "Foto:" begint
+    // ("Foto: die maakte ik zelf") blijft tekst, met een melding.
+    const naFoto = /^foto\s*:/i.test(regel) ? regel.replace(/^foto\s*:/i, "").trim() : null;
+    const isFotoregel = naFoto !== null && (naFoto === "" || naFoto.includes("|") || /^\S+\.(jpe?g|png|webp|gif|heic|avif)\b/i.test(naFoto));
+    if (naFoto !== null && !isFotoregel) {
+      console.warn(`⚠ ${bron}: de regel "${regel.slice(0, 40)}" begint met "Foto:" maar is geen fotoregel (geen bestandsnaam met | erachter). Hij staat nu als gewone tekst op de pagina.`);
+    }
+    if (isFotoregel) {
       sluitAlinea();
       if (!huidig) throw zonderKopje(regel);
-      const [bestand, alt, bijschrift, link, positie] = regel.replace(/^foto\s*:/i, "").split("|").map((deel) => deel.trim());
+      const [bestand, alt, bijschrift, link, positie] = naFoto.split("|").map((deel) => deel.trim());
       if (!bestand || !alt) {
         throw new Error(`${bron}: een fotoregel onder "${huidig.kop}" mist de bestandsnaam of de alt-tekst. Zo hoort het: foto: bestand.jpg | alt-tekst | bijschrift`);
       }
@@ -1745,10 +1760,15 @@ function mrControleerEigenLink(adres, bron, waar) {
   const naam = eigen[1];
   const verhaal = fs.existsSync(path.join(bronmap, "posts", `${naam}.html`));
   const tip = fs.existsSync(path.join(bronmap, "tips", `${naam}.md`));
+  // Online is: een verhaal zonder publicatiedatum in de toekomst, of een tip
+  // die al live staat (een tip blijft online tot een verhaal met dezelfde
+  // naam het adres overneemt).
+  const verhaalOnline = verhaal && !verborgenPosts.has(naam);
+  const tipOnline = liveTips.some((t) => t.naam === naam);
   if (!verhaal && !tip) {
     console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal bestaat niet. Controleer de naam.`);
-  } else if (verhaal && !tip && verborgenPosts.has(naam)) {
-    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal staat nog niet online (publicatiedatum in de toekomst).`);
+  } else if (!verhaalOnline && !tipOnline) {
+    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar ${verhaal ? "dat verhaal" : "die tip"} staat nog niet online (publicatiedatum in de toekomst).`);
   }
 }
 
@@ -1818,6 +1838,12 @@ function leesAfleveringen() {
         console.warn(`⚠ ${bron}: gedachtestreepje in het veld "${veld}".`);
       }
     }
+    if (velden.quote.length > MR_MAX_QUOTE) {
+      console.warn(`⚠ ${bron}: de quote is ${velden.quote.length} tekens; boven de ${MR_MAX_QUOTE} wordt de kop erg lang. Kies een kortere zin.`);
+    }
+    if (velden.intro.length > MR_MAX_INTRO) {
+      console.warn(`⚠ ${bron}: de intro is ${velden.intro.length} tekens; houd hem op twee zinnen, tot ongeveer ${MR_MAX_INTRO} tekens.`);
+    }
     // De liggende foto: voor het delen (og:image) en voor de rubriekpagina,
     // waar elke aflevering een liggende foto krijgt. Zonder liggende foto
     // snijdt de rubriekpagina het portret bij.
@@ -1829,7 +1855,7 @@ function leesAfleveringen() {
         console.warn(`⚠ ${bron}: assets/img/${deelfoto.basis}-mobiel.jpg ontbreekt; de rubriekpagina laadt nu de grote foto. Maak de mobiele variant.`);
       }
     } else {
-      console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden.`);
+      console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden en bovenaan de aflevering staat op een computer het staande portret.`);
     }
     // Het portret, met een kleine variant (-klein, 280 breed) voor het blok
     // op de homepage: daar is de foto maar 84 tot 92 pixels breed. Zonder
@@ -2108,7 +2134,7 @@ function mrHomeBlokHtml() {
   // "Nieuwste aflevering" en "Alle afleveringen" pas als er meer dan één is.
   const meer = liveAfleveringen.length > 1;
   // De kleine variant van het portret als die er is. Zonder loading="lazy":
-  // het blok staat in het eerste scherm en de foto is maar een paar KB.
+  // het blok staat in het eerste scherm en de foto is klein (ongeveer 30 KB).
   const foto = afl.portret.klein
     ? `<img src="assets/img/${afl.portret.basis}-klein.jpg" alt="" width="${afl.portret.klein.breedte}" height="${afl.portret.klein.hoogte}">`
     : `<img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy">`;
