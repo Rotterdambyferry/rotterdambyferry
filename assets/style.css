@@ -2324,10 +2324,24 @@ a.mr-extern::after {
    Zonder dit liep het menu daar door op een tweede regel en was de vaste
    kop 121px hoog in plaats van 75. Vanaf 830px passen de gewone maten. */
 @media (min-width: 641px) and (max-width: 829px) {
-  .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(1rem, 2.6vw, 1.35rem); }
+  /* De letter van het menu wordt niet kleiner dan op een telefoon (0.8rem);
+     het logo krimpt daarvoor onderaan iets meer mee. */
+  .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(0.95rem, calc(3.25vw - 0.33rem), 1.35rem); }
   .site-header nav:has(a:nth-child(5)) a {
-    font-size: clamp(0.76rem, 1.83vw, 0.95rem);
+    font-size: clamp(0.8rem, 1.83vw, 0.95rem);
     margin-left: clamp(0.5rem, calc(5.93vw - 1.9rem), 1.25rem);
+  }
+}
+/* Tablet (ook liggend, tot 1024px): de menulinks zijn maar een regel tekst
+   hoog. Een onzichtbaar vlak eromheen maakt het tikdoel 44px hoog, zonder
+   dat de kop hoger wordt of de focusrand verandert. Op een telefoon hebben
+   de links zelf al een hoogte van 44px. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .site-header nav a { position: relative; }
+  .site-header nav a::after {
+    content: "";
+    position: absolute;
+    inset: calc((1em - 44px) / 2) -0.25rem;
   }
 }
 /* Heel smalle telefoon met vijf menu-items: het menu staat op twee regels
