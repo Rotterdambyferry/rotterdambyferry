@@ -69,9 +69,13 @@ foto: mijn-rotterdam-in-den-rustwat.jpg | Gedekte tafel met een bord en glazen w
 
 Mijn secret spot is [Due Tonino](https://rotterdambyferry.nl/posts/due-tonino.html). Dit is echt een avond uit, een stukje mini-Italië in Rotterdam. Het zit een beetje uit de loop, dus je moet er echt bewust naartoe. Maar als je er één keer bent geweest, kom je 100 procent zeker nog een keer terug. Voor de geweldige bediening, voor de tiramisu, voor de limoncello na afloop. Maar vooral voor de sfeer, en natuurlijk voor het heerlijke eten en de heerlijke wijnen.
 
-## Geheim adresje 2
+## Geheim adresje (2)
 
-Koekela aan de Nieuwe Binnenweg. Op mijn werk kent iedereen Koekela, want als ik jarig ben, haal ik daar altijd taart, met koekjes erbij. Je kan er ook gewoon een taartje eten, maar wij halen het altijd om lekker thuis op te eten. Dus ben je een dagje in Rotterdam geweest, neem daar wat lekkers mee voor 's avonds. En voor de foodbars van Arzu aan de Bergweg rij ik echt om. Het was vroeger een hele kleine pop-up op de Rotterdamse Oogst, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak.
+Koekela aan de Nieuwe Binnenweg. Op mijn werk kent iedereen Koekela, want als ik jarig ben, haal ik daar altijd taart, met koekjes erbij. Je kan er ook gewoon een taartje eten, maar wij halen het altijd om lekker thuis op te eten. Dus ben je een dagje in Rotterdam geweest, neem daar wat lekkers mee voor 's avonds.
+
+## Geheim adresje (3)
+
+Voor de foodbars van Arzu aan de Bergweg rij ik echt om. Het was vroeger een hele kleine pop-up op de Rotterdamse Oogst, kan ik me herinneren, nu is het een hele fijne zaak in Noord waar je ook gewoon lekker kan lunchen. Ik haal er een paar keer per jaar reepjes, iedereen blijft ze lekker vinden. Rond de ramadan hebben ze altijd een speciale smaak.
 
 ## Kroeg
 
