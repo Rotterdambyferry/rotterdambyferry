@@ -20,6 +20,7 @@ quote:
 intro:
 # Het portret: staand 4:5, in assets/img, met een -mobiel variant ernaast
 # (800 breed) en een -klein variant (280 breed, voor het blok op de homepage).
+# Die varianten maakt Claude Code voor je uit het grote bestand.
 portret:
 portret_alt:
 # Liggende foto (3:2, minimaal 1000 bij 630), met een -mobiel variant ernaast.

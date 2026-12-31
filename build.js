@@ -1853,7 +1853,7 @@ function leesAfleveringen() {
         console.warn(`⚠ ${bron}: assets/img/${deelfoto.basis}-mobiel.jpg ontbreekt; de rubriekpagina laadt nu de grote foto. Maak de mobiele variant.`);
       }
     } else {
-      console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden.`);
+      console.warn(`⚠ ${bron}: geen liggende foto (veld "deelfoto"); op de rubriekpagina wordt het portret bijgesneden en bovenaan de aflevering staat op een computer het staande portret.`);
     }
     // Het portret, met een kleine variant (-klein, 280 breed) voor het blok
     // op de homepage: daar is de foto maar 84 tot 92 pixels breed. Zonder
@@ -2132,7 +2132,7 @@ function mrHomeBlokHtml() {
   // "Nieuwste aflevering" en "Alle afleveringen" pas als er meer dan één is.
   const meer = liveAfleveringen.length > 1;
   // De kleine variant van het portret als die er is. Zonder loading="lazy":
-  // het blok staat in het eerste scherm en de foto is maar een paar KB.
+  // het blok staat in het eerste scherm en de foto is klein (ongeveer 30 KB).
   const foto = afl.portret.klein
     ? `<img src="assets/img/${afl.portret.basis}-klein.jpg" alt="" width="${afl.portret.klein.breedte}" height="${afl.portret.klein.hoogte}">`
     : `<img src="assets/img/${afl.portret.basis}-mobiel.jpg" alt="" width="800" height="${Math.round((800 * afl.portret.hoogte) / afl.portret.breedte)}" loading="lazy">`;

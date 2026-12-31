@@ -2355,8 +2355,8 @@ a.mr-extern::after {
    Zonder dit liep het menu daar door op een tweede regel en was de vaste
    kop 121px hoog in plaats van 75. Vanaf 830px passen de gewone maten. */
 @media (min-width: 641px) and (max-width: 829px) {
-  /* De letter van het menu wordt niet kleiner dan op een telefoon (0.8rem);
-     het logo krimpt daarvoor onderaan iets meer mee. */
+  /* De letter van het menu is minimaal 0.8rem (12,8px); het logo krimpt
+     daarvoor onderaan iets meer mee. */
   .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(0.95rem, calc(3.25vw - 0.33rem), 1.35rem); }
   .site-header nav:has(a:nth-child(5)) a {
     font-size: clamp(0.8rem, 1.83vw, 0.95rem);
