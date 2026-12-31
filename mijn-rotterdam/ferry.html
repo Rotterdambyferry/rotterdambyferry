@@ -2058,10 +2058,14 @@ a.mr-extern::after {
   .mr-kopblok > h1 .mr-quote { display: block; text-wrap: balance; }
   .mr-kopblok .mr-intro { grid-row: 4; font-size: 1.12rem; line-height: 1.5; }
   .mr-kopblok > .meta { grid-row: 5; margin-bottom: 0; }
+  /* De foto begint gelijk met het label. Is de tekst korter dan de foto,
+     dan staat de tekst in het midden ernaast (de twee rijen van 1fr); is
+     de tekst langer, dan blijft de foto bovenaan staan en zakt hij niet
+     mee naar het midden. */
   .mr-kopblok .mr-portret {
     grid-column: 2;
     grid-row: 1 / -1;
-    align-self: center;
+    align-self: start;
     max-width: none;
     margin: 0;
   }

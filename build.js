@@ -1668,6 +1668,10 @@ const MR_VELDEN = [
 ];
 // Gasten kiezen minimaal 12 vragen (besluit van Ferry, december 2026).
 const MR_MIN_ANTWOORDEN = 12;
+// Langer dan dit en de kop en intro worden op een computer hoger dan de foto
+// ernaast, en op een telefoon duurt het lang voor het eerste antwoord komt.
+const MR_MAX_QUOTE = 90;
+const MR_MAX_INTRO = 300;
 const MR_INSTAGRAM = "https://www.instagram.com/rotterdambyferry/";
 // Vangnet (besluit van Ferry, 30 december 2026): het blok op de homepage
 // toont de nieuwste aflevering tot en met zoveel dagen na de publicatiedatum
@@ -1826,6 +1830,12 @@ function leesAfleveringen() {
       if (velden[veld] && GEDACHTESTREEPJE.test(velden[veld])) {
         console.warn(`⚠ ${bron}: gedachtestreepje in het veld "${veld}".`);
       }
+    }
+    if (velden.quote.length > MR_MAX_QUOTE) {
+      console.warn(`⚠ ${bron}: de quote is ${velden.quote.length} tekens; boven de ${MR_MAX_QUOTE} wordt de kop erg lang. Kies een kortere zin.`);
+    }
+    if (velden.intro.length > MR_MAX_INTRO) {
+      console.warn(`⚠ ${bron}: de intro is ${velden.intro.length} tekens; houd hem op twee zinnen, tot ongeveer ${MR_MAX_INTRO} tekens.`);
     }
     // De liggende foto: voor het delen (og:image) en voor de rubriekpagina,
     // waar elke aflevering een liggende foto krijgt. Zonder liggende foto
