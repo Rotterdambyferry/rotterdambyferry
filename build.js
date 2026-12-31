@@ -1758,10 +1758,15 @@ function mrControleerEigenLink(adres, bron, waar) {
   const naam = eigen[1];
   const verhaal = fs.existsSync(path.join(bronmap, "posts", `${naam}.html`));
   const tip = fs.existsSync(path.join(bronmap, "tips", `${naam}.md`));
+  // Online is: een verhaal zonder publicatiedatum in de toekomst, of een tip
+  // die al live staat (een tip blijft online tot een verhaal met dezelfde
+  // naam het adres overneemt).
+  const verhaalOnline = verhaal && !verborgenPosts.has(naam);
+  const tipOnline = liveTips.some((t) => t.naam === naam);
   if (!verhaal && !tip) {
     console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal bestaat niet. Controleer de naam.`);
-  } else if (verhaal && !tip && verborgenPosts.has(naam)) {
-    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal staat nog niet online (publicatiedatum in de toekomst).`);
+  } else if (!verhaalOnline && !tipOnline) {
+    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar ${verhaal ? "dat verhaal" : "die tip"} staat nog niet online (publicatiedatum in de toekomst).`);
   }
 }
 
