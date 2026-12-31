@@ -1,7 +1,7 @@
 ---
 titel: Panzerò
 seotitel: Panzerò Rotterdam: Italiaanse streetfood uit Puglia
-omschrijving: Panzerò aan de Botersloot is Italiaanse streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.
+omschrijving: Panzerò aan de Botersloot is Italiaans streetfood uit Puglia. Ik nam de puccia met capocollo en stracciatella, en ga terug voor de panzerotti.
 gebied: centrum
 categorie: lunchplek
 bezocht: 2026-11
