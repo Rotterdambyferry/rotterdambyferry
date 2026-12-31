@@ -21,9 +21,9 @@ Ik ben geboren en getogen in Charlois. Altijd een volkswijk geweest, en voor mij
 
 ## Lekkerste broodje
 
-Iedereen kent het broodje kip kerrie en het broodje tjasiew, vaak is dat je lievelingsbroodje. Wat heel veel mensen niet weten, is dat je dat in Rotterdam gewoon kan combineren. Hij staat vaak niet op de kaart, maar in Rotterdam bestel je gewoon een broodje dynamite. Dan krijg je de helft kip kerrie en de helft tjasiew op je broodje. Bij veel Surinaamse eettentjes is hij top, maar bij Kiem Foei aan de West-Kruiskade vind ik hem het lekkerst. Ik neem er ook vaak moksi meti, maar daar moet je echt even voor gaan zitten. Het stukje Chinatown daar is sowieso tof, met heel veel goede broodjeszaakjes. In de zomer eet ik er vaak na een middagje kroegentocht door de stad.
+Iedereen kent het broodje kip kerrie en het broodje char siu, vaak is dat je lievelingsbroodje. Wat heel veel mensen niet weten, is dat je dat in Rotterdam gewoon kan combineren. Hij staat vaak niet op de kaart, maar in Rotterdam bestel je gewoon een broodje dynamite. Dan krijg je de helft kip kerrie en de helft char siu op je broodje. Bij veel Surinaamse eettentjes is hij top, maar bij Kiem Foei aan de West-Kruiskade vind ik hem het lekkerst. Ik neem er ook vaak moksi meti, maar daar moet je echt even voor gaan zitten. Het stukje Chinatown daar is sowieso tof, met heel veel goede broodjeszaakjes. In de zomer eet ik er vaak na een middagje kroegentocht door de stad.
 
-foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij, met de helft kip kerrie en de helft tjasiew en twee plakken komkommer | Broodje dynamite bij Kiem Foei, West-Kruiskade
+foto: mijn-rotterdam-ferry-broodje-dynamite.jpg | Broodje dynamite van dichtbij, met de helft kip kerrie en de helft char siu en twee plakken komkommer | Broodje dynamite bij Kiem Foei, West-Kruiskade
 
 ## Favoriete restaurant
 
