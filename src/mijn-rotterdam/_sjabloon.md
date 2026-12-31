@@ -16,7 +16,8 @@ wat:
 quote:
 # Twee zinnen in de derde persoon: wie het is, plus drie plekken als voorproefje.
 intro:
-# Het portret: staand 4:5, in assets/img, met een -mobiel variant ernaast.
+# Het portret: staand 4:5, in assets/img, met een -mobiel variant ernaast
+# (800 breed) en een -klein variant (280 breed, voor het blok op de homepage).
 portret:
 portret_alt:
 # Liggende foto (3:2, minimaal 1000 bij 630), met een -mobiel variant ernaast.
