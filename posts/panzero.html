@@ -2046,6 +2046,15 @@ a.mr-extern::after {
   font-size: 0.8rem;
   color: var(--staal);
 }
+/* "Lees het verhaal" onder een foto: op een telefoon een tikvlak van ruim
+   44px hoog, zonder dat het bijschrift verschuift. */
+@media (max-width: 640px) {
+  .mr-foto figcaption a {
+    display: inline-block;
+    padding: 0.8rem 0;
+    margin: -0.8rem 0;
+  }
+}
 .mr-aflevering .mr-alle {
   margin-top: 1.25rem;
   margin-bottom: 0;
@@ -2290,6 +2299,23 @@ a.mr-extern::after {
     font-size: 0.72rem;
   }
   .site-header nav:has(a:nth-child(5)) { margin-left: -0.27rem; }
+}
+/* Tablet (641 tot 829px) met vijf menu-items: het logo en het menu groeien
+   mee met de breedte, zodat het menu naast het logo op één regel blijft.
+   Zonder dit liep het menu daar door op een tweede regel en was de vaste
+   kop 121px hoog in plaats van 75. Vanaf 830px passen de gewone maten. */
+@media (min-width: 641px) and (max-width: 829px) {
+  .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(1rem, 2.6vw, 1.35rem); }
+  .site-header nav:has(a:nth-child(5)) a {
+    font-size: clamp(0.76rem, 1.83vw, 0.95rem);
+    margin-left: clamp(0.5rem, calc(5.93vw - 1.9rem), 1.25rem);
+  }
+}
+/* Heel smalle telefoon met vijf menu-items: het menu staat op twee regels
+   en de vaste kop is 120px hoog. Een sprong naar een anker houdt daar
+   rekening mee. */
+@media (max-width: 339px) {
+  html:has(.site-header nav a:nth-child(5)) { scroll-padding-top: 8rem; }
 }
   </style>
   <!-- Google tag (gtag.js) -->

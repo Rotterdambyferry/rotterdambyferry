@@ -105,6 +105,9 @@ const SITE = "https://rotterdambyferry.nl/";
 // worden verderop overal geweerd: eigen pagina, homepagekaart, sitemap en
 // places.json.
 const verborgenPosts = new Set();
+// Publicatiedatums van de afleveringen van Mijn Rotterdam, per bronbestand
+// (gevuld door leesAfleveringen, gebruikt door laatsteWijziging).
+const mrPublicatiedatums = new Map();
 const publicatiedatums = {};
 // De publicatiedatums van korte tips (src/tips/*.md) staan apart, zodat een
 // tip en een voorbereid verhaal met dezelfde naam elkaars datum niet
@@ -196,7 +199,14 @@ function laatsteGitWijziging(bronbestand) {
 // oktober en niet een datum van vóór zijn eigen verschijning.
 function laatsteWijziging(bronbestand) {
   const gitDatum = laatsteGitWijziging(bronbestand);
-  if (!["posts", "tips"].includes(path.relative(bronmap, bronbestand).split(path.sep)[0])) return gitDatum;
+  const bronsoort = path.relative(bronmap, bronbestand).split(path.sep)[0];
+  // Mijn Rotterdam: een vooraf klaargezette aflevering krijgt, net als een
+  // verhaal, nooit een datum van voor haar publicatiedatum.
+  if (bronsoort === "mijn-rotterdam") {
+    const publicatie = mrPublicatiedatums.get(bronbestand);
+    return publicatie && publicatie > gitDatum ? publicatie : gitDatum;
+  }
+  if (!["posts", "tips"].includes(bronsoort)) return gitDatum;
   const publicatie = publicatiedatum(bronbestand);
   return publicatie > gitDatum ? publicatie : gitDatum;
 }
@@ -1653,41 +1663,78 @@ const MR_HOME_DAGEN = 42;
 
 // "## Kopje" plus alinea's en fotoregels naar een lijst blokken.
 function mrBlokken(tekst, bron) {
+  // Per regel ingelezen, niet per alinea: een vergeten lege regel (onder een
+  // kopje, boven een kopje of boven een fotoregel) gaf anders zonder melding
+  // foute tekst op de pagina. Een kopje en een fotoregel staan altijd op een
+  // eigen regel; gewone regels achter elkaar vormen samen één alinea, en een
+  // lege regel begint een nieuwe alinea.
   const blokken = [];
   let huidig = null;
-  for (const stuk of tekst.split(/\n\s*\n/)) {
-    const regel = stuk.replace(/\s*\n\s*/g, " ").trim();
-    if (!regel) continue;
+  let alinea = [];
+  const zonderKopje = (regel) =>
+    new Error(`${bron}: de tekst moet beginnen met een kopje ("## Mijn wijk"). Nu staat er eerst: "${regel.slice(0, 40)}..."`);
+  const sluitAlinea = () => {
+    const regel = alinea.join(" ").replace(/\s+/g, " ").trim();
+    alinea = [];
+    if (!regel) return;
+    if (!huidig) throw zonderKopje(regel);
+    if (GEDACHTESTREEPJE.test(regel)) {
+      console.warn(`⚠ ${bron}: gedachtestreepje in het antwoord onder "${huidig.kop}". Maak er een komma of een nieuwe zin van.`);
+    }
+    huidig.alineas.push(...tipAlineas(regel));
+  };
+  for (const ruw of tekst.split(/\r?\n/)) {
+    const regel = ruw.trim();
+    if (!regel) {
+      sluitAlinea();
+      continue;
+    }
     const kop = regel.match(/^##\s+(.+)$/);
     if (kop) {
+      sluitAlinea();
       huidig = { kop: kop[1].trim(), alineas: [], fotos: [] };
       blokken.push(huidig);
       continue;
     }
-    if (!huidig) {
-      throw new Error(`${bron}: de tekst moet beginnen met een kopje ("## Mijn wijk"). Nu staat er eerst: "${regel.slice(0, 40)}..."`);
+    if (regel.startsWith("#")) {
+      throw new Error(`${bron}: de regel "${regel.slice(0, 40)}" begint met een hekje, maar is geen kopje. Een kopje is twee hekjes, een spatie en dan de tekst: "## Mijn wijk".`);
     }
-    const foto = regel.match(/^foto:\s*(.+)$/i);
-    if (foto) {
-      const [bestand, alt, bijschrift, link, positie] = foto[1].split("|").map((deel) => deel.trim());
+    if (/^foto\s*:/i.test(regel)) {
+      sluitAlinea();
+      if (!huidig) throw zonderKopje(regel);
+      const [bestand, alt, bijschrift, link, positie] = regel.replace(/^foto\s*:/i, "").split("|").map((deel) => deel.trim());
       if (!bestand || !alt) {
         throw new Error(`${bron}: een fotoregel onder "${huidig.kop}" mist de bestandsnaam of de alt-tekst. Zo hoort het: foto: bestand.jpg | alt-tekst | bijschrift`);
       }
       if (link && !/^https:\/\/rotterdambyferry\.nl\/posts\/[a-z0-9-]+\.html$/.test(link)) {
         throw new Error(`${bron}: de link bij de foto onder "${huidig.kop}" moet naar een eigen verhaal gaan, zoals https://rotterdambyferry.nl/posts/vijgeboom.html.`);
       }
+      if (link) mrControleerEigenLink(link, bron, `bij de foto onder "${huidig.kop}"`);
       if (positie && !/^\d{1,3}% \d{1,3}%$/.test(positie)) {
         throw new Error(`${bron}: de uitsnede bij de foto onder "${huidig.kop}" moet eruitzien als 50% 75%.`);
       }
       huidig.fotos.push({ ...tipFoto(bestand, bron, `foto onder "${huidig.kop}"`, ["mobiel"]), alt, bijschrift: bijschrift || "", link: link || "", positie: positie || "" });
       continue;
     }
-    if (GEDACHTESTREEPJE.test(regel)) {
-      console.warn(`⚠ ${bron}: gedachtestreepje in het antwoord onder "${huidig.kop}". Maak er een komma of een nieuwe zin van.`);
-    }
-    huidig.alineas.push(...tipAlineas(regel));
+    alinea.push(regel);
   }
+  sluitAlinea();
   return blokken;
+}
+
+// Een link naar een eigen verhaal dat (nog) niet online staat: geen stop,
+// wel een melding, want de lezer komt dan op de foutpagina uit.
+function mrControleerEigenLink(adres, bron, waar) {
+  const eigen = adres.match(/^https:\/\/rotterdambyferry\.nl\/posts\/([a-z0-9-]+)\.html$/);
+  if (!eigen) return;
+  const naam = eigen[1];
+  const verhaal = fs.existsSync(path.join(bronmap, "posts", `${naam}.html`));
+  const tip = fs.existsSync(path.join(bronmap, "tips", `${naam}.md`));
+  if (!verhaal && !tip) {
+    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal bestaat niet. Controleer de naam.`);
+  } else if (verhaal && !tip && verborgenPosts.has(naam)) {
+    console.warn(`⚠ ${bron}: de link ${waar} gaat naar posts/${naam}.html, maar dat verhaal staat nog niet online (publicatiedatum in de toekomst).`);
+  }
 }
 
 // Een link naar een eigen verhaal krijgt de groene stijl en een pad binnen
@@ -1722,6 +1769,14 @@ function leesAfleveringen() {
     if (publicatie && !/^\d{4}-\d{2}-\d{2}$/.test(publicatie)) {
       throw new Error(`${bron}: publicatiedatum "${publicatie}" moet eruitzien als JJJJ-MM-DD.`);
     }
+    if (publicatie) {
+      // Een datum die niet bestaat (31 februari) zou anders gewoon meedoen.
+      const [jaar, maand, dag] = publicatie.split("-").map(Number);
+      const echt = new Date(Date.UTC(jaar, maand - 1, dag));
+      if (echt.getUTCFullYear() !== jaar || echt.getUTCMonth() !== maand - 1 || echt.getUTCDate() !== dag) {
+        throw new Error(`${bron}: publicatiedatum "${publicatie}" bestaat niet. Controleer de dag en de maand.`);
+      }
+    }
     // Alleen een duidelijke waarde telt. Een tikfout of extra woord (zoals
     // "ja, testlink") zou de aflevering anders stilletjes live zetten.
     const conceptWaarde = (velden.concept || "").trim().toLowerCase();
@@ -1733,6 +1788,9 @@ function leesAfleveringen() {
       throw new Error(`${bron}: zonder "concept: ja" is een publicatiedatum verplicht (JJJJ-MM-DD).`);
     }
     const blokken = mrBlokken(tekst, bron);
+    for (const [, adres] of tekst.matchAll(/\]\((https:\/\/rotterdambyferry\.nl\/posts\/[^)\s]+)\)/g)) {
+      mrControleerEigenLink(adres, bron, "in de tekst");
+    }
     if (blokken.some((blok) => blok.alineas.length === 0)) {
       const leeg = blokken.find((blok) => blok.alineas.length === 0);
       throw new Error(`${bron}: onder het kopje "${leeg.kop}" staat geen antwoord.`);
@@ -1786,6 +1844,9 @@ function leesAfleveringen() {
       verborgen: Boolean(!concept && publicatie && !alles && publicatie > vandaag),
       blokken,
     });
+  }
+  for (const afl of afleveringen) {
+    if (afl.publicatie) mrPublicatiedatums.set(afl.bestand, afl.publicatie);
   }
   return afleveringen;
 }
@@ -1885,10 +1946,12 @@ function mrFotoHtml(foto) {
   const stijl = foto.positie ? ` style="object-position: ${foto.positie}"` : "";
   const img = `<img src="../assets/img/${foto.naam}" srcset="../assets/img/${foto.basis}-mobiel.jpg 800w, ../assets/img/${foto.naam} ${foto.breedte}w" sizes="(max-width: 720px) 100vw, 640px" alt="${htmlTekst(foto.alt)}" width="${foto.breedte}" height="${foto.hoogte}" loading="lazy"${stijl}>`;
   const pad = foto.link ? "../" + foto.link.slice(SITE.length) : "";
-  const beeld = pad ? `<a href="${pad}" tabindex="-1" aria-hidden="true">${img}</a>` : img;
+  // In een nieuw tabblad, net als de links in de tekst: de lezer blijft in
+  // de aflevering.
+  const beeld = pad ? `<a href="${pad}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${img}</a>` : img;
   const bijschrift = [
     foto.bijschrift ? htmlTekst(foto.bijschrift) + (pad && !/[.!?]$/.test(foto.bijschrift) ? "." : "") : "",
-    pad ? `<a class="mr-eigen" href="${pad}">Lees het verhaal<span class="visueel-verborgen"> over ${htmlTekst(foto.bijschrift || foto.alt)}</span></a>` : "",
+    pad ? `<a class="mr-eigen" href="${pad}" target="_blank" rel="noopener">Lees het verhaal<span class="visueel-verborgen"> over ${htmlTekst(foto.bijschrift || foto.alt)}</span></a>` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -2028,7 +2091,7 @@ function mrJsonLd(afl, { paginaUrl, ogTitel, beschrijving, ogAfbeelding }) {
     description: beschrijving,
     image: [ogAfbeelding],
     datePublished: afl.publicatie || eersteWijziging(afl.bestand),
-    dateModified: afl.publicatie && afl.publicatie > laatsteGitWijziging(afl.bestand) ? afl.publicatie : laatsteGitWijziging(afl.bestand),
+    dateModified: laatsteWijziging(afl.bestand),
     author: { "@type": "Person", name: "Ferry", url: SITE + "over.html" },
     publisher: { "@type": "Organization", name: "Rotterdam by Ferry", logo: { "@type": "ImageObject", url: standaardLogo } },
   };
@@ -2404,14 +2467,18 @@ for (const { bronbestand, relatief, tip, aflevering, rubriek } of bronnen) {
 }
 
 // Opruimen: een pagina in mijn-rotterdam/ waar geen aflevering meer bij
-// hoort (bestand verwijderd, hernoemd naar _naam.md of weer verborgen). Die
-// map bevat alleen pagina's die deze build zelf maakt.
+// hoort (bestand verwijderd, hernoemd naar _naam.md of weer verborgen).
 {
   const map = path.join(__dirname, "mijn-rotterdam");
   const verwacht = new Set(alleAfleveringen.filter((afl) => !afl.verborgen).map((afl) => `${afl.naam}.html`));
   if (rubriekAfleveringen.length) verwacht.add("index.html");
   for (const bestandsnaam of fs.existsSync(map) ? fs.readdirSync(map).sort(alfabetisch) : []) {
     if (!bestandsnaam.endsWith(".html") || verwacht.has(bestandsnaam)) continue;
+    // Alleen pagina's die deze build zelf maakte (een aflevering of de
+    // rubriekpagina), en nooit een pagina met een eigen bronbestand in
+    // src/mijn-rotterdam/ (zoals straks de invulpagina voor gasten).
+    if (fs.existsSync(path.join(MR_MAP, bestandsnaam))) continue;
+    if (!/<main class="[^"]*\bmr-(aflevering|rubriek)\b/.test(fs.readFileSync(path.join(map, bestandsnaam), "utf8"))) continue;
     fs.unlinkSync(path.join(map, bestandsnaam));
     console.log(`○ mijn-rotterdam/${bestandsnaam}  (oude pagina opgeruimd: geen aflevering meer)`);
   }
@@ -2451,8 +2518,11 @@ for (const { bronbestand, relatief, tip, aflevering, rubriek } of bronnen) {
   const livePostBestanden = sitemapPaginas
     .map(({ bronbestand }) => bronbestand)
     .filter((bestand) => ["posts", "tips"].includes(path.relative(bronmap, bestand).split(path.sep)[0]));
+  // Ook een nieuwe aflevering van Mijn Rotterdam verandert de homepage (het
+  // blok met de nieuwste aflevering), zolang dat blok er staat.
   const nieuwstePostDatum = livePostBestanden
     .map((bestand) => publicatiedatum(bestand))
+    .concat(mrOpHome ? [liveAfleveringen[0].publicatie] : [])
     .sort()
     .pop();
 

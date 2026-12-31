@@ -2046,6 +2046,15 @@ a.mr-extern::after {
   font-size: 0.8rem;
   color: var(--staal);
 }
+/* "Lees het verhaal" onder een foto: op een telefoon een tikvlak van ruim
+   44px hoog, zonder dat het bijschrift verschuift. */
+@media (max-width: 640px) {
+  .mr-foto figcaption a {
+    display: inline-block;
+    padding: 0.8rem 0;
+    margin: -0.8rem 0;
+  }
+}
 .mr-aflevering .mr-alle {
   margin-top: 1.25rem;
   margin-bottom: 0;
@@ -2291,6 +2300,23 @@ a.mr-extern::after {
   }
   .site-header nav:has(a:nth-child(5)) { margin-left: -0.27rem; }
 }
+/* Tablet (641 tot 829px) met vijf menu-items: het logo en het menu groeien
+   mee met de breedte, zodat het menu naast het logo op één regel blijft.
+   Zonder dit liep het menu daar door op een tweede regel en was de vaste
+   kop 121px hoog in plaats van 75. Vanaf 830px passen de gewone maten. */
+@media (min-width: 641px) and (max-width: 829px) {
+  .site-header:has(nav a:nth-child(5)) .wordmark { font-size: clamp(1rem, 2.6vw, 1.35rem); }
+  .site-header nav:has(a:nth-child(5)) a {
+    font-size: clamp(0.76rem, 1.83vw, 0.95rem);
+    margin-left: clamp(0.5rem, calc(5.93vw - 1.9rem), 1.25rem);
+  }
+}
+/* Heel smalle telefoon met vijf menu-items: het menu staat op twee regels
+   en de vaste kop is 120px hoog. Een sprong naar een anker houdt daar
+   rekening mee. */
+@media (max-width: 339px) {
+  html:has(.site-header nav a:nth-child(5)) { scroll-padding-top: 8rem; }
+}
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQS8RQWBE9"></script>
@@ -2408,8 +2434,8 @@ a.mr-extern::after {
     <p><a class="mr-eigen" href="../posts/vijgeboom.html" target="_blank" rel="noopener">De Vijgeboom</a> aan de Oude Binnenweg, vanaf mijn achttiende al mijn vaste stamkroeg. Vroeger was het elke vrijdag, nu niet meer. Maar als we in de stad zijn, gaan we er altijd even een biertje doen, en vaak blijven we gewoon heel de vrijdagavond zitten. Veel dingen veranderen in Rotterdam, maar deze kroeg zit er al eeuwig. In de zomer is het dé plek om mensen te kijken, in een van de leukste straten van Rotterdam. Je ziet echt Rotterdam in al zijn geuren, kleuren, smaken en verschillen voorbijkomen.</p>
   </section>
   <figure class="mr-foto">
-    <a href="../posts/vijgeboom.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/vijgeboom.jpg" srcset="../assets/img/vijgeboom-mobiel.jpg 800w, ../assets/img/vijgeboom.jpg 1400w" sizes="(max-width: 720px) 100vw, 640px" alt="Het terras van De Vijgeboom op een avond, met de groene luifel" width="1400" height="1050" loading="lazy"></a>
-    <figcaption>De Vijgeboom aan de Oude Binnenweg. <a class="mr-eigen" href="../posts/vijgeboom.html">Lees het verhaal<span class="visueel-verborgen"> over De Vijgeboom aan de Oude Binnenweg</span></a></figcaption>
+    <a href="../posts/vijgeboom.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/vijgeboom.jpg" srcset="../assets/img/vijgeboom-mobiel.jpg 800w, ../assets/img/vijgeboom.jpg 1400w" sizes="(max-width: 720px) 100vw, 640px" alt="Het terras van De Vijgeboom op een avond, met de groene luifel" width="1400" height="1050" loading="lazy"></a>
+    <figcaption>De Vijgeboom aan de Oude Binnenweg. <a class="mr-eigen" href="../posts/vijgeboom.html" target="_blank" rel="noopener">Lees het verhaal<span class="visueel-verborgen"> over De Vijgeboom aan de Oude Binnenweg</span></a></figcaption>
   </figure>
 
   <section class="mr-antwoord">
@@ -2461,8 +2487,8 @@ a.mr-extern::after {
     <p>Dan denk ik meteen aan de festivals in de zomer, die geven mij het gevoel van een echte zomer. <a class="mr-eigen" href="../posts/dak-rotterdam.html" target="_blank" rel="noopener">DÂK Rotterdam</a>, een paar weken lang op het dak van de parkeergarage aan de Westblaak, vlak bij de Witte de With. Daar sta je gewoon lekker op het dak sangria te drinken. Maar ook het Zomercarnaval en HOP, het bierfestival. Dat zijn mijn ijkpunten van de zomer. En na al die jaren komt straks gelukkig ook de Dance Parade weer terug. Zoveel mensen, zoveel feesten, alles door elkaar heen.</p>
   </section>
   <figure class="mr-foto">
-    <a href="../posts/dak-rotterdam.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/dak-rotterdam-loungen.jpg" srcset="../assets/img/dak-rotterdam-loungen-mobiel.jpg 800w, ../assets/img/dak-rotterdam-loungen.jpg 1300w" sizes="(max-width: 720px) 100vw, 640px" alt="Mensen op het gras en in strandstoelen op het dak van DÂK Rotterdam in de zomer" width="1300" height="1300" loading="lazy" style="object-position: 50% 75%"></a>
-    <figcaption>DÂK Rotterdam, op het dak aan de Westblaak. <a class="mr-eigen" href="../posts/dak-rotterdam.html">Lees het verhaal<span class="visueel-verborgen"> over DÂK Rotterdam, op het dak aan de Westblaak</span></a></figcaption>
+    <a href="../posts/dak-rotterdam.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/dak-rotterdam-loungen.jpg" srcset="../assets/img/dak-rotterdam-loungen-mobiel.jpg 800w, ../assets/img/dak-rotterdam-loungen.jpg 1300w" sizes="(max-width: 720px) 100vw, 640px" alt="Mensen op het gras en in strandstoelen op het dak van DÂK Rotterdam in de zomer" width="1300" height="1300" loading="lazy" style="object-position: 50% 75%"></a>
+    <figcaption>DÂK Rotterdam, op het dak aan de Westblaak. <a class="mr-eigen" href="../posts/dak-rotterdam.html" target="_blank" rel="noopener">Lees het verhaal<span class="visueel-verborgen"> over DÂK Rotterdam, op het dak aan de Westblaak</span></a></figcaption>
   </figure>
 
   <section class="mr-antwoord">
