@@ -4,7 +4,7 @@ naam: Ferry
 leeftijd: 47
 wat:
 quote: In Rotterdam bestel je gewoon een broodje dynamite
-intro: Ferry (47) is geboren en getogen in Charlois en woont al veertien jaar in Nesselande. Hij eet zijn broodje dynamite bij Kiem Foei, drinkt zijn biertje in De Vijgeboom en midgetgolft nog altijd aan de voet van de Euromast.
+intro: Ferry (47) groeide op in Charlois en woont al veertien jaar in Nesselande. Hij eet zijn broodje dynamite bij Kiem Foei, drinkt zijn biertje in De Vijgeboom en midgetgolft nog altijd aan de voet van de Euromast.
 portret: mijn-rotterdam-ferry-portret.jpg
 portret_alt: Ferry voor de deur van Kiem Foei aan de West-Kruiskade, onder het geel met rode uithangbord, terwijl twee mensen onder een paraplu voorbijlopen
 deelfoto: mijn-rotterdam-ferry-portret-liggend.jpg
