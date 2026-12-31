@@ -41,7 +41,7 @@ Met de kids is het Wereldmuseum onze all-time favoriet. De Superstraat blijft le
 
 ## Zondagmiddag met de kids
 
-Een middagje Het Park bij de Euromast. In de zomer neem je een bal mee en ga je lekker voetballen op het veld. Dan een rondje midgetgolfen, op de baan waar ik als klein kind al kwam, en met de Rotterdampas nog even de Euromast op. In het park heb je Parqiet, heel leuk om op het terras te zitten, en Dudok. Je maakt er zelf een beetje een mix van. In de herfst ga je kastanjes zoeken, in de winter loop je gewoon een rondje park.
+Een middagje Het Park bij de Euromast. In de zomer is het heerlijk om een bal mee te nemen, lekker te voetballen en op het terras te zitten bij Parqiet of Dudok. Dan een rondje midgetgolfen bij Midgetgolfbaan Parkhaven, waar ik als klein kind al kwam, en met de Rotterdampas nog even de Euromast op. En aan het begin van de herfst gaan we er vaak kastanjes zoeken.
 
 foto: mijn-rotterdam-parqiet.jpg | Mensen in strandstoelen op het gras voor het witte huis van Parqiet in Het Park | Parqiet in Het Park, bij de Euromast
 
